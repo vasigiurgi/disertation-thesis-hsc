@@ -1,0 +1,195 @@
+\documentclass[landscape,a3paper]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{caption}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc, backgrounds}
+
+% ── Palette ──────────────────────────────────────────────────────────────────
+\definecolor{clGray}    {HTML}{D3D1C7}
+\definecolor{clGrayDk}  {HTML}{5F5E5A}
+\definecolor{clBlue}    {HTML}{B5D4F4}
+\definecolor{clBlueDk}  {HTML}{185FA5}
+\definecolor{clTeal}    {HTML}{9FE1CB}
+\definecolor{clTealDk}  {HTML}{0F6E56}
+\definecolor{clPurple}  {HTML}{CECBF6}
+\definecolor{clPurpleDk}{HTML}{534AB7}
+\definecolor{clAmber}   {HTML}{FAC775}
+\definecolor{clAmberDk} {HTML}{854F0B}
+\definecolor{clCoral}   {HTML}{F5C4B3}
+\definecolor{clCoralDk} {HTML}{993C1D}
+\definecolor{clGreen}   {HTML}{C0DD97}
+\definecolor{clGreenDk} {HTML}{3B6D11}
+\definecolor{clPink}    {HTML}{F4C0D1}
+\definecolor{clPinkDk}  {HTML}{993556}
+\definecolor{spine}     {HTML}{B4B2A9}
+\definecolor{yearclr}   {HTML}{888780}
+
+% ── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  tnode/.style 2 args={
+    draw=#2, fill=#1, rounded corners=5pt,
+    text width=3.6cm, align=left,
+    inner sep=6pt, font=\small,
+    line width=0.4pt
+  },
+  dot/.style={
+    circle, fill=#1, minimum size=9pt,
+    inner sep=0pt, draw=#1!70!black, line width=0.4pt
+  },
+  yearlabel/.style={font=\footnotesize\bfseries, text=yearclr, align=center},
+  subtitle/.style={font=\scriptsize, text=#1},
+  nodetitle/.style={font=\small\bfseries, text=#1},
+}
+
+% ── Macros ────────────────────────────────────────────────────────────────────
+% \tlabove{x}{fill}{border}{year}{title}{body}{dotcolor}
+\newcommand{\tlabove}[7]{%
+  \node[dot=#7] at (#1, 0) {};
+  \draw[spine!60, line width=0.4pt] (#1, 0.15) -- (#1, 0.55);
+  \node[tnode={#2}{#3}, anchor=south west] at (#1-1.8, 0.6) {%
+    {\nodetitle{#3}#5}\\[2pt]%
+    {\subtitle{#3!60!black}#6}%
+  };
+  \node[yearlabel] at (#1, -0.38) {#4};%
+}
+
+% \tlbelow{x}{fill}{border}{year}{title}{body}{dotcolor}
+\newcommand{\tlbelow}[7]{%
+  \node[dot=#7] at (#1, 0) {};
+  \draw[spine!60, line width=0.4pt] (#1, -0.15) -- (#1, -0.55);
+  \node[tnode={#2}{#3}, anchor=north west] at (#1-1.8, -0.6) {%
+    {\nodetitle{#3}#5}\\[2pt]%
+    {\subtitle{#3!60!black}#6}%
+  };
+  \node[yearlabel] at (#1, 0.38) {#4};%
+}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{figure}[h]
+  \centering
+
+  \begin{tikzpicture}[x=4.2cm, y=1cm]
+
+    % ── Spine ─────────────────────────────────────────────────────────────────
+    \draw[spine, line width=1pt] (-0.3, 0) -- (12.3, 0);
+
+    % ── Nodes (alternating above / below) ─────────────────────────────────────
+
+    % 1 — Photogrammetry (above)
+    \tlabove{0}{clGray}{clGrayDk}%
+      {1960s--70s}%
+      {Photogrammetry \& stereo vision}%
+      {Aerial mapping, epipolar geometry, structured-light systems. Manual \& semi-manual.}%
+      {clGrayDk}
+
+    % 2 — Shape from X (below)
+    \tlbelow{1}{clBlue}{clBlueDk}%
+      {1980s}%
+      {Shape from X}%
+      {Horn's shape-from-shading, shape-from-silhouette, shape-from-focus. Single-image 3D cues.}%
+      {clBlueDk}
+
+    % 3 — MVG formalized (above)
+    \tlabove{2}{clBlue}{clBlueDk}%
+      {1990s}%
+      {Multi-view geometry}%
+      {Hartley \& Zisserman. Fundamental matrices, trifocal tensors, projective reconstruction.}%
+      {clBlueDk}
+
+    % 4 — Voxel carving (below)
+    \tlbelow{3}{clTeal}{clTealDk}%
+      {1997}%
+      {Voxel carving}%
+      {Seitz \& Dyer space carving. Silhouette-based volumetric reconstruction from calibrated cameras.}%
+      {clTealDk}
+
+    % 5 — SIFT + SfM (above)
+    \tlabove{4}{clPurple}{clPurpleDk}%
+      {2004--09}%
+      {SIFT + Structure from Motion}%
+      {Lowe's SIFT, Bundler (Snavely), Photosynth, Building Rome in a Day. Sparse point clouds.}%
+      {clPurpleDk}
+
+    % 6 — Dense MVS / COLMAP (below)
+    \tlbelow{5}{clTeal}{clTealDk}%
+      {2016}%
+      {Dense MVS \& COLMAP}%
+      {PMVS (Furukawa), MVE, COLMAP (Sch\"{o}nberger). Dense meshes; SLAM for real-time use.}%
+      {clTealDk}
+
+    % 7 — Deep learning MVS (above)
+    \tlabove{6}{clAmber}{clAmberDk}%
+      {2017--19}%
+      {Deep learning enters MVS}%
+      {MVSNet, DeepMVS, OccNet. CNNs learn feature matching and depth estimation end-to-end.}%
+      {clAmberDk}
+
+    % 8 — SuperGlue / LoFTR (below)
+    \tlbelow{7}{clAmber}{clAmberDk}%
+      {2020--21}%
+      {Learned feature matching}%
+      {SuperGlue (2020), LoFTR (2021). Transformer-based matching; still two-stage pipelines.}%
+      {clAmberDk}
+
+    % 9 — NeRF (above)
+    \tlabove{8}{clCoral}{clCoralDk}%
+      {2020--22}%
+      {NeRF \& variants}%
+      {Mildenhall et al., Instant-NGP, Mip-NeRF, Block-NeRF. Novel-view synthesis via implicit neural fields.}%
+      {clCoralDk}
+
+    % 10 — End-to-end SfM (below)
+    \tlbelow{9}{clGreen}{clGreenDk}%
+      {2023}%
+      {End-to-end differentiable SfM}%
+      {VGGSfM, FlowMap, FORGE. Fully differentiable pipelines; poses \& scene learned jointly.}%
+      {clGreenDk}
+
+    % 11 — 3D Gaussian Splatting (above)
+    \tlabove{10}{clPink}{clPinkDk}%
+      {2023}%
+      {3D Gaussian Splatting}%
+      {Kerbl et al. Explicit 3D Gaussians replace the neural field. Real-time high-quality rendering.}%
+      {clPinkDk}
+
+    % 12 — DUSt3R / MASt3R (below)
+    \tlbelow{11}{clPurple}{clPurpleDk}%
+      {2024}%
+      {DUSt3R \& MASt3R}%
+      {Wang et al.\ ViT predicts dense pointmaps from image pairs. No calibration or matching needed. MASt3R adds dense correspondence.}%
+      {clPurpleDk}
+
+    % 13 — DUSt3R family (above)
+    \tlabove{12}{clPurple}{clPurpleDk}%
+      {2024}%
+      {DUSt3R family}%
+      {MonST3R (dynamic scenes), Spann3R (feed-forward), CUT3R (video). One-shot reconstruction; no bundle adjustment.}%
+      {clPurpleDk}
+
+  \end{tikzpicture}
+
+  \caption{%
+    Timeline of key milestones in 3D reconstruction from images, from classical
+    photogrammetry (1960s) to geometric foundation models (2024).
+    Nodes above the spine denote primarily geometric or classical contributions;
+    nodes below denote learning-based advances.
+    Color encodes methodological family:
+    \textcolor{clGrayDk}{gray}~(photogrammetry),
+    \textcolor{clBlueDk}{blue}~(single/multi-view geometry),
+    \textcolor{clTealDk}{teal}~(volumetric/dense MVS),
+    \textcolor{clPurpleDk}{purple}~(feature-based SfM and geometric foundation models),
+    \textcolor{clAmberDk}{amber}~(deep learned matching),
+    \textcolor{clCoralDk}{coral}~(neural radiance fields),
+    \textcolor{clGreenDk}{green}~(end-to-end differentiable SfM),
+    \textcolor{clPinkDk}{pink}~(Gaussian splatting).%
+  }
+  \label{fig:3d-reconstruction-history}
+
+\end{figure}
+
+\end{document}

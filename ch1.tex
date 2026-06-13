@@ -1,0 +1,113 @@
+
+%\setcounter{page}{\value{page}}
+\chapter{Introducere 5\% - aka 2.5 pags}
+\label{cap:Introducere}
+%\setcounter{page}{7}
+%\addtocounter{page}{6}
+\pagestyle{headings}
+
+\section{Contextul lucr'arii}
+Calcularea pozi'tiei 'si a orient'arii imaginilor dintr-un set de date este o sarcin'a
+dificil'a, dar de care mai multe aplica'tii ulterioare sunt dependente, cum ar fi:
+aplica'tii din sfera de realitate augmentat'a sau realitate virtual'a, reconstruct'ia
+scenei, sintetizarea unor noi vederi, aplica'tii de tip simulatoare, si lista poate
+continua. 'In func'tie de constr\ia ngerile aplica'tiei, reconstruc'tia poate s'a fie
+calculat'a fie online, fie offline. 'In cazul 'in care vorbim de reconstruc'tie online,
+'in literatur'a problema este una de tipul \textbf{Simultanuous Localization and
+Mapping (SLAM)}. 'In cazul 'in care se vorbe'ste de reconstruc'tie 'intr-un mod offline,
+atunci este vorba despre \textbf{Structure from Motion (SfM)}. 'In ambele cazuri, pipeline-ul
+de reconstuc'tie 'imp'art'a'se'ste anumite similarit'a'ti 'intre cele doua tipuri de probleme:
+detectarea punctelor saliente
+dintr-o imagine, calcularea descriptorilor pentru punctele detectate anterior. Folosind
+punctele 'si descriptorii acestora se face potrivirea acestora. Potrivirea fiind precursorul
+calcul'arii geometriei dintre doua imagini. Odata calculate acestor potriviri, urm'atorul
+pas 'in acest pipeline este optimizarea global'a. 'In cadrul acestei lucr'ari, problema
+ce se vrea reolvat'a este una de tipul \textbf{Structure from Motion}. 'Intr-o lume ideal'a
+de \textbf{SfM}, problema presupune recuperarea pozi'tiilor 'intr-un set de date omogen, mai
+exact toate imaginile fac parte din aceea'si scen'a, singurul lucru de f'acut fiind doar
+reconstruc'tia 'ins'a'si. C\ia nd vine vorba de rezolvarea acestei probleme 'intr-un
+context real, solu'tia nu este doar de reconstruc'tie, majoritatea seturilor de date "in the wild"
+con'tin imagini ce provin din mai multe scene diferite. Av\ia nd acest lucru 'in vedere,
+pipeline-ul de reconstruc'tie ar trebui s'a separe imginile 'in functie de scen'a, astfel 'incat
+scenele s'a nu se 'intrep'atrund'a. Un alt aspect
+important cand vine vorba de reonstruc'tia scenei este natura scenelor; task-ul de reconstruc'tie
+este cu at'at mai dificil cu cat imiginile prezinta texturi minimalise. Deoarece num'arul imaginilor
+dintr-un set de date poate sa fie mare, potrivirea punctelor intre toate perechile de
+imagini posibile nu este o solutie viabila deoarece num'arul de perechi cre'ste cuadratic
+'in functie de num'ar imaginilor.  Astfel, doar imginile ce prezint'a similarit'a'ti pot
+sa fie considerate perechi. Cand vine vorba de stabilirea perechilor, nivelul de
+complexitate a texturii imaginilor joac'a un rol important; 'In cazul 'in care imaginile
+prezint'a texturi minimaliste, similaritatea intre doua imagini, chiar dac'a nu
+'imp'art'a'sesc acelasi punct de vedere, poate s'a fie ridicat'a, care mai apoi duce la o
+cantitate mare
+de perechei, multe fiind 'si eronate, acesut lucru duc\ia nd la
+consumarea puterii de calcul pe perechi invalide. Dup'a cum se vede, nu toate perechile de imagini
+pot sa fie folosite pentru partea te potrivire, asa c'a pasul de propunere de perechi este important
+pentru perfomant'a pipeline-ului. De obicei, acest pas de prepunere de perechi se
+'inta\ia mpl'a in primele etape ale reconstruc'tie, astfel o slec'tie gre'sit'a poate s'a
+influen'teze
+acurate'tea urm'atorilor pa'si din pipeline.
+
+Dup'a cum se paote observa, literatura \textbf{SfM} a reu'sit de standardizeze pa'sii ce
+se reg'asesc 'intr-un
+pipeline de reconstruc'tie. Astfel atunci c\ia nd vine vorba despre vorba de 'imbun'at'atirea unui
+astfel de sistem, fiecare component'a poate s'a fie luat'a independent 'si 'imbun'at'a'tit'a.
+De-a lungul anilor au ap'arut imbun'at'a'tiri 'in fiecare component'a: \textbf{TODO:
+adaug'a o scurt'a lista depsre keypoinrs, mathings, pair proposal si multe}.
+La fel ca 'si 'in celelate domenii, unde s-a facut tranzi'tia dinspre abord'arile
+tradi'tionale c'atre cele bazate pe 'inv'a'tare profunda, s-a 'int'ampolat la fel 'si 'in
+cazul \textbf{SfM}. Puterea mai mare de reprezentare a noilor abord'ari a permis
+dezvoltarea cre'sterea acure'tei. De exemplu: Noile variante de reprezentare ajut'a 'in
+cazul gener'ari de perechi: reprezent'arile bazate pe 'inv'a'tare profund'a reu'sesc
+s'a capteze mai bine indiciile din imagini astfel 'inc'at similaritaea sau
+disimilaritatea dintre dou'a imagini s'a fie reprezentativ'a dat fiind reprezenta'rile
+calculate. Un alt pas unde au fost adoptate abord'ari \textbf{\textit{deep learning} (DL)} este
+partea de extragere a punctelor saliente din imagini \textbf{TODO: add some name keypoints in here}.
+Odata adoptate 'in detec'tia punctelor, urmatorul pas a fost adoptarea lor 'in pasul de potrivire
+\textbf{TODO: Add some names in here}. Av'and 'in vedere c'a puterea de reprezentare a
+abord'arilor \textbf{DL}
+este mai mare, un pas important in calcularea geometriei 'intre doua camere a fost
+dezvoltarea metodelor
+de potrivire dens'a. 'In cazult detect'arii 'si potrivirii punctelor, acest lucru se
+'int'ampla 'in doi pa'si.  Spre deosebire de aceast'a abordarea, potrivirea dens'a se
+petrece 'intr-un pas; intrarea 'intr-un astfel de pas este o perehce de dou'a imagini.
+Avantajul abord'arii dense este c'a num'arul punctelor saliente 'intre dou'a imagini este
+mai mare dec'at daca s-ar face detectare 'si potrivirea 'in doi pa'si. Un alt aspect
+important este c'a folosind abordarea dens'a, detectarea punctelor saliente 'in imagini
+cu texturi minimaliste  prezint'a acurate'te mai mare. 'Ins'a un dejavantaj fa't'a de
+abordarea 'in doi pasi este complexitatea de computatie. Costul ridicat de calcul vine din faptul
+c'a solu'tia dens'a trebuie sa fie exectut'a pentru fiecare pereche propus'a 'in pasul de creare de
+perechi, iar punctele detectate pentru o pereche de imagini nu pot sa fie refolosite. Chiar dac'a
+generarea perechilor nu este exhaustiv'a, num'arul perechilor poate s'a creasc'a destul de tare.
+O astfel de problem'a nu exist'a 'in cazul abord'arii 'in doi pa'si deoarece odat'a
+calculate punctele saliente, acestea se pot refolosi pentru calcularea potrivirilor;
+chiar dac'a potrivirile trebuie calculate pentru fiecare pereche, costul este mult mai
+sc'azut dec'at 'in cazul abord'arii dense.
+
+O alt'a component'a atins'a de 'inv'a'tarea profunde este optimizarea global'a -
+\textbf{\textit{Bundle Adjustment}(BF)}.  P'an'a 'in acest punct, starea reconstruc'tiei
+este un graf al scenei, unde imaginilie au fost 'inregistrate 'si un set de puncte
+reconstruite (triangulate); starea scenei fiind una semi-reconstruite deoarece fiecare pas adaug'a
+eroari, acestea propagandu-se de la un pas la altul, fac ca reconstruct'ia sa nu fie aliniat'a. 
+Astfel pentru avea o acurate'te mai mare, punctele 'si pozi'tia camerelor trebuie s'a fie optimizate
+simultan - ca 'si un "bundle" de raze. La fel ca 'si 'in celelalte cazuri, trecerea la o variant'a 
+de 'inv'a'tare profunda este una logica. 'In aceast'a direc'tie au fost mai multe abord'ari \textbf{TODO: add some}
+
+Pe l\ia nga toate acestea, cea mai nou'a abordare c\ia nd vine vorba de reconstruc'tie este folosirea 
+'inv'a't'arii profunde \textit{end-to-end}. 
+
+Dup'a cum a fost specificat 'si mai 'inainte, c\ia nd vine vorba de reconstruc'tia 'in contexte reale,
+pipeline de reconstruc'tie trebuie sa fie 'in stare nu doar s'a fac'a reconstruc'tia, ci 'si s'a o fac'a astfel
+'inc'at scenele din dataset s'a fie separate - s'a nu existe 'intrepatrunderi 'intre cele dou'a scene. Chiar 
+dac'a pipeline-ul de reconstruc'tie incremental'a poate s'a gestioneze aceste cazuri, prepararea perechile 
+poate s'a aduc'a 'imbun'at'a'tiri semnificative. Un alt avantaj al unei bune prepar'ari de perechi este faptul
+c'a potrivirea dens'a poate s'a beneficieze de pe urma acesteia.
+
+Problema abordat'a in contextul acestei lucr'ari este reconstruc'tia si calcularea
+pozi'tiei camerelor 'intr-o context c\ia t mai apropiat de lumea real'a. Pentru reconstruc'tie
+se va pune accentul pe folosirea modului dens de calcularea a potrivirilor 'si impactul perechilor asupra
+acestor potriviri. Pentru a
+putea experimenta 'intr-un astfel de context, setul de data trebuie s'a fie unul semnificativ. Un set de date 
+ce 'intepline'ste aceste cerin'te se poate g'asi 'in cadrul competi'tiei \imco
+
+\section{Con\c{t}inutul lucr'arii}

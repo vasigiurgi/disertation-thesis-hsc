@@ -1,0 +1,137 @@
+\chapter{Obiectivele cercetării: 5-10\% cca 2.5-5}
+
+Dup'a cum a fost prezentat 'in capitolul precedent, reconstruc'tia scenelor 'int-un context
+real prezint'a mai multe provoc'ari; gestionarea mai multor scene prezente 'intr-un set de
+date, reconstruc'tia scenelor unde imaginile prezint'a preponderent texturi minimaliste,
+seturi imense de date, 'si lista poate continua. 'In cadrul acestei lucr'ari se vrea explorarea
+primelor dou'a aspecte, anume: mai multe scene 'intr-un set de date 'si scene cu texturi minmaliste.
+Seturile de date din cadrul \imco  prezint'a cerin'tele necesare experiment'arii 'in
+contextul eviden'tiat anterior. Dupa cum este de a'steptat 'in cazul unei competi'tii,
+scopul pricipal este ob'tinerea unei metrici c'at mai mari; 'in cazul de fa't'a este
+vorba de \tbit{mean Average Accuracy} \tbf{(mAA)} - \tbf{TODO: ADD a reference to a part
+for maa}o s'a fie explicat'a 'in urm'atoarele capitole.
+'In
+
+Pentru a atinge un scor mai mare, principalele direc'tii de experimetare 'si cercetare
+vor fi urm'atoarele:
+
+\begin{itemize}
+  \item Folosirea 'si evaluarea abord'arilor de calcularea potrivirilor folosind metode dense.
+  \item Evaluare 'si experimetarea cu diferite configur'ari cand vine vorba de pasul de
+    propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
+\end{itemize}
+
+'In continuare se va explica mai 'in detaliu fiecare obiectiv de cercetare.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
+    minimum width=3cm, minimum height=1cm}]
+    \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
+    \node (pairing)        at (5.5, 1.5)  [fill=yellow!20] {Propunerea perechilor};
+    \node (extraction)     at (5.5, -1.5) [fill=yellow!20] {Extragerea punctelor};
+    \node (matching)       at (12, 0)    [fill=yellow!20] {Potrivirea perechilor};
+    \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
+    \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
+    align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
+    reconstruc'tia global'a};
+
+    \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
+    width=5cm]  {Reconstruct'tia 3D 'si pozi'tiile camerelor};
+    \draw[-{Stealth}] (input)      -- (pairing);
+    \draw[-{Stealth}] (input)      -- (extraction);
+    \draw[-{Stealth}] (pairing)    -- (matching);
+    \draw[-{Stealth}] (extraction) -- (matching);
+    \draw[-{Stealth}] (extraction) -- (scene_graph);
+    \draw[-{Stealth}] (matching) -- (scene_graph);
+    \draw[-{Stealth}] (pairing) -- (scene_graph);
+    \draw[-{Stealth}] (scene_graph) -- (registering_ba);
+    \draw[-{Stealth}] (registering_ba) -- (result);
+  \end{tikzpicture}
+  \caption{Pipeline de reconstruc'tie 'in doi pa'si}
+  \label{fig:two-steps-pipeline}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
+    minimum width=3cm, minimum height=1cm}]
+    \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
+    \node (pairing)        at (7, 0)  [fill=yellow!20] {Propunerea perechilor};
+    \node (dense_matching)       at (10, -1.6)    [fill=yellow!20, text width=7.5cm] {Potrivirea dens'a a
+    perechilor (Extragere punctelor este implicit'a)};
+    \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
+    \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
+    align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
+    reconstruc'tia global'a};
+    \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
+    width=5cm]  {Reconstruct'tia 3D 'si pozi'tiile camerelor};
+
+    \draw[-{Stealth}] (input)  -- (dense_matching);
+    \draw[-{Stealth}] (pairing)  -- (dense_matching);
+    \draw[-{Stealth}] (dense_matching) -- (scene_graph);
+    \draw[-{Stealth}] (scene_graph) -- (registering_ba);
+    \draw[-{Stealth}] (registering_ba) -- (result);
+  \end{tikzpicture}
+  \caption{Pipeline de reconstruc'tie cu potrivire dens'a}
+  \label{fig:dense-matching-pipeline}
+\end{figure}
+
+\subsubsection{Folosirea 'si evaluarea abord'arilor de calcularea potrivirilor folosind
+metode dense}
+\label{subsec:metode-dense}
+Potrivit exemplific'arilor prezentate 'in capitolul precedent, metodele dense de
+detectare a punctelor saliente prezint'a avantaje fa'ta de metodele de detec'tie 'in doi
+pa'si. Avantajul cel mai proeminent fiind detec'tia punctelor 'in imginile cu texturi mai
+pu'tin complexe. 'Ins'a acest avantaj este balansat de costul mare de computa'tie -
+computa'tia punctelor 'si a potrivirilor pentru un numar mare de perechi de imagini devine
+costisitor. Astfel, pentru a putea valorifica aceast'a method, anumite lucruri trebuie sa
+fie 'imbun'at'a'tite.
+
+Av\ia nd 'in vedere c'a un sistem \sfmb (dup'a cum se poate vedea 'in
+\figg{\ref{fig:two-steps-pipeline}})  'intr-o form'a de pipeline, pasul de detec'tie 'si
+potrivire este direct influen'tat de pasul precedent, 'si anume pasul de propunere a
+perechilor de imagini - acest tip de 'imbun'at'a'tire va fi explicitat 'in
+\secc{\ref{subsec:propunere-perechi}}. O alt'a variant'a de 'inbun'at'a'tire este a'ctionarea
+asupra pasului de detec'tie 'si potrivire. 'In cadrul acestei lucr'ari se vor explora urm'atoarele:
+\begin{itemize}
+  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Avantajul
+    detect'ari dense vin din faptul c'a fiecare detectare 'si potrivire personaliat pe o
+    pereche de imagini, 'ins'a acest lucru aduce 'si dezavantajul perfoman'tei. Dupa cum
+    ii spune 'si numele, detectarea dens'a rezult'a 'intr-un numar mare de puncte, astfel
+    c\ia nd vine vorba de perechi ce se afla 'intr-o relatie de transivitate; dac'a avem
+    potrivirea calculat'a pt perechile (\textit{A, B}) 'si (\textit{B, C}), atunci se poate
+    'incerca refolosirea punctelor pentru perechea (\textit{A, C}), nefiind necesar'a folosirea
+    modelului de potrivire dens'a. Proprietatea de tranzitivitate poate s'a fie aplicat'a
+    pe o 'inl\ia n'tuire de mai multe perechi. Desigur, aceste aspecte vor fi supuse
+    experiment'arii.
+  \item \textbf{Modificarea arhitecturii astfel 'inc\ia t reprezent'arile interne s'a fie
+    refolosite} - Dup'a cum se poate vedea in \cite{dust3rgeometric3dvisionwang2024},
+    \cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024},
+    \cite{groundingimagematching3dleroy2024} - lista poate continua - 'in preponderen'ta,
+    arhitectura odaptat'a este un de \tit{encoder-decoder}; partea de \tit{encode} fiind aplic'at'a
+    pe imagini 'intr-o manier'a similar'a cu re'telele siameze, iar partea de
+    \tit{decoder} find aplicat'a 'intr-o
+    manier'a de \tit{cross-attention}. Profit\ia nd de faptul c'a imginile nu
+    iterac'tioneaz'a 'intre esel c\ia nd vine vorba de \tit{encoder}, este 'indeajuns ca
+    partea de \tit{encoder} s'a fie aplicat'a doar o singur'a date pe imagini, dup'a
+    care, pe reprezent'arile rezultate 'in urma modului \tit{encoder} s'a fie aplicat
+    modulul de potrivir - modulul ce con'tine componenta de \tit{cross-encoder}. Bine'inteles,
+    memoizarea poate s'a fie aplicat'a 'intr-un mod 'si mai granular, dar 'in cazul acestei lucr'ari
+    se va aplica doar la nivelul modulului de \tit{encoder}.
+\end{itemize}
+
+\subsubsection{Evaluare 'si experimetarea cu diferite configur'ari cand vine vorba de pasul de
+  propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
+}
+\label{subsec:propunere-perechi}
+
+Chiar dac'a se foloses'te o metod'a dens'a de calculare a detec'tiilor 'si a
+potrivirilor, dependent'a fa't'a de pasul de propunere a perechilor se m'are'ste; deoarece
+detec'tia dens'a este mai costisitoare dec'at cea rar'a, numarul de execu'tii a modului de
+potrivire este direct condi'tionat de pasul de propure de perechi -
+este singurul pas de care depinde acest modul de potrivire, dup'a cum se poate vedea 'in
+\figgss{} \ref{fig:two-steps-pipeline} 'si \ref{fig:dense-matching-pipeline}. Astfel, pentru a
+putea restr\ia nge numarul de perechi este noveie de experimentare cu mai multe modele de
+reprezentare 'si folosirea diferitelor euristici.
+

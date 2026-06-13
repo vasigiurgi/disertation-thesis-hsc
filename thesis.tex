@@ -1,0 +1,402 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% File: thesis.tex
+%%%
+%%% =============================================
+%%% This file contains a template that can be used with the package
+%%% cs.sty and LaTeX2e to produce a thesis that meets the requirements
+%%% of the Computer Science Department from the Technical University
+% of Cluj-Napoca
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt,a4paper,twoside]{report}
+\usepackage{textcomp}
+\usepackage{cs}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage{amsmath,amsbsy}
+\usepackage{amssymb}
+\usepackage[matrix,arrow]{xy}
+\usepackage{ae,aecompl}
+\usepackage{amstext}
+\usepackage{graphics}
+\usepackage{ae,aecompl}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{color}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\usepackage{tabularx}
+
+\usepackage{hyperref}
+
+\usepackage[english,romanian]{babel}
+\usepackage{pgfpages}
+
+\usepackage{ucs}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\lstset{%
+  language=C,
+  basicstyle=\ttfamily,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  escapechar=\#,
+  emphstyle=\bfseries\color{red}
+}
+
+\usepackage{ifpdf}
+
+\graphicspath{{figures/}}
+\ifpdf
+\DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+\DeclareGraphicsExtensions{.eps}
+\fi
+
+% \mastersthesis
+\diplomathesis
+% \leftchapter
+\centerchapter
+% \rightchapter
+\singlespace
+% \oneandhalfspace
+% \doublespace
+\pagestyle{fancy}
+%% ── Palette ──────────────────────────────────────────────────────────────────
+\definecolor{clGray}    {HTML}{D3D1C7}
+\definecolor{clGrayDk}  {HTML}{5F5E5A}
+\definecolor{clGrayMd}  {HTML}{888780}
+\definecolor{clBlue}    {HTML}{B5D4F4}
+\definecolor{clBlueDk}  {HTML}{185FA5}
+\definecolor{clBlueMd}  {HTML}{378ADD}
+\definecolor{clTeal}    {HTML}{9FE1CB}
+\definecolor{clTealDk}  {HTML}{0F6E56}
+\definecolor{clTealMd}  {HTML}{1D9E75}
+\definecolor{clPurple}  {HTML}{CECBF6}
+\definecolor{clPurpleDk}{HTML}{534AB7}
+\definecolor{clPurpleMd}{HTML}{7F77DD}
+\definecolor{clAmber}   {HTML}{FAC775}
+\definecolor{clAmberDk} {HTML}{854F0B}
+\definecolor{clAmberMd} {HTML}{BA7517}
+\definecolor{clCoral}   {HTML}{F5C4B3}
+\definecolor{clCoralDk} {HTML}{993C1D}
+\definecolor{clCoralMd} {HTML}{D85A30}
+\definecolor{clGreen}   {HTML}{C0DD97}
+\definecolor{clGreenDk} {HTML}{3B6D11}
+\definecolor{clGreenMd} {HTML}{639922}
+\definecolor{clPink}    {HTML}{F4C0D1}
+\definecolor{clPinkDk}  {HTML}{993556}
+\definecolor{clPinkMd}  {HTML}{D4537E}
+\definecolor{spinecolor}{HTML}{B4B2A9}
+\definecolor{yearclr}   {HTML}{888780}
+
+%% ── TikZ styles ──────────────────────────────────────────────────────────────
+\tikzset{
+  tnode/.style 2 args={
+    draw=#2, fill=#1, rounded corners=4pt,
+    text width=3.5cm, align=left,
+    inner sep=4pt, font=\footnotesize, line width=0.4pt
+  },
+  tdot/.style={
+    circle, fill=#1, minimum size=9pt,
+    inner sep=0pt, draw=#1!70!black, line width=0.4pt
+  },
+}
+
+%% ── Node macros (left / right of vertical spine at x=0) ─────────────────────
+\newcommand{\tlleft}[6]{%
+  \node[tdot=#3] at (0,#1){};
+  \draw[spinecolor!60,line width=0.4pt](-0.10,#1)--(-0.40,#1);
+  \node[tnode={#2}{#3},anchor=east] at (-0.46,#1){%
+    \textcolor{#4}{\scriptsize #6}};
+  \node[font=\tiny\bfseries,text=yearclr,anchor=west] at (0.12,#1){#5};}
+
+\newcommand{\tlright}[6]{%
+  \node[tdot=#3] at (0,#1){};
+  \draw[spinecolor!60,line width=0.4pt](0.10,#1)--(0.40,#1);
+  \node[tnode={#2}{#3},anchor=west] at (0.46,#1){%
+    \textcolor{#4}{\scriptsize #6}};
+  \node[font=\tiny\bfseries,text=yearclr,anchor=east] at (-0.12,#1){#5};}
+
+\newcommand{\ia}[0]{\^{a}}
+\newcommand{\footurl}[1]{\footnote{\url{#1}}}
+\newcommand{\tbit}[1]{\textbf{\textit{#1}}}
+\newcommand{\tit}[1]{\textit{#1}}
+\newcommand{\tbf}[1]{\textbf{#1}}
+\newcommand{\sfmb}[0]{\textbf{SfM} }
+\newcommand{\figg}[1]{\tit{Figura} #1}
+
+\newcommand{\figgs}[0]{\tit{Figuri}}
+\newcommand{\figgss}[0]{\tit{Figurile}}
+\newcommand{\secc}[1]{\tit{Sec\c{t}iunea} #1}
+
+\newcommand{\mypluspos}{+}
+\catcode`\+=13
+\def+#1{\ifmmode\mypluspos#1\else\ifx#1a\^{a}\else\mypluspos#1\fi\fi}
+\newcommand{\myqqapos}{'}
+\catcode`\'=13
+\newcommand{'}[1]
+{\ifmmode {}^\prime \noexpand#1%
+  \else\ifx#1a\u{a}%
+  \else\ifx#1i\^{\i}%
+  \else\ifx#1s\c{s}%
+  \else\ifx#1t\c{t}%
+  \else\ifx#1A\u{A}%
+  \else\ifx#1I\^{I}%
+  \else\ifx#1S\c{S}%
+  \else\ifx#1T\c{T}%
+  \else\ifx#1'\myqqapos%"
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+  \fi%
+}
+
+\renewcommand{\thesisauthor}{Han'tig 'Stefan Cristian}    %% Your name.
+\renewcommand{\thesismonth}{Iulie}     %% Your month of graduation.
+\renewcommand{\thesisyear}{2026}      %% Your year of graduation.
+\renewcommand{\thesistitle}{TITLUL LUCRĂRII DE DISERTAȚIE}
+\renewcommand{\thesissupervisor}{Prof. Dr. Ing. Oniga Florin Ioan}
+\newcommand{\utcnlogo}{\includegraphics[width=14.5cm]{sigla.jpg}}
+
+%\renewcommand{\thesisdedication}{P'arin'tilor mei}
+
+\begin{document}
+\newcommand{\imco}[0]{\textit{Image Matching Challenge 2025 Ongoing}\footnote{\url{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}} }
+\begin{titlepage}
+  \vspace*{-3cm}
+  %\noindent \includegraphics*[width=6.04in, height=0.98in,
+  % keepaspectratio=false]{sigla}
+  \utcnlogo
+  \begin{center}
+    \textbf{FACULTATEA DE AUTOMATICĂ ȘI CALCULATOARE}\\
+    \textbf{DEPARTAMENTUL CALCULATOARE}\\
+
+    \vspace{5cm}
+
+    \Large {\textbf\thesistitle \\}
+    \vspace {1cm}
+    \large {LUCRARE DE DISERTAȚIE}\\
+
+    \vspace{8cm}
+
+    %\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+    \begin{tabularx}{\textwidth}{r l}
+      Absolvent masterand:   &  \textbf\thesisauthor \\
+      & \\
+      Coordonator științific:  & \textbf\thesissupervisor \\
+    \end{tabularx}
+
+    \vspace{2.5cm}
+
+    %\vspace{\stretch{1}}
+    \thesismonth, \thesisyear %Iulie, 2025\\
+  \end{center}
+\end{titlepage}
+
+\begin{titlepage}
+  \phantom{1}
+\end{titlepage}
+
+\begin{titlepage}
+  \vspace*{-3cm}
+  %\noindent \includegraphics*[width=6.04in, height=0.98in,
+  % keepaspectratio=false]{sigla}
+  \utcnlogo
+  \begin{center}
+    \textbf{FACULTATEA DE AUTOMATICĂ ȘI CALCULATOARE}\\
+    \textbf{DEPARTAMENTUL CALCULATOARE}\\
+
+    \vspace{1cm}
+
+    \newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+    \begin{tabularx}{\textwidth}{lR}
+      DECAN & DIRECTOR DEPARTAMENT \\
+      \textbf{Prof.Dr.Ing. Vlad MUREȘAN} & \textbf{Prof.Dr.Ing.
+      Rodica POTOLEA}\\
+    \end{tabularx}
+
+    \vspace {3.5cm}
+
+    Student masterand:  \textbf\thesisauthor
+    \vspace{1cm}
+
+    \large \textbf\thesistitle \\
+    \vspace {1cm}
+
+  \end{center}
+
+  % \vspace{1cm}
+
+  \begin{flushleft}
+    \begin{enumerate}
+      \item \textbf{Enunțul temei:} \textit{Scurtă descriere a temei
+        lucrării de disertație și datele inițiale}
+
+      \item \textbf{Conținutul lucrării:} \textit{(enumerarea
+          părților componente) Exemplu: Pagina de prezentare,
+          aprecierile coordonatorului, titlul capitolului 1, titlul
+        capitolului 2, \dots, titlul capitolului n, bibliografie, anexe.}
+
+      \item \textbf{Locul documentării:} \textit{Exemplu:} UTCN, Cluj-Napoca
+
+      \item \textbf{Consultanți:}
+
+      \item \textbf{Data emiterii temei:} \textit{Exemplu:} noiembrie 2025
+
+      \item \textbf{Data predării:} \textit{Exemplu:} 5 iulie 2026
+    \end{enumerate}
+
+  \end{flushleft}
+
+  \vspace{3.5cm}
+
+  \begin{center}
+    \newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+    \begin{tabularx}{\textwidth}{X X}  %{lR}
+      & Student masterand: \dotfill \\
+      & \\
+      & Coordonator științific: \dotfill \\
+    \end{tabularx}
+
+    %\vspace{\stretch{1}}
+
+  \end{center}
+
+\end{titlepage}
+
+\begin{titlepage}
+  \phantom{1}
+\end{titlepage}
+
+\begin{titlepage}
+  \vspace*{-3cm}
+  %\noindent \includegraphics*[width=6.04in, height=0.98in,
+  % keepaspectratio=false]{sigla}
+  \utcnlogo
+  \begin{center}
+    \textbf{FACULTATEA DE AUTOMATICĂ ȘI CALCULATOARE}\\
+    \textbf{DEPARTAMENTUL CALCULATOARE}\\
+  \end{center}
+
+  \vspace{2cm}
+
+  \begin{center}
+    \textbf{Declarație pe proprie răspundere privind \\
+    autenticitatea lucrării de disertație}
+  \end{center}
+
+  \vspace{1cm}
+
+  Subsemnatul(a) \thesisauthor, legitimat(ă) cu \dots \dots seria
+  \dots \dots nr. \dots \dots \dots,
+  CNP \dots \dots \dots \dots \dots \dots \dots \dots, autorul
+  lucrării \thesistitle, elaborată  în vederea susținerii
+  examenului de finalizare a studiilor de disertație la Facultatea de
+  Automatică și Calculatoare, Programul de studii
+  \dots \dots \dots \dots \dots \dots \dots \dots \dots \dots \dots,
+  din cadrul Universității
+  Tehnice din Cluj-Napoca, sesiunea \dots \dots (iulie/septembrie)
+  \dots \dots a anului universitar 2025-2026, declar pe
+  proprie răspundere că această lucrare este rezultatul propriei
+  activități intelectuale, pe baza cercetărilor mele
+  şi pe baza informațiilor obținute din surse care au fost citate în
+  textul lucrării și în bibliografie.
+
+  Declar că această lucrare nu conține porțiuni plagiate, iar sursele
+  bibliografice au fost folosite cu respectarea
+  legislației române și a convențiilor internaționale privind
+  drepturile de autor.
+
+  Declar, de asemenea, că această lucrare nu a mai fost prezentată în
+  fața unei alte comisii de examen de disertație.
+
+  În cazul constatării ulterioare a unor declarații false, voi
+  suporta sancțiunile administrative, respectiv,
+  \textit{anularea examenului de disertație}.
+
+  Sunt de acord ca, pe tot parcursul vieții, în cazul în care este
+  necesar și se va dori verificarea
+  autenticității lucrării mele să fiu identificat și verificat în
+  baza datelor declarate de mine.
+  \vspace{3cm}
+
+  \newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+  \hspace{-1cm}
+  \begin{tabularx}{\textwidth}{l R l}  %{lR}
+    Data & \thesisauthor & \\
+    & \\
+    \dots \dots \dots \dots  &  \dots \dots \dots \dots \dots \dots
+    \dots \dots &  \\
+    & \textit{Semnătura} &
+  \end{tabularx}
+
+\end{titlepage}
+
+\begin{titlepage}
+  \phantom{1}
+\end{titlepage}
+
+%\pagestyle{headings}
+
+\newenvironment{definition}[1][Definiție.]{
+  \begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}]}{
+\end{trivlist}}
+
+% ABSTRACT
+%\begin{abstract}
+% Descrierea sumară a lucrării, în câteva fraze.
+%\end{abstract}
+
+%\begin{titlepage}
+%\phantom{1}
+%\end{titlepage}
+
+%\thesistitle                    %% Generate the title page.
+%\authordeclarationpage                %% Generate the declaration page.
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\tableofcontents
+\newpage
+
+%\listoftables
+%\listoffigures
+
+\clearpage
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{ch1}
+\include{ch2}
+\include{ch3}
+\include{ch4}
+\include{ch5}
+\include{ch6}
+% \include{ch7}
+% \include{ch8}
+
+%\addcontentsline {toc}{chapter}{Bibliography}
+\bibliographystyle{IEEEtran}
+\bibliography{thesis}%same file name as for .bib
+
+\include{apendix}
+
+\end{document}
