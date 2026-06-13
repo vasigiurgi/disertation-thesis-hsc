@@ -1,33 +1,39 @@
 \chapter{Prezentarea proiectului}
 
-\section{Precizări asupra conținutului și a modului de organizare}
+Dup'a cum fost subliniat 'si 'in capitolul de introducere, domneiul de reconstruc'tie 3D
+prezint'a o zon'a de interes deoarece ie'sire unui sistem \tit{sfm} sau \tit{slam} este util
+c\ia nd vine vorba de sarcini ulterioare. Astfel dezvoltarea unui sistem robust cu o acurete'te
+ridicat'a devine un scop important c\i and vine vorba de imbun'at'a'tirea tehnicilor 'in domeniul
+de viziune artificial'a. Un alt aspect important este context de aplicare acestor tehnici, deoarece
+c\ia nd vine vorba de aplica'tii reale, majoritate seturilor de date din lumea real'a prezint'a
+provoc'ari. 'In acest caz, un sistem de reconstruc'tie trebuie s'a fie 'in stare s'a disting'a
+'intre scene, chiar dac'a acestea sunt intrep'atrunse -- intr-un set de date imaginile
+provin de la mai multe scene. La fel de important este 'si complexitatea computa'tional'a,
+m'arimea unui set de date chiar 'si daca ii de c'ateva sute de imagini, poate s'a
+prezinte dificult'a'ti. Deoarece plaja beneficiare 'in urmaa unui astfel de sistem este mare, 'si
+abordarea trebuie s'a suporte scene din diferite medii: \tit{indor}, \tit{outdoor}, imagini cu
+teexturi minimaliste.
 
-Împreună cu capitolul următor reprezintă cca. 70\% din lucrare.
+Lu\ia nd aceste lucruri 'in considerare, construc'tia sistemului trebuie s'a 'tin'a cont de faptul
+c'a trebuie s'a func'tioneze 'intr-un context cu set de date neomogen, s'a fie aplicabil
+fie pe scene at'at \tit{indor}, c'at 'si pe cele \tit{outdoor}, 'si s'a fie func'tional 'in scenarii
+ce con'tin imagini cu textur'a minimaliste. Acest fiind spuse, 'in um'atoarele
+subcapitole se va prezenta
+arhitectura abordat'a, iar 'in capitolele ce urmeaz'a se vor prezenta diferite moduri de 'incercare
+de 'imbun'at'a'tire a sistemului.
 
-Titlul acestui capitol nu este unul impus și nici nu corespunde
-neapărat unui singur capitol.
-Titlul indică mai degrabă o parte (importantă și centrală, de altfel)
-a lucrării, în care se prezintă
-ceea ce s-a realizat efectiv: contribuțiile autorului. Organizarea
-acestei părți este dependentă și
-specifică fiecărei lucrări în parte și este stabilită de către
-fiecare autor după cum i se pare mai
-potrivit pentru tema lui. Ea poate cuprinde prezentarea unor concepte
-teoretice (unelte sau tehnici
-  matematice folosite în lucrare, prezentarea sau introducerea unor
-concepte teoretice etc.),  o
-analiză a diferitelor metode/algoritmi/tehnologii etc. luate în
-considerare sau dezvoltate de către
-autor, o prezentare a unui design (mai mult sau mai puțin detaliat)
-sau chiar detalii a unei
-eventuale implementări/prototip, dacă e cazul.
+\section{Arhitectura sistemului de reconstruc'tie}
 
-Trebuie remarcat însă faptul că această parte reprezintă contribuția
-personală a autorului, și în nici
-un caz ea nu poate fi sinteza unor texte preluate din alte surse.
-Prin urmare, orice informații sunt
-prezentate aici, ele trebuie să corespundă cel puțin unei
-interpretări/analize critice personale a
-autorului, dacă nu chiar unor idei originale ale acestuia.
+Problema ce se vrea rezolvat'a 'in cazul de fa't'a este colcularea parametrilor extriseci ai camerei
+'intr-un context ce reflect'a lumea real'a. Pentru a atinge acest scop, abordarea
+folosit'a este bazat'a pe sistem de reconstruc'tie incremental'a \tit{colmap}. Deoarece
+'in cazult de fa't'a se vrea reconstruc'tia folosind un set de date neomogen, setul
+con'tin\ia nd mai multe scene, reconstruc'ti incremental'a rezolv'a inplicit aceast'a
+problem'a datorit'a modului 'in care a fost proiecta'ta. Desigur, acest func'tionalitate
+se reg'ase'ste 'si 'in \tit{colmap}. Folosind \tit{colmap} ca 'si sistem de baz'a, se
+poate 'intelege c'a arhitectura de baz'a o sa fie cea standard \figg{\ref{cap4:arch/arch}}
 
-\subsection{Subsecțiune}
+\begin{figure}
+
+\label{cap4:arch/arch}
+\end{figure}
