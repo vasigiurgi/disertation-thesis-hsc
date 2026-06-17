@@ -1,14 +1,15 @@
 \chapter{Studiu bibliografic: 10-15\% 5-7.5 pags}
+\label{ch3}
 
 Istoria domeniului de reconstruc'tie 3D se 'intinde  pe mai bine de 5 decenii
-(\figg{\ref{fig:field-history}}). De-a lungul acestor decenii, chiar dac'a domeniul
+(\figg{\ref{fig:ch3:field-history}}). De-a lungul acestor decenii, chiar dac'a domeniul
 a evoluat, anumite abord'ari 'inca sunt folosite chiar 'si in contextul actual,
 multe formul'ari fiind adaptate pentru a putea fi optimizate folosind framework-ul
 de 'inv'a'tare profund'a. 'In contextul acestei lucr'ari, solu'tiile explorate
 vor fi o combina'tie 'intre cele dou'a tipuri de abord'ari; solu'tia consacrat'a de
 \sfmb cu module construite folosind 'inv'a'tarea profund'a. 'In sec'tiuna urm'atoare se
 va descrie starea actual'a a domeniului. Dup'a cum se 'stie, arhitectura \sfmb este de
-forma unui pipeline (\figg{\ref{fig:two-steps-pipeline}}), fiind prezente mai multe
+forma unui pipeline (\figg{\ref{fig:ch2:two-steps-pipeline}}), fiind prezente mai multe
 module, studiul bibliografic fiind prezentat pentru fiecare dintre aceste module 'in parte.
 
 \begin{figure}[htbp]
@@ -50,10 +51,12 @@ module, studiul bibliografic fiind prezentat pentru fiecare dintre aceste module
 
   \end{tikzpicture}%
   \caption{Axa istoric'a a domeniului de reconstruc'tie 3D }
-  \label{fig:field-history}
+  \label{fig:ch3:field-history}
 \end{figure}
 
 \section{Arhitectura SfM}
+\label{ch3:SfM-Architecture}
+
 Arhitectura standard 'in materie de \tit{Structure from Motion} const'a 'in mai multe module
 a'sezate 'intr-o structur'a de \tit{pipeline} cu o dependen't'a mai mult sau mai pu'tin
 sceven'tial'a. Ca 'si 'in intrare, tipul de date folosit este un set nestructurat de
@@ -72,7 +75,7 @@ standard de \tit{sfm}, dar 'in care deciziile de configurare a pa'silor sunt opt
 astfel 'inc'at erorile acumulate s'a fie c'at mai minime, iar reconstruc'tia c'at mai robust'a.
 O astfel de decizie este selectarea imaginii urm'atoare ce trebuie s'a fie 'inregistrat'a; selec'tia
 se face pe baza unui score ce m'asoar'a distribu'tia punctelor din imagine. Acest lucru
-poate fi mai ales exploatat 'in cazul detec'tiilor dense \ref{section:dense-matching}. Un
+poate fi mai ales exploatat 'in cazul detec'tiilor dense \ref{ch3:Dense-Matching}. Un
 alt aspect important este decizia de a mina vizualiz'arile redundante, optimizarea
 f'ac\ia ndu-se pe un calup de imagini, nu pe fiecare individual. Un aspect foarte important 'in
 acest caz este posibilitatea aplica'tiei de a reconstrui mia multe submodele, acest lucru
@@ -118,7 +121,7 @@ capitole o s'a fie prezentate diferite abord'ari pentru fiecare pas specific, cu
 nd cu o prezentarea a metodelor de 'inv'a'tare profund'a \tit{end-to-end}.
 
 \section{Generarea perechilor de imagini}
-\label{section:cap3/pair-proposal}
+\label{ch3:Pair-Proposal}
 
 Pasul de propunere a imaginilor este, de multe ori un pas de ini'tializare, poate s'a
 influen'teze reconstruc'tia final'a 'si modul de calculare a acesteia. Acesta poate
@@ -134,7 +137,7 @@ au ap'arut mai multe tehnici care fac fix asta. Pasul de propunere a perechilor 
 fapt, scopul de a detecta perechile ce imagini ce prezint'a un oarecare nivel de covizbilitate.
 Pentru mult timp,'in acest pas se folosea o combina'tie de \tit{bag-of-words} aplicat pe
 descriptorii rezulta'ti 'in urma pasului de detec'tie a punctelor saliente
-\ref{section:cap3/keypoint-detection}. Bine'inteles, tehnici precum \tbit{Vector of
+\ref{ch3:Keypoint-Detection}. Bine'inteles, tehnici precum \tbit{Vector of
 Locally Aggregated Descriptors  (VLAD)} au venit ca 'si o 'imbun'at'a'tire pentru
 abordarea \tit{bag-of-words}. Scopul acestor descriptori este de a calcula o reprezentare
 a imagini astfel 'inc'at 'in momentul c'aut'arii, imaginile similar s'a fie returnate. Dup'a
@@ -165,7 +168,7 @@ perechilor. Astfel, dup'a cum se poate vedea 'si mai sus, algoritmii baza'ti pe
 calcularea perechilor.
 
 \section{Detec'tia punctelor saliente}
-\label{section:cap3/keypoint-detection}
+\label{ch3:Keypoint-Detection}
 
 Detectarea punctelor saliente reprezint'a un pas fundamental 'in cadrul pipeline-ului
 de reconstruc'tie 3D, scopul acestuia fiind identificarea unor puncte de interes robuste
@@ -235,6 +238,8 @@ o robuste'te superioar'a 'in scenariile cu iluminare dificil'a, texturi repetiti
 schimb'ari mari de punct de vedere, cu pre'tul unui cost computa'tional mai ridicat.
 
 \section{Potrivirea punctelor saliente}
+\label{ch3:Keypoint-Matching}
+
 Dup'a cum 'ii zice 'si numele, pasul curent are ca scop potrivirea punctelor detectate
 'in pasul anterior. Pentru a fi posibil'a aceast'a potrivire, pentru fiecare punct detectat
 trebuie s'a existe 'si un descriptor. Pentru a 'sti care coordonate 2D din prima imagine
@@ -281,7 +286,7 @@ folosind algoritmul \tit{RANSAC} - folosirea acestei metode este detaliata 'in
 \cite{schoenberger2016sfm}.
 
 \section{Potrivirea dens'a}
-\label{section:dense-matching}
+\label{ch3:Dense-Matching}
 
 Dup'a adoptarea solu'tiilor de tipul \tit{deep learning} pentru detectarea 'si potrivirea
 punctelor saliente, urm'atorul pas s-a orientat c'atre potrivirea dens'a. Un pas 'in
