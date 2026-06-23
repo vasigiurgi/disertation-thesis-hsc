@@ -114,6 +114,7 @@ descrise anumite imbun'at'a'tiri.
 \subsection{Modulul de detec'tie 'si potrivire a punctelor}
 \label{ch4:Arch/Detection-and-Matching}
 
+\tbit{TODO: shcimb'a/scoate Dup'a cum se 'stie deja,}
 Dup'a cum se 'stie deja, pasul de detect'ie 'si potrivire este o parte crucial'a c\ia nd
 vine vorba de acurate'tea reconstruc'tie, a'sa c'a alegerea abordarea aleas'a ar trebui
 s'a prezinte prezinte avantaje date fiind condi'tiile prezentate. Potrivit capitolului
@@ -199,7 +200,15 @@ astfel aceast'a cerint'a de separare. Dup'a cum se 'stie, 'in literatur'a exist'
 ce pot fi folosite pentru procedeul de extragere (\tit{retrieval}). De obicei, aceste
 metode sunt construite cu scopul de a putea extrage imagini ce au fost captate 'in
 aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un se de perechi ini'tiale.
-Aceast'a lucrarea experimenteaz'a cu modelele \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
+\tbit{TODO: reduce ambiguitatea} Aceast'a lucrarea experimenteaz'a cu modelele \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
+\tbit{TODO: an example using an image}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
+  \caption{Propunerea perechilod de imagini}
+  \label{fig:ch4:arch/pair-proposal}
+\end{figure}
 
 Un lucru important de luat 'in considerare este costul coputa'tional ridicat 'in cazul
 folosirii metodelor dense de computare a punctelor 'si potrivirea acestora. Pentru a
@@ -278,7 +287,7 @@ separare. 'In schimb, sistemul colmap este capabil s'a realizeze acest lucru 'in
 imiplicit; are capabilitatea de a reconstrui mai multe modele date fiind un set de
 imagini, a'sa c'a neffind nevoie de adaptarea unui alt modul, ceea ce ar putea 'insemnea
 un cost computa'tional 'in plus.
-
+\tbf{Maybe do not talk about clustering}
 Un rezumat comparativ 'intre aceste dou'a abord'ari va fi prezentat 'in capitollul destinat
 rezultatelor 'si experimentelor.
 
@@ -321,4 +330,53 @@ de performan't'a ar putea fi redus, 'in acest lucru ar induce o pierdere a acura
 'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
 nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
 
+\tbf{TODO: explain the things with mst}
+
 \subsection{Memoizarea condific'arii 'in contextul detec'tiei dense}
+
+\todo{Add a section bottleneck and motivation}
+
+Solu'tia prezentat'a 'in sec'tiunea precedent'a are ca scop reducerea costului de computa'tie
+al pasului de detect'tie 'si potrivire dens'a. Dup'a cum o s'a fie prezentat 'in capitolul destinat
+rezultatelor, procentul potrivirilor reciclate folosind caracteristica tranzitivit'a'tii
+reprezint'a 'in medie $20\%$ din num'arul total de perechi potrivite. Astfel, pentru a
+reduce 'si mai mult costul computa'tional, pe l\ia ng'a abordarea precedent'a, 'in acest capitol
+va fi explicitat'a cea de a dou'a tehnic'a. C\ia nd vine vorba de arhitectura modelelor dense de
+detectare a punctelor, 'in maajoritatea jurilor prezint'a o arhitectur'a de tipul
+\tit{encoder-decoder}. Cele dou'a module 'imp'art'a'sesc dou'a roluri diferite. Rolul modulului
+\tit{encoder} este de a calcula reprezentarea imaginilor primite ca intrare. Rolul
+modulului de \tit{decoder} este de a folosi reprezent'arile calculate de modulul anterior pentru
+a prezice o potrivire 'intre acestea. 'In multe cazuri, modulul de encoder este folosit 'in regim
+de \tit{siamese network}; chiar dac'a ca 'si intrare vin dou'a imagini, 'in etapa de codificare nu
+sunt folosite dou'a re'tele separate, ci o re'tea, aceasta fiind aplicat'a pe ambele
+imagini. O reprezentare generic'a a unei astfel de arhitecturi poate fi observat'a 'in
+\figg{\ref{fig:ch4:dense-caching/generic-architecture}}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
+  \caption{Arhitectura generic'a abordat'a 'in cazul detect'arii dense}
+  \label{fig:ch4:dense-caching/generic-architecture}
+\end{figure}
+
+Dup'a cum se poate 'intelege ('si observa 'in
+\figg{\ref{fig:ch4:dense-caching/generic-architecture}}) din descrierea de mai sus, doar
+modulul de decodificare este nevoit s'a fie executat pentru fiecare pereche
+separat'a. 'In schimb, modulul de codificare este dependent doar de imagini, nu si de
+perechi. Astfel, procedeu de potrivire dens'a se poate sparge 'in doi pa'si. Primul
+pas fiind cel de extragere a reprezent'arilor pentru fiecare imagine. 'In loc ca ecestea
+(reprezent'arile) s'a fie recalculate pentru fiecare pereche propus'a, reprezent'arile se
+stocheaz'a ca apoi s'a fie folosite pentru procedeul de decodare. Pasul de codificare nu
+va suferi nicio modificare, acesta fiind executat pentru fiecare pereche propus'a. Folosind
+acest artificiu, costul computa'tional este redus de la $\mathcal{O}\left(\left(2 \times
+E + D\right) \times P\right)$ la $\mathcal{O}\left(N \times E + D \times P\right)$, unde
+$E = \text{cost \tit{encoder}}$, $D = \text{cost \tit{decoder}}$, $P = \text{num'arul
+perechilor propuse }$, $N = \text{num'arul imaginilor}$. 'In majoritatea cazurilor,
+num'arul de imagini este cu un ordin de m'arime mai mic dec'at cel al perechilor, a'sa
+aceast artifiu are un poten'tial mare de a reduce costul. Un alt aspect 'important este
+faptul c'a modulul de codificare este semnificativ mai mare dec\ia t cel de decodificare.
+Prin reducerea num'arului de aplic'ari ai acestui modul se reduce de fapt constul 'in
+partea cea mai constisitoare. Desigur, aceast artificiu poate fi aplicat mai multor 
+arhitecturi de detec'tie dens'a, nu doar 'in cazul abord'arii \tit{Mast3r}.
+
+\tbf{TODO: Make two separate subsection for mast3r and RoMa}

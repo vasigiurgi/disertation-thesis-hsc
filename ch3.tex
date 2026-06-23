@@ -1,6 +1,14 @@
 \chapter{Studiu bibliografic: 10-15\% 5-7.5 pags}
 \label{ch3}
 
+\tbit{TODO: f'ar'a numele articolelor}
+
+\tbit{TODO: Domeniul baza pe structure from motion}
+
+\tbit{consisten't'a pe acronime}
+
+\tbit{TODO: f'ar'a bold, maxim italic}
+
 Istoria domeniului de reconstruc'tie 3D se 'intinde  pe mai bine de 5 decenii
 (\figg{\ref{fig:ch3:field-history}}). De-a lungul acestor decenii, chiar dac'a domeniul
 a evoluat, anumite abord'ari 'inca sunt folosite chiar 'si in contextul actual,
@@ -50,11 +58,12 @@ module, studiul bibliografic fiind prezentat pentru fiecare dintre aceste module
     {2024}{DUSt3R family}%
 
   \end{tikzpicture}%
-  \caption{Axa istoric'a a domeniului de reconstruc'tie 3D }
+  \
+  \caption{\tbf{reformuleaz'a} Evolu'atia domeniului ...}
   \label{fig:ch3:field-history}
 \end{figure}
 
-\section{Arhitectura SfM}
+\section{Reconstruc'tie 3D folosind mi'scarea camerei}
 \label{ch3:SfM-Architecture}
 
 Arhitectura standard 'in materie de \tit{Structure from Motion} const'a 'in mai multe module
@@ -68,7 +77,7 @@ ce ar ajuta la scopul final, dar 'si ace'sti parametri pot sa fie aproxima'ti. R
 calculat'a prin exploatarea 'indiciilor de covizbilitate 'intre imagini. Covizibilitatea mai apoi
 este exploatat'a pentru a calcula geometria \tit{two-view} 'intre dou'a imagini, cre\ia nd astfel
 un graf de covisibilitate (scen'a). O lucrare ce reprezint'a standardul 'in materie de
-reconstruc'tie 3D este \tbit{COLMAP} \cite{schoenberger2016sfm}. Aceast'a lucrare a fost
+reconstruc'tie 3D este \tit{COLMAP} \cite{schoenberger2016sfm}. Aceast'a lucrare a fost
 pivatal'a pentru dezvoltarea metodelor ulterioare de reconstruc'tie, fie ele metode
 tradi'tionale sau bazate pe 'inv'a'tare profund'a. Lucrarea prezint'a a arhitectur'a
 standard de \tit{sfm}, dar 'in care deciziile de configurare a pa'silor sunt optimiza'ti
@@ -167,10 +176,10 @@ perechilor. Astfel, dup'a cum se poate vedea 'si mai sus, algoritmii baza'ti pe
 'inv'a'tarea profund'a prezin'ta o importan'ta ridicat'a atunci c\ia n vine vorba de
 calcularea perechilor.
 
-\section{Detec'tia punctelor saliente}
+\section{Detec'tia punctelor reprezentative}
 \label{ch3:Keypoint-Detection}
 
-Detectarea punctelor saliente reprezint'a un pas fundamental 'in cadrul pipeline-ului
+Detectarea punctelor reprezentative (\tit{salient points}) reprezint'a un pas fundamental 'in cadrul pipeline-ului
 de reconstruc'tie 3D, scopul acestuia fiind identificarea unor puncte de interes robuste
 'si repetabile 'in imagini, ce pot fi reg'asite 'in mod consistent indiferent de varia'tii
 de iluminare, rota'tie sau scar'a. 'Inainte de apari'tia metodelor bazate pe 'inv'a'tarea
@@ -237,7 +246,7 @@ Fa't'a de metodele clasice, aceste abord'ari bazate pe re'tele neuronale demonst
 o robuste'te superioar'a 'in scenariile cu iluminare dificil'a, texturi repetitive sau
 schimb'ari mari de punct de vedere, cu pre'tul unui cost computa'tional mai ridicat.
 
-\section{Potrivirea punctelor saliente}
+\section{Potrivirea punctelor reprezentative}
 \label{ch3:Keypoint-Matching}
 
 Dup'a cum 'ii zice 'si numele, pasul curent are ca scop potrivirea punctelor detectate
