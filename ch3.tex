@@ -68,51 +68,49 @@ module, studiul bibliografic fiind prezentat pentru fiecare dintre aceste module
 
 Arhitectura standard 'in materie de \tit{Structure from Motion} const'a 'in mai multe module
 a'sezate 'intr-o structur'a de \tit{pipeline} cu o dependen't'a mai mult sau mai pu'tin
-sceven'tial'a. Ca 'si 'in intrare, tipul de date folosit este un set nestructurat de
-imagini. Nestructurat 'inseamn'a ca nu se poate presupune a anume dependen't'a 'intre
+secven'tial'a. Ca 'si 'in intrare, tipul de date folosit este un set nestructurat de
+imagini. Nestructurat 'inseamn'a c'a nu se poate presupune o anume dependen't'a 'intre
 imagini; de exemplu, o dependen't'a temporala', cum se poate observa 'in video-uri. Odat'a setul
 de imagini fiind furnizat, acestea trec prin mai mul'ti pa'si, iar rezultatul final este un set de
-puncte 3D 'si parametrii extrinseci ai camerelor. Cei intrinseci pot fi funriza'ti, ceea
+puncte 3D 'si parametrii extrinseci ai camerelor. Cei intrinseci pot fi furniza'ti, ceea
 ce ar ajuta la scopul final, dar 'si ace'sti parametri pot sa fie aproxima'ti. Reconstruc'tia este
 calculat'a prin exploatarea 'indiciilor de covizbilitate 'intre imagini. Covizibilitatea mai apoi
 este exploatat'a pentru a calcula geometria \tit{two-view} 'intre dou'a imagini, cre\ia nd astfel
 un graf de covisibilitate (scen'a). O lucrare ce reprezint'a standardul 'in materie de
 reconstruc'tie 3D este \tit{COLMAP} \cite{schoenberger2016sfm}. Aceast'a lucrare a fost
-pivatal'a pentru dezvoltarea metodelor ulterioare de reconstruc'tie, fie ele metode
+pivotal'a pentru dezvoltarea metodelor ulterioare de reconstruc'tie, fie ele metode
 tradi'tionale sau bazate pe 'inv'a'tare profund'a. Lucrarea prezint'a a arhitectur'a
-standard de \tit{sfm}, dar 'in care deciziile de configurare a pa'silor sunt optimiza'ti
+standard de \tit{sfm}, dar 'in care deciziile de configurare a pa'silor sunt optimizate
 astfel 'inc'at erorile acumulate s'a fie c'at mai minime, iar reconstruc'tia c'at mai robust'a.
 O astfel de decizie este selectarea imaginii urm'atoare ce trebuie s'a fie 'inregistrat'a; selec'tia
 se face pe baza unui score ce m'asoar'a distribu'tia punctelor din imagine. Acest lucru
 poate fi mai ales exploatat 'in cazul detec'tiilor dense \ref{ch3:Dense-Matching}. Un
 alt aspect important este decizia de a mina vizualiz'arile redundante, optimizarea
 f'ac\ia ndu-se pe un calup de imagini, nu pe fiecare individual. Un aspect foarte important 'in
-acest caz este posibilitatea aplica'tiei de a reconstrui mia multe submodele, acest lucru
-fiind foar important 'in momentul 'in care reconstruc'tia se aplic'a pe un se de date ce con'ti
+acest caz este posibilitatea aplica'tiei de a reconstrui mai multe submodele, acest lucru
+fiind foarte important 'in momentul 'in care reconstruc'tia se aplic'a pe un set de date ce con'tine
 mai multe scene. C\ia nd vine vorba de reconstruc'tia 'intr-un mediul real, o lucrare importan't'a
-'in aceast'a direc'tie este prezentat'a 'in \tbit{Building Rome in a
-day}\cite{rominaday}. Chiar dac'a arhitectura este cea standard, autorii o adaptez'a
-astfel 'in aceasta sa fie aplicabil'a la un set de data de marimea internetului. Un pas
+'in aceast'a direc'tie este prezentat'a 'in \cite{rominaday}. Chiar dac'a arhitectura este cea standard, autorii o adaptez'a
+astfel 'in aceasta sa fie aplicabil'a la un set de date de m'arimea internetului. Un pas
 important c\ia nd vine vorba de reconstruc'tie este cel de propunere a perechilor de
-imagini. Acesta poate influen'ta performan'ta computa'tional'a a reconstruconstruc'tiei,
+imagini. Acesta poate influen'ta performan'ta computa'tional'a a reconstruc'tiei,
 acesta fiind modulul de care autorii lucr'arii prezentate 'in \cite{rominaday} s-au ocupat
 cel mai mult, rezult\ia nd 'intr-un pipeline 'indeajuns de performant pentru a putea fi aplicat
-pe imiginile g'asite de pe internet.
+pe imaginile g'asite de pe internet.
 
 Desigur, domeniul \tit{sfm} a evoluat, calitatea reconstruc'tiilor 'imbun'at'a'tindu-se,
 acestea put\ia nd fi folosite 'in aplica'tii reale, 'ins'a chiar 'si 'in perioada 'in care
 'inv'a'tarea profund'a prezint'a rezultate din ce 'in ce mai bune, 'in cazul \tit{sfm}
-arhitectura standard'inc'a prezint'a rezultate competitive. Desigur, acest pipeline
-standard este augmentat folosind module atrenate prin 'inv'a'tare profund'a. 'In
-\tbit{MP-SfM: Monocular Surface Priors for Robust Structure-from-Motion}
-\cite{pataki2025mpsfmmonocularsurfacepriors} se 'int'ampl'a fix asta, arhitectur'a este
-una standard, 'in modulele folosite sunt schimbate sau augmentate pentru a cre'ste acurate'tea
+arhitectura standard 'inc'a prezint'a rezultate competitive. Desigur, acest pipeline
+standard este augmentat folosind module antrenate prin 'inv'a'tare profund'a. 'In
+\tit{MP-SfM}\cite{pataki2025mpsfmmonocularsurfacepriors} se 'int'ampl'a fix asta, arhitectur'a este
+una standard, iar modulele folosite sunt schimbate sau augmentate pentru a cre'ste acurate'tea
 reconstruc'tiei. \tit{Mp-SfM} augmenteaz'a pipeline-ul de reconstruc'tie folosind modele
 de prezicere a h'ar'tii de ad\ia ncime a unei imagini, astfel punctele rezultate 'in urma
 proiect'arii ad\ia ncimii 'in spa'tiul 3D sunt folosite pentru 'inregistrarea 2D-3D.
-Rafinarea reconstruc'iei se face prin alternarea metodei tradi'tionale de \tit{bundle
+Rafinarea reconstruc'tiei se face prin alternarea metodei tradi'tionale de \tit{bundle
 adjustment} 'si a metodelor de integrare a ad\ia ncimii 'si a normalelor. Un alt pas important
-prezentat 'in lucrare este folosirea h'ar'tilor de a\ia ncime pentru verificarea consisten'tei
+prezentat 'in lucrare este folosirea h'ar'tilor de ad\ia ncime pentru verificarea consisten'tei
 'in momentul 'inregistr'arii imaginilor. Modelul standard \tit{sfm} 'inca este relevant 'si 'in
 contextul actual, noile tehnici preiau multi pa'si consacra'ti, dar introduc 'si alti
 pa'si noi. Dup'a cum s-a vazut 'si in \cite{pataki2025mpsfmmonocularsurfacepriors},
@@ -125,7 +123,7 @@ acestea fiind mai apoi folosite pentru rafinarea 'si optimizarea final'a.
 
 Dup'a cum se poate vedea, domeniul de reconstruc'tie a continuat s'a evolueze, pa'sii
 fiind 'inlocui'ti sau augmenta'ti de abord'arile bazate pe 'inv'a'tare profund'a, 'ins'a
-\tit{pipeline}-ul de reconstrc'tie 'inc'a r'am'ane relevant. A'sa c'a 'in urm'atoarele
+\tit{pipeline}-ul de reconstruc'tie 'inc'a r'am'ane relevant. A'sa c'a 'in urm'atoarele
 capitole o s'a fie prezentate diferite abord'ari pentru fiecare pas specific, culmin\ia
 nd cu o prezentarea a metodelor de 'inv'a'tare profund'a \tit{end-to-end}.
 
@@ -134,30 +132,28 @@ nd cu o prezentarea a metodelor de 'inv'a'tare profund'a \tit{end-to-end}.
 
 Pasul de propunere a imaginilor este, de multe ori un pas de ini'tializare, poate s'a
 influen'teze reconstruc'tia final'a 'si modul de calculare a acesteia. Acesta poate
-s'a decid'a complexitatea computa'tionala; dac'a propunearea este configura'ta gre'sit,
+s'a decid'a complexitatea computa'tionala; dac'a propunerea este configura'ta gre'sit,
 pasul acesta poate s'a rezulte 'in multe perechi \tit{false positive}, ceea ce poate duce la
 o complexitate computa'tional'a ridicat'a. 'In caz contrar, dac'a num'arul de perechi este
-prea mic, multe perechi \tit{tru positive} pot fi neglijate, astfel reconstruc'tia fiind de o
+prea mic, multe perechi \tit{true positive} pot fi neglijate, astfel reconstruc'tia fiind de o
 acurate'te sc\ia zute, ba chiar nerealizabil'a. O op'tiune evident'a este folosirea unei
 tehnici \tit{brute-force} -- consider\ia nd toate perechile. Perechile rezultate cresc
-cuadratic 'in func'tie de num'arul de imagini, deci aceast'a solu'tie nu este una fesabil'a
-'in marea majoratate a cazurilor. Pentru a reduce spa'tiul de c'autare, 'in literatur'a
+cuadratic 'in func'tie de num'arul de imagini, deci aceast'a solu'tie nu este una fezabil'a
+'in marea majoritate a cazurilor. Pentru a reduce spa'tiul de c'autare, 'in literatur'a
 au ap'arut mai multe tehnici care fac fix asta. Pasul de propunere a perechilor are, de
-fapt, scopul de a detecta perechile ce imagini ce prezint'a un oarecare nivel de covizbilitate.
+fapt, scopul de a detecta perechile de imagini ce prezint'a un oarecare nivel de covizbilitate.
 Pentru mult timp,'in acest pas se folosea o combina'tie de \tit{bag-of-words} aplicat pe
 descriptorii rezulta'ti 'in urma pasului de detec'tie a punctelor saliente
-\ref{ch3:Keypoint-Detection}. Bine'inteles, tehnici precum \tbit{Vector of
-Locally Aggregated Descriptors  (VLAD)} au venit ca 'si o 'imbun'at'a'tire pentru
+\ref{ch3:Keypoint-Detection}. Bine'inteles, tehnici precum \tit{VLAD} au venit ca 'si o 'imbun'at'a'tire pentru
 abordarea \tit{bag-of-words}. Scopul acestor descriptori este de a calcula o reprezentare
-a imagini astfel 'inc'at 'in momentul c'aut'arii, imaginile similar s'a fie returnate. Dup'a
+a imagini astfel 'inc'at 'in momentul c'aut'arii, imaginile similare s'a fie returnate. Dup'a
 cum se 'stie, modelele bazate pe 'inv'a'tare profund'a prezint'a un grad mare de putere
 reprezenta'tional'a. Astfel, adapt'arile \tit{deep-learning} au fost urm'atorul pas 'in
 ceea ce prive'ste propunerea perechilor. O solu'tie evident'a este folosirea direct'a a
 reprezent'arilor rezultate 'in unui proces de antrenare, av\ia nd 'in vedere puterea
 reprezenta'tional'a. 'Ins'a acestea nu sunt 'indeajuns c\ia nd vine vorba de detectarea
-imaginilor similare. Astfel un jalon important 'in dezolvarea solu'tiilor de propunerea
-perechilor este dat de \tbit{NetVLAD: CNN architecture for weakly supervised place
-recognition}\cite{arandjelović2016netvladcnnarchitectureweakly}; lucrare ce vine cu un nivel
+imaginilor similare. Astfel un jalon important 'in dezvoltarea solu'tiilor de propunerea
+perechilor este dat de \tit{NetVLAD}\cite{arandjelović2016netvladcnnarchitectureweakly}; lucrare ce vine cu un nivel
 diferen'tial de \tit{soft assignment}, acesta fiind folosibil pentru orice arhitectur'a bazat'a
 pe re'tele convolu'tionale. Odat'a cu maturizarea tehnicilor de \tit{self-supervised
 learning} 'in contextul imaginilor, puterea de reprezentare a crescut 'si mai mult, astfel
@@ -171,9 +167,9 @@ de reconstruc'tie. O direc'tie important'a pentru pasul de propunere a perechilo
 de \tit{image retrieval} pentru localizare. Acestea tipuri de abord'ari sunt optimizate
 fix 'in scopul de a localiza imaginile ce provin din aceea'si scen'a.
 
-Calitatea reprezent'arilo este de un interes ridicat c\ia nd vine vorba de propunerea
+Calitatea reprezent'arilor este de un interes ridicat c\ia nd vine vorba de propunerea
 perechilor. Astfel, dup'a cum se poate vedea 'si mai sus, algoritmii baza'ti pe
-'inv'a'tarea profund'a prezin'ta o importan'ta ridicat'a atunci c\ia n vine vorba de
+'inv'a'tarea profund'a prezint'a o importan't'a ridicat'a atunci c\ia nd vine vorba de
 calcularea perechilor.
 
 \section{Detec'tia punctelor reprezentative}
@@ -212,12 +208,12 @@ geometrice semnificative. Aceste metode clasice au dominat domeniul pân'a 'in m
 'in care abord'arile bazate pe re'tele neuronale au demonstrat avantaje clare 'in special
 'in scenariile cu texturi minimaliste sau condi'tii de iluminare dificile.
 
-Odat'a cu popularizarea metodelor de 'inv'atare profund'a, primul pas de adoptare a acestora
-'intr-un pipeline de 'inv'a'tare profund'a a 'inceput prin adaptarea a modulelor deja existente
+Odat'a cu popularizarea metodelor de 'inv'a'tare profund'a, primul pas de adoptare a acestora
+'intr-un pipeline de 'inv'a'tare profund'a a 'inceput prin adaptarea modulelor deja existente
 la \tit{framework}-ul de 'inv'a'tare profund'a.
 
 O prim'a abordare notabil'a 'in direc'tia 'inv'a't'arii automate a caracteristicilor
-locale este \tit{LIFT} (\tit{Learned Invariant Feature Transform})
+locale este \tit{LIFT} 
 \cite{yiliftlearnedinvariant2016}, care propune un pipeline complet bazat pe re'tele
 neuronale pentru detec'tie, orientare 'si descriere, antrenat 'intr-o manier'a
 supervizat'a. Un pas semnificativ c'atre abord'arile auto-supervizate a fost f'acut de
@@ -238,7 +234,6 @@ direc'tie o reprezint'a \tit{DISK} \cite{tyszkiewiczdiskreinforcement2020}, care
 formuleaz'a detec'tia punctelor saliente ca o problem'a de \tit{reinforcement learning},
 antrenând detectorul s'a maximizeze num'arul de potriviri corecte ob'tinute 'in aval.
 O abordare mai recent'a orientat'a spre eficien't'a computa'tional'a este \tit{ALIKED}
-(\tit{A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation})
 \cite{zhaoalikedlighter2023}, care 'inlocuie'ste convolu'tiile standard cu convolu'tii
 deformabile pentru a capta mai bine structurile geometrice locale, ob'tin'and o acurate'te
 comparabil'a cu SuperPoint sau DISK la un cost de inferen't'a semnificativ redus.
@@ -252,36 +247,33 @@ schimb'ari mari de punct de vedere, cu pre'tul unui cost computa'tional mai ridi
 Dup'a cum 'ii zice 'si numele, pasul curent are ca scop potrivirea punctelor detectate
 'in pasul anterior. Pentru a fi posibil'a aceast'a potrivire, pentru fiecare punct detectat
 trebuie s'a existe 'si un descriptor. Pentru a 'sti care coordonate 2D din prima imagine
-se potrivesc cu coordonatele din a doua image se face o comparare folosind indicii viazuali,
+se potrivesc cu coordonatele din a doua imagine se face o comparare folosind indicii viazuali,
 aces'ti inidici vizuali sunt reprezenta'ti prin descriptori - vectori multidimensionali.
 
 Av\ia nd dou'a seturi de descriptori, o solu'tie evident'a este compararea fiec'arui descriptor
 din prima imagine cu fiecare descriptor din a doua imagine, astfel tehnica fiind numit'a
 \tit{brute-force matching}. Aceas'ta tehnic'a este de o complexitate cuadratic'a, ceea
-ce poate duce la cost computa'tinal crescut. 'In ceea ce prive'ste  calcularea potrivirilor
+ce poate duce la cost computa'tional crescut. 'In ceea ce prive'ste  calcularea potrivirilor
 nu este nevoie de computa'tia similarita'ti pentru fiecare pereche, ci doar g'asirea celor
 mai similari descriptori, av\ia nd un descriptor ca 'si \tit{query}. Astfel se poate opta
 pentru o tehnic'a de c'autare mai rapid'a, unde nu este nevoie de parcurgerea total'a a spa'tiului
-de c'autare. O astfel tehnic'a este \tbit{Fast Library for Approximate Nearest Neighbors (FLANN)}.
+de c'autare. O astfel tehnic'a este \tit{FLANN}.
 Pentru restr\ia ngerea spa'tiului de c'autare se folosesc algoritmi de indexare, cum ar fi
-: \tbit{LSH — Locality Sensitive Hashing, KD-Tree - K dimentional tree, HNSW -
-Hierarchical Navigable Small World}. Scopul principal este g'asirea
-unor discriptori similari, astfel se pierde acurate'te pentru a c'a'stiga performant'a.
+: \tit{LSH}, \tit{KD-Tree}, \tit{HNSW}. Scopul principal este g'asirea
+unor descriptori similari, astfel se pierde acurate'te pentru a c'a'stiga performant'a.
 
-La fel ca 'si 'in alte cazuri, 'inv'a'tarea profund'a a fost adapta 'si pentru potrivirea
-desriptorilor. Una dintre aceste metode este \tbit{SuperGlue: Learning Feature Matching
-With Graph Neural Networks} \cite{SuperGlue}. Aceast'a tehnic'a se folose'ste de descriptorii
+La fel ca 'si 'in alte cazuri, 'inv'a'tarea profund'a a fost adaptat'a 'si pentru potrivirea
+descriptorilor. Una dintre aceste metode este \tit{SuperGlue}\cite{SuperGlue}. Aceast'a tehnic'a se folose'ste de descriptorii
 'si punctele deja calculate, dup'a care sunt trecute printr-un \tit{encoder}. Pe aceste repreze'tari
 intermediare sunt aplicate blocuri de \tit{self-attention} 'si \tit{cross-attention}. Asignarea
-optim'a optim'a este calculat'a folosing algoritmul \tit{Sinkhorn} - o variant'a diferen'tiabil'a
+optim'a este calculat'a folosind algoritmul \tit{Sinkhorn} - o variant'a diferen'tiabil'a
 a algoritmului \tit{Hungarian}. Rezultatul final fiind asign'arile 'si scorurile de
 confiden't'a a acestora.
 Ca 'si tipuri de descriptori, abordearea \tit{SuperGlue}\cite{SuperGlue} a fost
 optimizat'a pentru descriptorii de
 tipul \tit{SuperPoint}\cite{detonemagicpointsuperpoint2018}.
 
-O alt'a abornare notabil'a este \tbit{LightGlue: Local Feature Matching at Light
-Speed}\cite{lindenberger2023lightgluelocalfeaturematching}. Aceas'ta abordare vine ca 'si un
+O alt'a abordare notabil'a este \tit{LightGlue}\cite{lindenberger2023lightgluelocalfeaturematching}. Aceas'ta abordare vine ca 'si un
 succesor pentru \tit{SuperGlue}\cite{SuperGlue}, 'ins'a arhitectura fiind g\ia ndit'a s'a fie mai
 eficient'a. La fel ca 'si 'in cazul precedent, arhitectura folose'ste blocuri de
 \tit{self-attention}
@@ -289,8 +281,8 @@ eficient'a. La fel ca 'si 'in cazul precedent, arhitectura folose'ste blocuri de
 de \tit{standard attention} - complexitatea fiind liniar'a fat'a de num'arul de descriptori.
 
 Odat'a cu executarea pasului de potrivire, rezultatul este o asociere vizual'a 'intre
-punctele din dou'a imagini, 'ins'a acestea pot prezenta instant'e de \tit{false positive}, ce poate
-duce la o calculare eronat'a a geometriei epipolare. Filtrarea potrivilor eronate este satisfacut'a
+punctele din dou'a imagini, 'ins'a acestea pot prezenta instan'te de \tit{false positive}, ce poate
+duce la o calculare eronat'a a geometriei epipolare. Filtrarea potrivirilor eronate este satisfacut'a
 folosind algoritmul \tit{RANSAC} - folosirea acestei metode este detaliata 'in
 \cite{schoenberger2016sfm}.
 
@@ -300,67 +292,62 @@ folosind algoritmul \tit{RANSAC} - folosirea acestei metode este detaliata 'in
 Dup'a adoptarea solu'tiilor de tipul \tit{deep learning} pentru detectarea 'si potrivirea
 punctelor saliente, urm'atorul pas s-a orientat c'atre potrivirea dens'a. Un pas 'in
 aceast'a direc'tie
-a fost dat de arhitectura \tbit{D2-Net}\cite{dusmanudetectedescribed2d2net2019}. Chiar
+a fost dat de arhitectura \tit{D2-Net}\cite{dusmanudetectedescribed2d2net2019}. Chiar
 dac'a aceast'a
 arhitectur'a nu este un de detec'tie 'si potrivire dens'a, aceasta se dep'arteaz'a de
 detec'tia punctelor
 'si descriptorilor 'in doi pa'si, unind asfel aceste dou'a procese.
 
-Un pas c'atre detec'tia 'si potrivirea dens'a 'intr-un singur pas a fost date de lucrarea
-\tbit{LoFTR: Detector-Free Local Feature Matching with Transformers}\cite{sun2021loftr}.
+Un pas c'atre detec'tia 'si potrivirea dens'a 'intr-un singur pas a fost dat de lucrarea
+\tit{LoFTR}\cite{sun2021loftr}.
 Lucrarea propune folosirea re'telelor convolu'tionale 'in configura'tie de \tit{Feature
-Pyramid Network (FPN)} pentru extragerea reprezent'arilor locale, dp'a urm\ia nd modulul
+Pyramid Network (FPN)} pentru extragerea reprezent'arilor locale, urmat de modulul
 de potrivire (numite \tit{LoFTR}). Acest modul \tit{LoFTR} este constituit din alte dou'a
 submodule, 'si anume \tit{self-attention} 'si \tit{cross-attention}. Urm'atorul pas se numeste
 potrivire diferen'tial'a 'si const'a fie 'in folosirea tehnicii \tit{transportului optimal},
 fie 'in folosirea tehnicii \tit{dual-softmax}. Un ultim pas const'a 'in rafinarea regiunilor rare
 rezultate 'in urma modului de potrivire. Rafinarea este ob'tinut'a prin aplicarea unui modul mai mic
 \tit{LoFTR} pe ni'ste decup'ari $w \times w$ din h'ar'tile de reprezentare mai fine. O alt'a lucrare
-proeminent'a din aceast'a arie se nu me'ste \tbit{DKM: Dense Kernelized Feature Matching
-for Geometry Estimation} \cite{edstedt2022dkmdensekernelizedfeature}. La fel ca 'si 'in
-solu'ti prezentat'a aterior, acest'a abordare folose'ste re'tele convolu'tionale pentru detectarea
+proeminent'a din aceast'a arie se nume'ste \tit{DKM}\cite{edstedt2022dkmdensekernelizedfeature}. La fel ca 'si 'in
+solu'tia prezentat'a anterior, acest'a abordare folose'ste re'tele convolu'tionale pentru detectarea
 reprezent'arilor locale. Dup'a extragerea reprezent'arilor, acestea sunt potrivite folosind un
-modul de potrivire globa'la. Aceste modul const'a 'in folosirea \tit{Gaussian Process Regression},
+modul de potrivire global'a. Acest modul const'a 'in folosirea \tit{Gaussian Process Regression},
 rezultatul fiind transformat 'intr-o func'tie de \tit{warp}. Func'tia de \tit{warp} este mai apoi
-rafinat'a folosind filter convolu'tioanle. O lucrare ce vine ca 'si o 'imbun'at'a'tire la
-\tit{DKM}\cite{edstedt2022dkmdensekernelizedfeature} se nume'ste \tbit{RoMa: Robust Dense
-Feature Matching}\cite{edstedt2023romarobustdensefeature}. Aceas'ta nou'a tehnic'a adopt'a un modul
-'inghe'tat de tipul \tbit{DINOv2}\cite{oquab2024dinov} combinat cu re'tele convolu'tionale
-pentru condifcarea imaginilor 'in reprezent'ari vizuale. La fel 'si 'in cazul
+rafinat'a folosind filtre convolu'tionale. O lucrare ce vine ca 'si o 'imbun'at'a'tire la
+\tit{DKM}\cite{edstedt2022dkmdensekernelizedfeature} se nume'ste \tit{RoMa}\cite{edstedt2023romarobustdensefeature}. Aceas'ta nou'a tehnic'a adopt'a un modul
+'inghe'tat de tipul \tit{DINOv2}\cite{oquab2024dinov} combinat cu re'tele convolu'tionale
+pentru codificarea imaginilor 'in reprezent'ari vizuale. La fel 'si 'in cazul
 decoderului, 'in loc de
-folosirea unui modul compus doar din re'tele convolu'tionale, autorii folose'sc un module
-de tipul \tbit{ViT}\cite{dosovitskiy2021imageworth16x16words}. Diferit fa't'a de \tit{DKM}, fun'ctia
+folosirea unui modul compus doar din re'tele convolu'tionale, autorii folose'sc un modul
+de tipul \tit{ViT}\cite{dosovitskiy2021imageworth16x16words}. Diferit fa't'a de \tit{DKM}, fun'ctia
 de los este spart'a 'in dou'a: se foloses'te \tit{regression-by-classification} pentru
 partea de potrivire \tit{sparse}, iar pentru partea de rafinare folo'seste
 \tit{Charbonnier loss} - care se comport'a ca 'si $L2$. Desigur, 'in literatur'a exist'a multe alte
 lucr'ari ce 'incearc'a s'a rezolve problema potrivirii folosind abord'ari 'si arhitecturi similare
 cu cele descrise mai devreme.
 
-Tot 'in direc'atia reconstruc'tiei 3D dar cu o abordare mai diferi'ta
-fa't'a de cele prezentate p'an'a acum este \tbit{DUSt3R: Geometric 3D Vision Made
-Easy}\cite{dust3rgeometric3dvisionwang2024}. Dup'a cum este notat 'si 'in articol, autorii se abat
+Tot 'in direc'tia reconstruc'tiei 3D dar cu o abordare mai diferi'ta
+fa't'a de cele prezentate p'an'a acum este \tit{DUSt3R}\cite{dust3rgeometric3dvisionwang2024}. Dup'a cum este notat 'si 'in articol, autorii se abat
 de la abordare clasic'a c\ia nd vine vorba de reconstruc'tia 3D: prima dat'a se
-calculeaza parametrii extrinseci 'si intrinseci ai camerelor, dup'a care se calculeaz'a
+calculeaz'a parametrii extrinseci 'si intrinseci ai camerelor, dup'a care se calculeaz'a
 pozi'tia punctelor 3D prin triangulare. 'In schimb, autorii abordeaz'a problema reconstruc'tiei ca
 'si o problem'a de regre'sie a punctelor (\tit{pointmaps}). Arhitectura modelului este de tipul
-\tit{encoder-decoder}. 'In partea de condificare se folose'ste un
+\tit{encoder-decoder}. 'In partea de codificare se folose'ste un
 \tit{ViT}\cite{dosovitskiy2021imageworth16x16words}, iar 'in partea de decodificare se folose'ste un
-\tit{decoder} de tipul \tit{cross-attention}. 'In cazul potrivirii dense 'in acest pas se aplica un
-module de potrivire, 'ins'a 'in cazul acestei lucr'ari fiecare \tit{head} genereaz'a o
+\tit{decoder} de tipul \tit{cross-attention}. 'In cazul potrivirii dense 'in acest pas se aplic'a un
+modul de potrivire, 'ins'a 'in cazul acestei lucr'ari fiecare \tit{head} genereaz'a o
 hart'a de puncte 'si o hart'a de confiden'te. Ca 'si func'tie de eroare se folose'ste
-dinsta'ta euclidin'a 'intre punctele prezise 'si cele \tit{ground-truth} plus logaritmul
-confiden'telor. Modelul \tit{dust3r} este la ba'za un model din familia CroCo
+distan'ta euclidian'a 'intre punctele prezise 'si cele \tit{ground-truth} plus logaritmul
+confiden'telor. Modelul \tit{dust3r} este la baz'a un model din familia CroCo
 \cite{croco} \cite{croco_v2}, care este un \tit{Large Reconstruc'tion Model (LRM)} - pre-antrenat
 pentru probleme de reconstruc'tie 3D. Tot din aceast'a de familie face parte 'si
-\tbit{Grounding Image Matching in 3D with MASt3R} \cite{groundingimagematching3dleroy2024}.
+\tit{MASt3R}\cite{groundingimagematching3dleroy2024}.
 Baz\ia ndu-se pe abordarea celor de la \tit{dust3r}, aceast'a lucrare introduce un modul
 de \tit{matching}, astfel, pe l\ia ng'a generarea h'ar'tilor 'si a confiden'telor
 punctelor, \tit{head}-urile genereaz'a 'si reprezent'ari locale, care mai apoi s'a fie
 folosite pentru potrivire. Spre deosebire de cazul precendent, func'tia de loss este extins'a cu
 func'tie ce iau 'in considerare 'si coresponden'tele 'intre dou'a imagini: \tit{ground-truth} vs
-prezise. O continuare a acestei metode este prezentat'a 'in \tbit{MASt3R-SfM: a
-  Fully-Integrated Solution for Unconstrained
-Structure-from-Motion}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}. Deoarece
+prezise. O continuare a acestei metode este prezentat'a 'in \tit{MASt3R-SfM}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}. Deoarece
 scopul acestor tehnici este de a fi folosite pentru reconstruc'tia 3D, lucrarea
 \tit{mast3r-sfm} rezolv'a fix aceast'a problem'a, folose'ste feature-urile calculate
 folosind abordarea \tit{mast3r} pentru a reconstrui scena. \tit{Pipeline}-ul folosit
@@ -368,7 +355,7 @@ urmeaz'a calea abord'arilor clasice: Un pas de detec'tie a descriptorilor folosi
 \tit{encoder}-ul din cadrul modelului, crearea grafului scenei folosind ace'sti
 descriptori, dup'a care aplicarea \tit{decoder}-ului pentru a calcula potrivirile finale,
 ultimul pas fiind reconstruc'tia 'ins'a'si. Un lucru important c\ia nd vine vorba
-despre protrirea dens'a este reducerea num'arului de perechi de imagini. Autorii propun folosirea
+despre potrivirea dens'a este reducerea num'arului de perechi de imagini. Autorii propun folosirea
 h'artilor rezultate 'in urma encod'arii pentru a calcula coeficientul de visibilitate
 'intre dou'a imagini. Deoarece abord'arile \tit{dust3r} 'si \tit{must3r} returneaz'a
 h'ar'ti de puncte
@@ -379,45 +366,42 @@ poate ca aceste puncte s'a prezinte erori de aliniere din cauza 'inl'an'tuirii
 reconstruc'tiilor locale, a'sa c'a ultimul pas este cel de rafinare global'a: se aplic'a
 un algorim de \tit{bundle adjustment}.
 
-La fel ca 'si 'in cazul \tit{mast3r-sfm }, solu'tia descris'a 'in \tbit{MUSt3R:
-  Multi-view Network for Stereo 3D
-Reconstruction}\cite{calonderbriefdescriptor2010} propune o alt'a direc'tie de adaptarea
-a modulului \tit{dust3r} 'intr-un context \tit{sfm}.
+La fel ca 'si 'in cazul \tit{mast3r-sfm}, solu'tia descris'a 'in \tit{MUSt3R}\cite{calonderbriefdescriptor2010} propune o alt'a direc'tie de adaptare a
+modulului \tit{dust3r} 'intr-un context \tit{sfm}.
 Problema principala la abordarea \tit{dust3r} este c'a h'ar'tile de puncte
 proiectate 'in spa'tiul 3D sunt de fapt 'intr-un spa'tiu local perechii de imagini. Lucrarea
 \tit{must3r} propune folosirea unei re'tele de memorie pentru stocarea reprezentarilor computate
 pentru imaginile v'azute p'an'a la moment $n$. O diferen't'a major'a fa't'a de modelul de
-baz'z (\tit{dust3r}) este folosirea doar a p'artii de decoder 'intr-un stil de re'tea siamez'a,
-f'ac\ia nd ca costul computa'tional s'a scad'a. Fimilia de modele \tit{dust3r} prezint'a
-un nou mod de abordare a problemei de reconstruc'tie 3D, adunc\ia ndu-ne mai aproape de
-un \tit{pipeline sfm} atrnabil \tit{end-to-end}.
+baz'a (\tit{dust3r}) este folosirea doar a p'artii de decoder 'intr-un stil de re'tea siamez'a,
+f'ac\ia nd ca costul computa'tional s'a scad'a. Familia de modele \tit{dust3r} prezint'a
+un nou mod de abordare a problemei de reconstruc'tie 3D, aduc\ia ndu-ne mai aproape de
+un \tit{pipeline sfm} antrenabil \tit{end-to-end}.
 
 Bine'in'teles, punctele detectate -- fie ele rare sau dense
 -- pot acumula erori, rezultatul impact\ia nd optimizarea global'a. Pentru a combate
 aceste acumul'ari de erori, o direc'tie de 'imbun'at'a'tire presupune rafinarea
 \tit{track}-urilor. 'In lucr'arile
 \cite{lindenberger2021pixelperfectstructurefrommotionfeaturemetricrefinement} 'si \cite{he2024dfsfm}
-se subliniaz'a importan'ta rafin'ari \tit{track}-urilor, mai ales cn\ia nd vine vorba de
-de potrivirea
+se subliniaz'a importan'ta rafin'ari \tit{track}-urilor, mai ales c\ia nd vine vorba de
+potrivirea
 dens'a. Un avantaj al acestor solu'tii este agnosticitatea fa't'a de punctele detectate, metodele
 fiind u'sor incorporabile 'intr-un \tit{pipeline} de reconstruc'tie.
 
 \section{SfM end-to-end folosind 'inv'a'tarea profund'a}
 
-Metodele prezentate 'in acest capitol sunt bazate 'in 'intregime pe un pipeline differen'tiabil;
+Metodele prezentate 'in acest capitol sunt bazate 'in 'intregime pe un pipeline diferen'tiabil;
 antrenabil \tit{end-to-end}. 'Si metodele prezentate 'in capitolele anterioare se
 foloseau de 'inv'a'tarea profund'a, 'ins'a acestea erau folosite ca 'si submodule,
-atrenarea \tit{end-to-end} nefiind posibil'a. Datorit'a succesului metodelor de
-'inv'a'tare produfund'a
-'in alte domennii, adaptarea 'in contextul de reconstruc'tie 3D era de a'steptat. Un pas
+antrenarea \tit{end-to-end} nefiind posibil'a. Datorit'a succesului metodelor de
+'inv'a'tare profund'a
+'in alte domenii, adaptarea 'in contextul de reconstruc'tie 3D era de a'steptat. Un pas
 'in aceast'a
-direc'tie a fost de lucrarea \tbit{DeepSFM: Structure From Motion Via Deep Bundle
-Adjustment}\cite{wei2020deepsfmstructuremotiondeep}. 'Inspirat'a de \tit{bundle
+direc'tie a fost dat de lucrarea \tit{DeepSFM}\cite{wei2020deepsfmstructuremotiondeep}. 'Inspirat'a de \tit{bundle
 adjustment}, arhitectura are ca scop rafinarea iterativ'a a consisten'tei geometrice dar 'si a
 consisten'tei fotometrice. La fel ca 'si 'in multe alte cazuri, unde abord'ari
 tradi'tionale au fost adaptate la o variant'a de 'inv'a'tare profund'a, abordarea
-curent'a fulose'ste
-dou'a volumuri de cost pentru a optimizarea estimarea ad\ia ncimii 'si optimizarea pozi'tiei 'si a
+curent'a folose'ste
+dou'a volumuri de cost pentru estimarea ad\ia ncimii 'si optimizarea pozi'tiei 'si a
 orient'arii. Arhitectura propus'a folose'ste doar re'tele convolu'tionale, iar antrenare este una de
 tipul supervizat'a. 'Inainte de \tit{deep-sfm}, alte lucr'ari au experimentat cu posibilitatea de a
 folosi 'inv'a'tarea profund'a 'in cadrul reconstruc'tiei 3D. 'In lucr'arile
@@ -429,24 +413,21 @@ procesul fiind diferen'tiabil \tit{end-to-end}. Dup'a cum a fost specificat 'si 
 paragrafele precedente, tehnica \tit{state-of-the-art} 'in materie de reconstruc'tie a fost
 \tit{colmap}\cite{schoenberger2016sfm}, aceast'a tehnic'a fiind talonul fa't'a de care se
 compar'a tehnicile dezvoltate. Una dintre arhitecturile ce prezint'a metrici comparabile cu
-solu'tia \tit{colmap} este prezentat'a 'in \tbit{FlowMap: High-Quality Camera Poses,
-Intrinsics, and Depth via Gradient Descent}\cite{smith2024flowmaphighqualitycameraposes}. Spre
+solu'tia \tit{colmap} este prezentat'a 'in \tit{FlowMap}\cite{smith2024flowmaphighqualitycameraposes}. Spre
 deosebire de \tit{colmap}, abordarea prezentat'a \tit{flow-map} are ca intrare videouri, lucru
-ce este 'si exploatat 'in articol. Autorii folosesc un model pre-antrenat pentru a calculat
-\tit{optical flow} 'intre dou'a imagini combinat cu h'ar'tile de ad\ia ncime pentru a prezince
+ce este 'si exploatat 'in articol. Autorii folosesc un model pre-antrenat pentru a calcula
+\tit{optical flow} 'intre dou'a imagini combinat cu h'ar'tile de ad\ia ncime pentru a prezice
 parametrii extrinseci ai camerelor. Arhitectura se folose'ste de re'tele convolu'tionale
-pentru a prenzi'te h'ar'tile de ad\ia ncime, iar pentru compa'tia parametrilor camarelor s-a
+pentru a prezice h'ar'tile de ad\ia ncime, iar pentru computa'tia parametrilor camerelor s-a
 folosit \tit{Differentiable Procrustes Solver}. Un aspect important 'in cazul
 abord'arilor precedente este tipul de date folosit pentru reconstruc'tie; accentul a fost pus
 pe videouri, lucru ce ofer'a un indiciu 'in plus c\ia nd vine vorba de reconstruc'tie. Scopul
-\tit{sfm} este reconstruc'tia scenei folosind un set de imagini nestrcturat --  urm'atoarea
-tehnic'a 'i'si propune s'a rezolve exact aceast'a problem'a. Abordarea \tbit{(VGGSfM)Visual
-  Geometry Grounded
-Deep Structure From Motion} \cite{wang2023visualgeometrygroundeddeep} reu'seste s'a ob'tin'a
+\tit{sfm} este reconstruc'tia scenei folosind un set de imagini nestructurat --  urm'atoarea
+tehnic'a 'i'si propune s'a rezolve exact aceast'a problem'a. Abordarea \tit{VGGSfM}\cite{wang2023visualgeometrygroundeddeep} reu'seste s'a ob'tin'a
 metrici comparabile cu \tit{colmap}, 'in unele cazuri chiar 'si mai bune: $\text{AUC}@30$ fiind
-mai bun'a pentru setul de date \tbf{Co3D}. Arhitectura este compus'a dintr-un \tit{deep
-point-tracker}, un module de triangulare antrenabile, un module antrenabil de prezicere a
-paremetrilor camerelor 'si un module antrenabil pt \tit{BA} -- Theseus\cite{pineda2022theseus}.
+mai bun'a pentru setul de date \tit{Co3D}. Arhitectura este compus'a dintr-un \tit{deep
+point-tracker}, un modul de triangulare antrenabil, un modul antrenabil de prezicere a
+parametrilor camerelor 'si un modul antrenabil pt \tit{BA} -- Theseus\cite{pineda2022theseus}.
 
 Bine'in'teles, odata cu apari'tia metodelor \cite{mildenhall2020nerfrepresentingscenesneural} 'si
 \cite{kerbl20233dgaussiansplattingrealtime} 'in literatur'a, tot mai multe arhitecturi de \tit{sfm}

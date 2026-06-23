@@ -1,43 +1,43 @@
 \chapter{Prezentarea proiectului}
 
-Dup'a cum fost subliniat 'si 'in capitolul de introducere, domneiul de reconstruc'tie 3D
-prezint'a o zon'a de interes deoarece ie'sire unui sistem \tit{sfm} sau \tit{slam} este util
-c\ia nd vine vorba de sarcini ulterioare. Astfel dezvoltarea unui sistem robust cu o acurete'te
-ridicat'a devine un scop important c\i and vine vorba de imbun'at'a'tirea tehnicilor 'in domeniul
-de viziune artificial'a. Un alt aspect important este context de aplicare acestor tehnici, deoarece
+Dup'a cum a fost subliniat 'si 'in capitolul de introducere, domeniul de reconstruc'tie 3D
+prezint'a o zon'a de interes deoarece ie'sirea unui sistem \tit{sfm} sau \tit{slam} este util
+c\ia nd vine vorba de sarcini ulterioare. Astfel dezvoltarea unui sistem robust cu o acurate'te
+ridicat'a devine un scop important c\ia nd vine vorba de 'imbun'at'a'tirea tehnicilor 'in domeniul
+de viziune artificial'a. Un alt aspect important este contextul de aplicare al acestor tehnici, deoarece
 c\ia nd vine vorba de aplica'tii reale, majoritate seturilor de date din lumea real'a prezint'a
 provoc'ari. 'In acest caz, un sistem de reconstruc'tie trebuie s'a fie 'in stare s'a disting'a
-'intre scene, chiar dac'a acestea sunt intrep'atrunse -- intr-un set de date imaginile
+'intre scene, chiar dac'a acestea sunt 'intrep'atrunse -- 'intr-un set de date imaginile
 provin de la mai multe scene. La fel de important este 'si complexitatea computa'tional'a,
-m'arimea unui set de date chiar 'si daca ii de c'ateva sute de imagini, poate s'a
-prezinte dificult'a'ti. Deoarece plaja beneficiare 'in urmaa unui astfel de sistem este mare, 'si
-abordarea trebuie s'a suporte scene din diferite medii: \tit{indor}, \tit{outdoor}, imagini cu
-teexturi minimaliste.
+m'arimea unui set de date chiar 'si dac'a ii de c'ateva sute de imagini, poate s'a
+prezinte dificult'a'ti. Deoarece gama beneficiarilor unui astfel de sistem este mare, 'si
+abordarea trebuie s'a suporte scene din diferite medii: \tit{indoor}, \tit{outdoor}, imagini cu
+texturi minimaliste.
 
 Lu\ia nd aceste lucruri 'in considerare, construc'tia sistemului trebuie s'a 'tin'a cont de faptul
 c'a trebuie s'a func'tioneze 'intr-un context cu set de date neomogen, s'a fie aplicabil
-fie pe scene at'at \tit{indor}, c'at 'si pe cele \tit{outdoor}, 'si s'a fie func'tional 'in scenarii
-ce con'tin imagini cu textur'a minimaliste. Acest fiind spuse, 'in um'atoarele
+fie pe scene at'at \tit{indoor}, c'at 'si pe cele \tit{outdoor}, 'si s'a fie func'tional 'in scenarii
+ce con'tin imagini cu textur'a minimaliste. Acestea fiind spuse, 'in urm'atoarele
 subcapitole se va prezenta
 arhitectura abordat'a, iar 'in capitolele ce urmeaz'a se vor prezenta diferite moduri de 'incercare
 de 'imbun'at'a'tire a sistemului.
 
 \section{Arhitectura sistemului de reconstruc'tie}
 
-Problema ce se vrea rezolvat'a 'in cazul de fa't'a este colcularea parametrilor extriseci ai camerei
+Problema ce se vrea rezolvat'a 'in cazul de fa't'a este calcularea parametrilor extrinseci ai camerei
 'intr-un context ce reflect'a lumea real'a. Pentru a atinge acest scop, abordarea
 folosit'a este bazat'a pe sistem de reconstruc'tie incremental'a \tit{colmap}. Deoarece
-'in cazult de fa't'a se vrea reconstruc'tia folosind un set de date neomogen, setul
-con'tin\ia nd mai multe scene, reconstruc'ti incremental'a rezolv'a inplicit aceast'a
-problem'a datorit'a modului 'in care a fost proiecta'ta. Desigur, acest func'tionalitate
+'in cazul de fa't'a se vrea reconstruc'tia folosind un set de date neomogen, setul
+con'tin\ia nd mai multe scene, reconstruc'tia incremental'a rezolv'a implicit aceast'a
+problem'a datorit'a modului 'in care a fost proiectat'a. Desigur, aceast'a func'tionalitate
 se reg'ase'ste 'si 'in \tit{colmap}. Folosind \tit{colmap} ca 'si sistem de baz'a, se
 poate 'intelege c'a arhitectura de baz'a o sa fie cea standard (\figg{\ref{cap4:arch/arch}}).
-Aceast'a lucrarea porne'ste de la designul standard al unui sistem de reconstruc'tie, ad'aug\ia nd
-imbun'at'a'tirile necesare pentru ca sistemul s'a fie fesabil pentru condi'tiile descrise anterior.
+Aceast'a lucrare porne'ste de la designul standard al unui sistem de reconstruc'tie, ad'aug\ia nd
+'imbun'at'a'tirile necesare pentru ca sistemul s'a fie fezabil pentru condi'tiile descrise anterior.
 
-Astea fiind zise, 'in subjcapitolele urm'atoare urmeaz'a s'a fie descrise modulele
-folosite 'si mitvarea acestor alegeri. Odat'a fixate aceste module, 'in caitolele ulterioare vor fi
-descrise anumite imbun'at'a'tiri.
+Astea fiind zise, 'in subcapitolele urm'atoare urmeaz'a s'a fie descrise modulele
+folosite 'si motivarea acestor alegeri. Odat'a fixate aceste module, 'in capitolele ulterioare vor fi
+descrise anumite 'imbun'at'a'tiri.
 \begin{figure}[h]
   \centering
   \resizebox{\linewidth}{!}{%
@@ -115,19 +115,19 @@ descrise anumite imbun'at'a'tiri.
 \label{ch4:Arch/Detection-and-Matching}
 
 \tbit{TODO: shcimb'a/scoate Dup'a cum se 'stie deja,}
-Dup'a cum se 'stie deja, pasul de detect'ie 'si potrivire este o parte crucial'a c\ia nd
-vine vorba de acurate'tea reconstruc'tie, a'sa c'a alegerea abordarea aleas'a ar trebui
-s'a prezinte prezinte avantaje date fiind condi'tiile prezentate. Potrivit capitolului
+Dup'a cum se 'stie deja, pasul de detec'tie 'si potrivire este o parte crucial'a c\ia nd
+vine vorba de acurate'tea reconstruc'tiei, a'sa c'a alegerea abord'arii ar trebui
+s'a prezinte avantaje date fiind condi'tiile prezentate. Potrivit capitolului
 \ref{ch3}, 'in literatur'a exist'a dou'a tipuri de abord'ari atunci c\ia nd vine
 vorba de detec'tia 'si potrivirea punctelor saliente: detec'tia 'in doi pa'si (
   cunoscut'a 'si sub numele de detec'tia punctelor 'intr-o manier'a rar'a 'si potrivirea
-aceastora) 'si potrivirea dens'a (detec'tia 'intr-un singur pas). Merg\ia nd pe prima varianta,
-avantajul ar fi performan'ta computa'tional'a fat'a de cea de a dou'a abordare. Aceast avantaj este
+acestora) 'si potrivirea dens'a (detec'tia 'intr-un singur pas). Merg\ia nd pe prima variant'a,
+avantajul este eficien'ta computa'tional'a superioar'a fa't'a de cea de a dou'a abordare. Acest avantaj este
 posibil deoarece cei doi pa'si pot s'a fie folosi'ti independent, detec'tia fiind
-aplicat'a de $n$ ori, dup'a care aceste detec'tii sub folosite pentru pasul de potrivire.
+aplicat'a de $n$ ori, dup'a care aceste detec'tii sunt folosite pentru pasul de potrivire.
 Chiar dac'a potrivirea trebuie aplicat'a pe toate perechile propuse 'in pasul de
 propunere de perechi, acest pas (cel de potrivire) prezint'a o performan't'a
-computa'tional'a ridicad'a. Pe l\ia nga asta, num'arul de puncte detectate 'intr-o
+computa'tional'a ridicat'a. Pe l\ia ng'a asta, num'arul de puncte detectate 'intr-o
 imagine sunt mai pu'tine comparativ cu cea de a doua variant'a. 'In momentul 'in care vorbim
 de cea de a doua variant'a, complexitatea computa'tional'a este semnificativ mai mare, 'ins'a
 avantajul unei astfel de metode st'a 'in puterea sa de reprezentare.
@@ -139,18 +139,18 @@ avantajul unei astfel de metode st'a 'in puterea sa de reprezentare.
 \end{figure}
 
 'In cazul unor imagini
-cu texturi minimaliste, tehnica dens'a rezult'a 'intr-un num'ar simnificativ mai mare de puncte
+cu texturi minimaliste, tehnica dens'a rezult'a 'intr-un num'ar semnificativ mai mare de puncte
 saliente, ceea ce este de un mare ajutor 'in momentul reconstruc'tiei, dar 'si 'in momentul
 verific'arii geometrice. Dezavantajul detec'tiei rare 'in acest caz vine de la modul de operare al
-acestora, puctele detectate sunt de obicei acele puncte de prezint'a o proeminten't'a 'in
-localitatea acestora.
+acestora, punctele detectate sunt de obicei acele puncte care prezint'a o proeminten't'a 'in
+vecinatatea acestora.
 
 'In cazul imaginilor mai simple, aceste proeminen'te fiind mai
 rare. 'In schimb, metodele dense nu se ajut'a de punctele proeminente, punctele detectate
-fiind un produs secundar al acestora, scopul primar unor astfel de tehnici fiind alinierea a
-dou'a imagini, asta 'in cazul 'in care ele prezint'a o nivel de covisibilitate. Deoarece
+fiind un produs secundar al acestora, scopul primar al unor astfel de tehnici fiind alinierea a
+dou'a imagini, asta 'in cazul 'in care ele prezint'a un nivel de covisibilitate. Deoarece
 problema ce se vrea rezolvat'a 'in cadrul acestui proiect prezint'a astfel de scene, metoda
-adecvat'a 'in acest caz este metod'a de detec'tie dens'a.
+adecvat'a 'in acest caz este metoda de detec'tie dens'a.
 
 \begin{figure}[H]
   \centering
@@ -159,103 +159,105 @@ adecvat'a 'in acest caz este metod'a de detec'tie dens'a.
   \label{fig:ch4:arch/dense-detection}
 \end{figure}
 
-'In capitotul \ref{ch3:Dense-Matching} au fost prezentate mai multe metode de detec'tie dens'a.
+'In capitolul \ref{ch3:Dense-Matching} au fost prezentate mai multe metode de detec'tie dens'a.
 Pentru modulul de detec'tie 'si potrivire se va folosi familia de modele
 \tit{Dust3r}\cite{dust3rgeometric3dvisionwang2024}, mai exact versiunea \tit{Mast3r}
 \cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}
-\cite{groundingimagematching3dleroy2024}. Aceast'a metod'a a fost aleas'a dotirit'a mai multor
+\cite{groundingimagematching3dleroy2024}. Aceast'a metod'a a fost aleas'a datorit'a mai multor
 considerente; chiar dac'a 'in literatur'a exist'a mai multe modele de potrivire dens'a,
 metoda \tit{Mast3r} nu este doar un algoritm pentru potrivire, ci vine 'si cu alte capabilit'a'ti.
-O prima astfel de capabilitate este dat'a de faptul c'a aceast'a metod'a a are ca scop principal
-prezicerea h'ar'tii de ad\ia ncime folosind dou'a imagini. Daca este nevoie, aceste h'ar'ti pot
+O prim'a astfel de capabilitate este dat'a de faptul c'a aceast'a metod'a are ca scop principal
+prezicerea h'ar'tii de ad\ia ncime folosind dou'a imagini. Dac'a este nevoie, aceste h'ar'ti pot
 fi folosite pentru filtrarea potrivirilor eronate, dup'a cum este explicitat 'si 'in
 \tit{MP-SfM}\cite{pataki2025mpsfmmonocularsurfacepriors} -- 'in metoda respectiv'a fiind folosit
-un model de prezicere a d\ia ncimii. Un al doilea avantaj este prezentat 'in lucrarea
+un model de prezicere a ad\ia ncimii. Un al doilea avantaj este prezentat 'in lucrarea
 \tit{Mast3r-SfM}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}; autorii
 folosesc partea de encoder pentru a propune perechile de imagini. Desigur c'a 'in cadrul acestei
-lucrari, 'si alte tipuri de modele vor fi supuse experiment'arii, astfel fiind posibil'a prezentarea
+lucr'ari, 'si alte tipuri de modele vor fi supuse experiment'arii, astfel fiind posibil'a prezentarea
 unor concluzii.
 
 \subsection{Modulul de propunere a perechilor de imagini}
 
 'In capitolele precedente a fost subliniat faptul c'a modulul curent este crucial atunci
-c\ia nd vine vorba de procedeul de reconstruc'ie, afect\ia nd at'at acurate'tea acesteia, c'at 'si
-performant'a computa'tional'a. Pe l\ia ng'a problema clasic'a de reconstrc'tie, problema curent'a
+c\ia nd vine vorba de procedeul de reconstruc'tie, afect\ia nd at'at acurate'tea acesteia, c'at 'si
+performan'ta computa'tional'a. Pe l\ia ng'a problema clasic'a de reconstruc'tie, problema curent'a
 con'tine seturi de date formate din mai multe scene; acest lucru 'ingreun\ia nd reconstruc'tia.
 Astfel, pe l\ia ng'a generarea de perechi utile reconstruc'tiei, acest modul trebuie s'a fie capabil
 s'a reduc'a num'arul de perechi \tit{false-positive}. Conform abord'arilor clasice, acest lucru
-este realizabil folosind descriptorii detecta'ti; aces'tia fiind organiza'ti folosind procede precum
-\tit{Bag-of-words} sau alte varia'tiunile ale acestia. Conform sec'tiunii
-\ref{ch4:Arch/Detection-and-Matching}, modului ales pentru detec'tie 'si potrivire poate s'a fie
+este realizabil folosind descriptorii detecta'ti; ace'stia fiind organiza'ti folosind procedee precum
+\tit{Bag-of-words} sau alte varia'tiunile ale acestora. Conform sec'tiunii
+\ref{ch4:Arch/Detection-and-Matching}, modulul ales pentru detec'tie 'si potrivire poate s'a fie
 folosit pentru partea de propunere de perechi, conform autorilor. 'Ins'a, experiment\ia
-nd cu acest module de propunere de perechi bazat pe modulul de condificare al modelului
-\tit{Mast3r}, harta de similaritatea 'intre imagini prezenta valori 'intr-un interval
-restr'ans: 0.85 'si 1.0.  'In acest context s-ar putea folosi un procedeu de extragere de
-tipul \tit{top-k}, aleg\ia nd \tit{k} cele mai similare imagini. Acest procedeu ar destul
+nd cu acest modul de propunere de perechi bazat pe modulul de codificare al modelului
+\tit{Mast3r}, harta de similaritate 'intre imagini prezenta valori 'intr-un interval
+restr'ans $[0.85, 1.0]$. 'In acest context s-ar putea folosi un procedeu de extragere de
+tipul \tit{top-k}, aleg\ia nd \tit{k} cele mai similare imagini. Acest procedeu ar fi suficient
 'in momentul 'in care vorbim de reconstruc'tia 'intr-un set de date omogen, nefiind
-important aspectul de se separare a scenelor din setul de date.  Pentru a putea trece de
-acest obstacol de separare, propunerea perechilor treebuie s'a fie capabil'a s'a prezinte
+important aspectul separ'arii scenelor din setul de date. Pentru a putea trece de
+acest obstacol de separare, propunerea perechilor trebuie s'a fie capabil'a s'a prezinte
 o abilitate de discriminare mai mare, un interval $\left(0.85, 1\right)$ 'ingreun\ia nd
-astfel aceast'a cerint'a de separare. Dup'a cum se 'stie, 'in literatur'a exist'a  metode
+astfel aceast'a cerin't'a de separare. Dup'a cum se 'stie, 'in literatur'a exist'a metode
 ce pot fi folosite pentru procedeul de extragere (\tit{retrieval}). De obicei, aceste
 metode sunt construite cu scopul de a putea extrage imagini ce au fost captate 'in
-aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un se de perechi ini'tiale.
-\tbit{TODO: reduce ambiguitatea} Aceast'a lucrarea experimenteaz'a cu modelele \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
+aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de perechi ini'tiale.
+\tbit{TODO: reduce ambiguitatea} Aceast'a lucrare experimenteaz'a cu modelele \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
 \tbit{TODO: an example using an image}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Propunerea perechilod de imagini}
+  \caption{Propunerea perechilor de imagini}
   \label{fig:ch4:arch/pair-proposal}
 \end{figure}
 
-Un lucru important de luat 'in considerare este costul coputa'tional ridicat 'in cazul
+Un lucru important de luat 'in considerare este costul computa'tional ridicat 'in cazul
 folosirii metodelor dense de computare a punctelor 'si potrivirea acestora. Pentru a
 minimiza acest cost, perechile trimise c'atre potrivirea dens'a trebuie s'a fie deja
 filtrate astfel 'inc'at potrivirea s'a fie aplicat'a pe un set de perechi cu un num'ar
 sc'azut de \tit{false positive}. Folosirea abord'arilor de 'inv'a'tare profund'a ajut'a
 'in acest caz, dar chiar 'si cu ajutorul acestora, num'arul perechilor \tit{false-positive}
 poate s'a fie mare. Dac'a s-ar opta pentru o filtrare mai conservatoare a perechilor, acest lucru
-ar duce la un \tit{recall} sc\ia zut, ceea ce nu este de dorit. 'In acest caz, pasul de propunere
+ar duce la un \tit{recall} sc'azut, ceea ce nu este de dorit. 'In acest caz, pasul de propunere
 de perechi ar trebui s'a prezinte 'si precizie, 'si \tit{recall} ridicat. Av\ia nd aceste cerin'te,
-abordarea adoptat'a 'in cazul de fa't'a va compus'a din doi pa'si: propunerea de perechi folosind
-o abordare de \tit{retrieval}, urmat'a de o abordare validare geometric'a. Aceast'a abordare
-'in doi pa'si este des 'int'alnit'a 'in cazul motoarelor de c'atutar 'si 'in cazul aplica'tiilor
-bazate pe \tit{Retrieval Augmented Generation (RAG)}. Alegerea de a calcula propunerea 'in doi pa'si
-vine de la faptul c'a primul pas este mai eficient 'si poate s'a pargurg'a spa'tiu de
-c'autare mai rapid, gener\ia nd o list'a initial'a de perechi. Pe acest'a list'a
-ini'tial'a, de obicei destul de mare 'in cat \tit{recall}-ul s'a nu fie afectat, se aplic'a pasul
-de verificare geometric'a, care este mai costisitor din puncte vedere al computa'tiei.
+abordarea adoptat'a 'in cazul de fa't'a va fi compus'a din doi pa'si: propunerea de perechi folosind
+o abordare de \tit{retrieval}, urmat'a de o abordare de validare geometric'a. Aceast'a abordare
+'in doi pa'si este des 'int'alnit'a 'in cazul motoarelor de c'autare 'si 'in cazul aplica'tiilor
+bazate pe \tit{Retrieval Augmented Generation (RAG)}, unde un pas ini'tial rapid genereaz'a
+o list'a de candida'ti, iar un al doilea pas mai precis reordoneaz'a sau filtreaz'a ace'sti
+candida'ti. Alegerea de a calcula propunerea 'in doi pa'si
+vine de la faptul c'a primul pas este mai eficient 'si poate s'a parcurg'a spa'tiul de
+c'autare mai rapid, gener\ia nd o list'a ini'tial'a de perechi. Pe aceast'a list'a
+ini'tial'a, de obicei destul de mare 'inc'at \tit{recall}-ul s'a nu fie afectat, se aplic'a pasul
+de verificare geometric'a, care este mai costisitor din punctul de vedere al computa'tiei.
 Aceast'a abordare 'in doi pa'si este mai ales folositoare 'in cazul seturilor de date cu
-imagini cu texturi minimaliste, deoarece similaritatea intre aceste imagini este deseori
-mare, discrimminarea acestora fiind o ac'tiune destul de grea, ceea ce ar rezulta 'in multe perechi
+imagini cu texturi minimaliste, deoarece similaritatea 'intre aceste imagini este deseori
+mare, discriminarea acestora fiind o ac'tiune destul de grea, ceea ce ar rezulta 'in multe perechi
 \tit{false positive}.
 
-Prin folosind verificarii geometrice 'in acest modul presupune implicit 'si folosirea unui modul
+Prin folosirea verific'arii geometrice 'in acest modul se presupune implicit 'si folosirea unui modul
 de detec'tie a punctelor 'si a descriptorilor. A'sadar, pentru acest pas de verificare geometric'a,
-tipul detectoare folosite o sa fie de tipul \tit{sparse}; 'in cadrul lucr'ari se vor folosi at'at
+tipul de detectoare folosite o sa fie de tipul \tit{sparse}; 'in cadrul lucr'arii se vor folosi at'at
 cele tradi'tionale, c'at 'si cele bazate pe 'inv'a'tare profund'a (aceste lucr'ari au
 fost prezentate 'in \ref{ch3:Keypoint-Detection} 'si \ref{ch3:Keypoint-Matching}); un raport de
-compara'tie a cestora va fi prezentat 'in capitolul urm'ator.
+compara'tie a acestora va fi prezentat 'in capitolul urm'ator.
 
 O preocupare evident'a este costul computa'tional 'in cazul folosirii propunerii 'in doi
 pa'si. Bine'in'teles c'a ad'augarea unui pas de verificare introduce cost suplimentar de
 computa'tie, dar chiar 'si 'in aceste condi'tii restr\ia ngerea perechilor trimise c'atre
-potrivirea 'si detec'tia desn'a reduce acest cost deoarece fix partea dens'a este veriga slab'a
-cand vine vorba de eficien'ta computa'tional'a. Dup'a cum a fost specificat 'si 'in paragrafele
+potrivirea 'si detec'tia dens'a reduce acest cost deoarece tocmai partea dens'a este veriga slab'a
+c\ia nd vine vorba de eficien'ta computa'tional'a. Dup'a cum a fost specificat 'si 'in paragrafele
 anterioare, pasul de propunere a perechilor este de o importan't'a crucial'a, deoarece acest
-pas poate s'a dicteze ecurate'tea 'si costul computa'tional al unui sistem de reconstruc'tie.
+pas poate s'a dicteze acurate'tea 'si costul computa'tional al unui sistem de reconstruc'tie.
 
 \subsection{Modulul de separare 'si reconstruc'tie}
 
-Datorit'a faptului c'a problema abordat'a 'in aceast'a lucrare presupune folosirea unui set date
-ce con'tine mai multe scene, 'solu'tia propus'a trebuie s'a reconstruiasc'a 'si s'a separe fiecare
+Datorit'a faptului c'a problema abordat'a 'in aceast'a lucrare presupune folosirea unui set de date
+ce con'tine mai multe scene, solu'tia propus'a trebuie s'a reconstruiasc'a 'si s'a separe fiecare
 scen'a 'intr-o reconstruc'tie separat'a. Sistemul folosit pentru partea de reconstruc'tie
 este \tit{colmap} \cite{schoenberger2016sfm}. Alegerea acestui sistem este una evident'a;
 chiar dac'a domeniul de reconstruc'tie a adoptat din ce 'in ce mai mult tehnici bazate pe
 'inv'a'tarea profund'a, sistemul \tit{colmap} este folosit ca 'si etalon, ba chiar este
-folosit pentru calcularea parametrilor extrinseci a camerelor.
+folosit pentru calcularea parametrilor extrinseci ai camerelor.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
@@ -275,43 +277,43 @@ Construirea grafului de scen'a 'incepe 'in pasul de propunere de perechi
 (acesta con'tin\ia nd 'si un pas de verificare geometric'a). Odat'a ce graful de scen'a
 este construit (folosind perechile rezultate 'in urma verific'arii geometrice), dac'a 'in
 setul de date exist'a mai multe scene, topografia acestuia va prezenta mai multe \tit{clustere}.
-Aceast'a separare pe clastere a setului de dat'a este dat'a de faptul c'a verificarea geomeetric'a
-'intre dou'a imagini ce nu apar'tin aceleia'si scen'a nu va fi una stabil'a, nefiind sus'tinut'a
+Aceast'a separare pe clustere a setului de date este dat'a de faptul c'a verificarea geometric'a
+'intre dou'a imagini ce nu apar'tin aceleia'si scene nu va fi una stabil'a, nefiind sus'tinut'a
 de num'arul necesar de \tit{inliers} (deoarece se folose'ste metoda \tit{RANSAC}). Acest procedeu
 de separare 'in clustere poate s'a fie ob'tinut prin mai multe mijloace; aceste detalii
 vor fi prezentate 'in
 capitolul \ref{ch5}.
 
-Separarea scenelor folosing un algoritm de \tit{clustering} este o metod'a explicit'a de
+Separarea scenelor folosind un algoritm de \tit{clustering} este o metod'a explicit'a de
 separare. 'In schimb, sistemul colmap este capabil s'a realizeze acest lucru 'in mod
-imiplicit; are capabilitatea de a reconstrui mai multe modele date fiind un set de
-imagini, a'sa c'a neffind nevoie de adaptarea unui alt modul, ceea ce ar putea 'insemnea
+implicit; are capabilitatea de a reconstrui mai multe modele date fiind un set de
+imagini, a'sa c'a nefiind nevoie de adaptarea unui alt modul, ceea ce ar putea 'insemna
 un cost computa'tional 'in plus.
 \tbf{Maybe do not talk about clustering}
-Un rezumat comparativ 'intre aceste dou'a abord'ari va fi prezentat 'in capitollul destinat
+Un rezumat comparativ 'intre aceste dou'a abord'ari va fi prezentat 'in capitolul destinat
 rezultatelor 'si experimentelor.
 
-\section{Modificari aduse modulului de detectare 'si potrivire dens'a}
+\section{Modific'ari aduse modulului de detectare 'si potrivire dens'a}
 
 Pasul de detectare 'si potrivire dens'a are un rol important atunci c\ia nd vine vorba de
-acurate'tea reconstruct'iei. A\ia nd 'in vedere c'a detec'tiile 'si potrivirea sunt calculate
-explicit 'intre dou'a imagini, punctele rezultate fiind robuste la diferite transfom'ari, dar
+acurate'tea reconstruc'tiei. Av\ia nd 'in vedere c'a detec'tiile 'si potrivirea sunt calculate
+explicit 'intre dou'a imagini, punctele rezultate fiind robuste la diferite transform'ari, dar
 'si 'in cazul 'in care imaginile folosite nu prezint'a texturi complexe. De aceea eliminarea
 acestui pas ar 'insemna pierderea unui nivel de acurate'te. Partea mai pu'tin avantajoas'a 'in
-acest caz este performant'a computa'tional'a. Astfel, 'in urm'atoarele sec'tiuni se vor prezenta
+acest caz este performan'ta computa'tional'a. Astfel, 'in urm'atoarele sec'tiuni se vor prezenta
 modalit'a'ti de reducere a costului computa'tional.
 
 \subsection{Exploatarea tranzitivit'a'tii punctelor potrivite}
 
 Scopul modulelor de detectare este de a g'asi punctele saliente 'in fiecare imagine. Ambele tipuri
-de abordari fac acest lucru. Diferent'a dintre aceste dou'a abord'ari este cantitatea de
+de abord'ari fac acest lucru. Diferen'ta dintre aceste dou'a abord'ari este cantitatea de
 puncte detectate. Folosind detectarea 'in doi pa'si, num'arul de puncte g'asite este mai mic
-fat'a de varianta dens'a. Av\ia nd un num'ar mai mare depuncte detectate ne permite s'a ne
-folosim de o reta'tie de tranzitivitae pentru a recicla punctele deja detectate, astfel detectarea
-dens'a fiind omise. Av\ia un punct din prima imagine $I^{i}_{i, j}$ potrivit cu un punct
-din a doua imageine $I^{j}_{x, y}$. Acela'si punct din a doua imagine $I^{j}_{x, y}$
-fiind potrivit cu un punct din a treia imagine $I^{k}_{p, q}$. A\ia nd aceste potriviri, folosind
-tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{i, j}$ se poate
+fa't'a de varianta dens'a. Av\ia nd un num'ar mai mare de puncte detectate ne permite s'a ne
+folosim de o rela'tie de tranzitivitate pentru a recicla punctele deja detectate, astfel detectarea
+dens'a fiind omis'a. Av\ia nd un punct din prima imagine $I^{i}_{r, c}$ potrivit cu un punct
+din a doua imagine $I^{j}_{x, y}$. Acela'si punct din a doua imagine $I^{j}_{x, y}$
+fiind potrivit cu un punct din a treia imagine $I^{k}_{p, q}$. Av\ia nd aceste potriviri, folosind
+tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{r, c}$ se poate
 potrivi cu punctul din a treia imagine $I^{k}_{p, q}$.
 
 La fel ca 'si 'in cazul pasului de propunere de perechi, aceste puncte unite prin tranzitivitate
@@ -325,24 +327,22 @@ vor fi supuse verific'arii geometrice, astfel minimiz\ia nd num'arul de \tit{fal
 \end{figure}
 
 Tranzitivitatea a fost prezentat'a pe un num'ar de trei imagini, 'ins'a aceast'a caracteristic'a
-se poate extinde pe mai multe imagini. Prin folosirea unei trazitivita't'i extise, costul
-de performan't'a ar putea fi redus, 'in acest lucru ar induce o pierdere a acurate'tii.
+se poate extinde pe mai multe imagini. Prin folosirea unei tranzitivit'a'ti extinse, costul
+de performan't'a ar putea fi redus, 'ins'a acest lucru ar induce o pierdere a acurate'tii.
 'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
 nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
 
 \tbf{TODO: explain the things with mst}
 
-\subsection{Memoizarea condific'arii 'in contextul detec'tiei dense}
+\subsection{Memoizarea codific'arii 'in contextul detec'tiei dense}
 
 \todo{Add a section bottleneck and motivation}
 
 Solu'tia prezentat'a 'in sec'tiunea precedent'a are ca scop reducerea costului de computa'tie
-al pasului de detect'tie 'si potrivire dens'a. Dup'a cum o s'a fie prezentat 'in capitolul destinat
-rezultatelor, procentul potrivirilor reciclate folosind caracteristica tranzitivit'a'tii
-reprezint'a 'in medie $20\%$ din num'arul total de perechi potrivite. Astfel, pentru a
-reduce 'si mai mult costul computa'tional, pe l\ia ng'a abordarea precedent'a, 'in acest capitol
+al pasului de detec'tie 'si potrivire dens'a. Un alt pentru a
+reduce costul computa'tional, pe l\ia ng'a abordarea precedent'a, 'in acest capitol
 va fi explicitat'a cea de a dou'a tehnic'a. C\ia nd vine vorba de arhitectura modelelor dense de
-detectare a punctelor, 'in maajoritatea jurilor prezint'a o arhitectur'a de tipul
+detectare a punctelor, 'in majoritatea cazurilor prezint'a o arhitectur'a de tipul
 \tit{encoder-decoder}. Cele dou'a module 'imp'art'a'sesc dou'a roluri diferite. Rolul modulului
 \tit{encoder} este de a calcula reprezentarea imaginilor primite ca intrare. Rolul
 modulului de \tit{decoder} este de a folosi reprezent'arile calculate de modulul anterior pentru
@@ -352,31 +352,35 @@ sunt folosite dou'a re'tele separate, ci o re'tea, aceasta fiind aplicat'a pe am
 imagini. O reprezentare generic'a a unei astfel de arhitecturi poate fi observat'a 'in
 \figg{\ref{fig:ch4:dense-caching/generic-architecture}}
 
+
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Arhitectura generic'a abordat'a 'in cazul detect'arii dense}
-  \label{fig:ch4:dense-caching/generic-architecture}
+  \caption{Arhitectura \tit{SfM} bazat'a pe detec'tia dens'a}
+  \label{fig:ch4:dense-structure-from-motion}
 \end{figure}
 
 Dup'a cum se poate 'intelege ('si observa 'in
 \figg{\ref{fig:ch4:dense-caching/generic-architecture}}) din descrierea de mai sus, doar
 modulul de decodificare este nevoit s'a fie executat pentru fiecare pereche
-separat'a. 'In schimb, modulul de codificare este dependent doar de imagini, nu si de
-perechi. Astfel, procedeu de potrivire dens'a se poate sparge 'in doi pa'si. Primul
-pas fiind cel de extragere a reprezent'arilor pentru fiecare imagine. 'In loc ca ecestea
+separat'a. 'In schimb, modulul de codificare este dependent doar de imagini, nu 'si de
+perechi. Astfel, procedeul de potrivire dens'a se poate 'imp'ar'ti 'in doi pa'si. Primul
+pas este cel de extragere a reprezent'arilor pentru fiecare imagine. 'In loc ca acestea
 (reprezent'arile) s'a fie recalculate pentru fiecare pereche propus'a, reprezent'arile se
 stocheaz'a ca apoi s'a fie folosite pentru procedeul de decodare. Pasul de codificare nu
 va suferi nicio modificare, acesta fiind executat pentru fiecare pereche propus'a. Folosind
 acest artificiu, costul computa'tional este redus de la $\mathcal{O}\left(\left(2 \times
 E + D\right) \times P\right)$ la $\mathcal{O}\left(N \times E + D \times P\right)$, unde
 $E = \text{cost \tit{encoder}}$, $D = \text{cost \tit{decoder}}$, $P = \text{num'arul
-perechilor propuse }$, $N = \text{num'arul imaginilor}$. 'In majoritatea cazurilor,
+perechilor propuse }$, $N = \text{num'arul imaginilor}$. Factorul $2 \times E$ din formula
+ini'tial'a reflect'a faptul c'a, 'in arhitectura de tip \tit{siamese}, encodul este aplicat
+o dat'a pentru fiecare imagine din pereche. 'In majoritatea cazurilor,
 num'arul de imagini este cu un ordin de m'arime mai mic dec'at cel al perechilor, a'sa
-aceast artifiu are un poten'tial mare de a reduce costul. Un alt aspect 'important este
+acest artificiu are un poten'tial mare de a reduce costul. Un alt aspect important este
 faptul c'a modulul de codificare este semnificativ mai mare dec\ia t cel de decodificare.
-Prin reducerea num'arului de aplic'ari ai acestui modul se reduce de fapt constul 'in
-partea cea mai constisitoare. Desigur, aceast artificiu poate fi aplicat mai multor 
+Prin reducerea num'arului de aplic'ari ale acestui modul se reduce de fapt costul 'in
+partea cea mai costisitoare. Desigur, acest artificiu poate fi aplicat mai multor
 arhitecturi de detec'tie dens'a, nu doar 'in cazul abord'arii \tit{Mast3r}.
 
 \tbf{TODO: Make two separate subsection for mast3r and RoMa}

@@ -1,27 +1,25 @@
 \chapter{Obiectivele cercetării: 5-10\% cca 2.5-5}
 
-Dup'a cum a fost prezentat 'in capitolul precedent, reconstruc'tia scenelor 'int-un context
+Dup'a cum a fost prezentat 'in capitolul precedent, reconstruc'tia scenelor 'intr-un context
 real prezint'a mai multe provoc'ari; gestionarea mai multor scene prezente 'intr-un set de
 date, reconstruc'tia scenelor unde imaginile prezint'a preponderent texturi minimaliste,
 seturi imense de date, 'si lista poate continua. 'In cadrul acestei lucr'ari se vrea explorarea
-primelor dou'a aspecte, anume: mai multe scene 'intr-un set de date 'si scene cu texturi minmaliste.
+primelor dou'a aspecte, anume: mai multe scene 'intr-un set de date 'si scene cu texturi minimaliste.
 Seturile de date din cadrul \imco  prezint'a cerin'tele necesare experiment'arii 'in
-contextul eviden'tiat anterior. Dupa cum este de a'steptat 'in cazul unei competi'tii,
-scopul pricipal este ob'tinerea unei metrici c'at mai mari; 'in cazul de fa't'a este
+contextul eviden'tiat anterior. Dup'a cum este de a'steptat 'in cazul unei competi'tii,
+scopul principal este ob'tinerea unei metrici c'at mai mari; 'in cazul de fa't'a este
 vorba de \tbit{mean Average Accuracy} \tbf{(mAA)} - \tbf{TODO: ADD a reference to a part
 for maa}o s'a fie explicat'a 'in urm'atoarele capitole.
-'In
-
 \tbf{TODO: obiectiv principal}
 
 \tbf{TODO: obiective secundare}
 
-Pentru a atinge un scor mai mare, principalele direc'tii de experimetare 'si cercetare
+Pentru a atinge un scor mai mare, principalele direc'tii de experimentare 'si cercetare
 vor fi urm'atoarele:
 
 \begin{itemize}
   \item Folosirea 'si evaluarea abord'arilor de calcularea potrivirilor folosind metode dense.
-  \item Evaluare 'si experimetarea cu diferite configur'ari cand vine vorba de pasul de
+  \item Evaluarea 'si experimentarea cu diferite configur'ari cand vine vorba de pasul de
     propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
 \end{itemize}
 
@@ -41,7 +39,7 @@ vor fi urm'atoarele:
     reconstruc'tia global'a};
 
     \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
-    width=5cm]  {Reconstruct'tia 3D 'si pozi'tiile camerelor};
+    width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
     \draw[-{Stealth}] (input)      -- (pairing);
     \draw[-{Stealth}] (input)      -- (extraction);
     \draw[-{Stealth}] (pairing)    -- (matching);
@@ -69,7 +67,7 @@ vor fi urm'atoarele:
     align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
     reconstruc'tia global'a};
     \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
-    width=5cm]  {Reconstruct'tia 3D 'si pozi'tiile camerelor};
+    width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
 
     \draw[-{Stealth}] (input)  -- (dense_matching);
     \draw[-{Stealth}] (pairing)  -- (dense_matching);
@@ -81,30 +79,30 @@ vor fi urm'atoarele:
   \label{fig:ch2:dense-matching-pipeline}
 \end{figure}
 
-\subsubsection{Folosirea 'si evaluarea abord'arilor de calcularea potrivirilor folosind
+\subsubsection{Folosirea 'si evaluarea abord'arilor de calculare a potrivirilor folosind
 metode dense}
 \label{subsec:metode-dense}
 Potrivit exemplific'arilor prezentate 'in capitolul precedent, metodele dense de
 detectare a punctelor saliente prezint'a avantaje fa'ta de metodele de detec'tie 'in doi
-pa'si. Avantajul cel mai proeminent fiind detec'tia punctelor 'in imginile cu texturi mai
+pa'si. Avantajul cel mai proeminent este detec'tia punctelor 'in imaginile cu texturi mai
 pu'tin complexe. 'Ins'a acest avantaj este balansat de costul mare de computa'tie -
 computa'tia punctelor 'si a potrivirilor pentru un numar mare de perechi de imagini devine
-costisitor. Astfel, pentru a putea valorifica aceast'a method, anumite lucruri trebuie sa
+costisitor. Astfel, pentru a putea valorifica aceast'a metod'a, anumite lucruri trebuie s'a
 fie 'imbun'at'a'tite.
 
 Av\ia nd 'in vedere c'a un sistem \sfmb (dup'a cum se poate vedea 'in
 \figg{\ref{fig:two-steps-pipeline}})  'intr-o form'a de pipeline, pasul de detec'tie 'si
 potrivire este direct influen'tat de pasul precedent, 'si anume pasul de propunere a
 perechilor de imagini - acest tip de 'imbun'at'a'tire va fi explicitat 'in
-\secc{\ref{subsec:propunere-perechi}}. O alt'a variant'a de 'inbun'at'a'tire este a'ctionarea
+\secc{\ref{subsec:propunere-perechi}}. O alt'a variant'a de 'imbun'at'a'tire este a'ctionarea
 asupra pasului de detec'tie 'si potrivire. 'In cadrul acestei lucr'ari se vor explora urm'atoarele:
 \begin{itemize}
   \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Avantajul
-    detect'ari dense vin din faptul c'a fiecare detectare 'si potrivire personaliat pe o
-    pereche de imagini, 'ins'a acest lucru aduce 'si dezavantajul perfoman'tei. Dupa cum
+    detect'arii dense vine din faptul c'a fiecare detectare 'si potrivire personalizat pe o
+    pereche de imagini, 'ins'a acest lucru aduce 'si dezavantajul performan'tei. Dup'a cum
     ii spune 'si numele, detectarea dens'a rezult'a 'intr-un numar mare de puncte, astfel
-    c\ia nd vine vorba de perechi ce se afla 'intr-o relatie de transivitate; dac'a avem
-    potrivirea calculat'a pt perechile (\textit{A, B}) 'si (\textit{B, C}), atunci se poate
+    c\ia nd vine vorba de perechi ce se afla 'intr-o relatie de tranzitivitate; dac'a avem
+    potrivirea calculat'a pentru perechile (\textit{A, B}) 'si (\textit{B, C}), atunci se poate
     'incerca refolosirea punctelor pentru perechea (\textit{A, C}), nefiind necesar'a folosirea
     modelului de potrivire dens'a. Proprietatea de tranzitivitate poate s'a fie aplicat'a
     pe o 'inl\ia n'tuire de mai multe perechi. Desigur, aceste aspecte vor fi supuse
@@ -113,19 +111,19 @@ asupra pasului de detec'tie 'si potrivire. 'In cadrul acestei lucr'ari se vor ex
     refolosite} - Dup'a cum se poate vedea in \cite{dust3rgeometric3dvisionwang2024},
     \cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024},
     \cite{groundingimagematching3dleroy2024} - lista poate continua - 'in preponderen'ta,
-    arhitectura odaptat'a este un de \tit{encoder-decoder}; partea de \tit{encode} fiind aplic'at'a
+    arhitectura adaptat'a este un tip de \tit{encoder-decoder}; partea de \tit{encode} fiind aplic'at'a
     pe imagini 'intr-o manier'a similar'a cu re'telele siameze, iar partea de
-    \tit{decoder} find aplicat'a 'intr-o
-    manier'a de \tit{cross-attention}. Profit\ia nd de faptul c'a imginile nu
-    iterac'tioneaz'a 'intre esel c\ia nd vine vorba de \tit{encoder}, este 'indeajuns ca
-    partea de \tit{encoder} s'a fie aplicat'a doar o singur'a date pe imagini, dup'a
+    \tit{decoder} fiind aplicat'a 'intr-o
+    manier'a de \tit{cross-attention}. Profit\ia nd de faptul c'a imaginile nu
+    interac'tioneaz'a 'intre ele c\ia nd vine vorba de \tit{encoder}, este 'indeajuns ca
+    partea de \tit{encoder} s'a fie aplicat'a doar o singur'a dat'a pe imagini, dup'a
     care, pe reprezent'arile rezultate 'in urma modului \tit{encoder} s'a fie aplicat
-    modulul de potrivir - modulul ce con'tine componenta de \tit{cross-encoder}. Bine'inteles,
+    modulul de potriviri - modulul ce con'tine componenta de \tit{cross-encoder}. Bine'inteles,
     memoizarea poate s'a fie aplicat'a 'intr-un mod 'si mai granular, dar 'in cazul acestei lucr'ari
     se va aplica doar la nivelul modulului de \tit{encoder}.
 \end{itemize}
 
-\subsubsection{Evaluare 'si experimetarea cu diferite configur'ari cand vine vorba de pasul de
+\subsubsection{Evaluarea 'si experimentarea cu diferite configur'ari cand vine vorba de pasul de
   propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
 }
 \label{subsec:propunere-perechi}
@@ -133,9 +131,9 @@ asupra pasului de detec'tie 'si potrivire. 'In cadrul acestei lucr'ari se vor ex
 Chiar dac'a se foloses'te o metod'a dens'a de calculare a detec'tiilor 'si a
 potrivirilor, dependent'a fa't'a de pasul de propunere a perechilor se m'are'ste; deoarece
 detec'tia dens'a este mai costisitoare dec'at cea rar'a, numarul de execu'tii a modului de
-potrivire este direct condi'tionat de pasul de propure de perechi -
+potrivire este direct condi'tionat de pasul de propunere de perechi -
 este singurul pas de care depinde acest modul de potrivire, dup'a cum se poate vedea 'in
 \figgss{} \ref{fig:ch2:two-steps-pipeline} 'si \ref{fig:ch2:dense-matching-pipeline}. Astfel, pentru a
-putea restr\ia nge numarul de perechi este noveie de experimentare cu mai multe modele de
+putea restr\ia nge numarul de perechi este nevoie de experimentare cu mai multe modele de
 reprezentare 'si folosirea diferitelor euristici.
 
