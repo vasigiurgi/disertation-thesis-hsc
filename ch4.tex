@@ -1,30 +1,40 @@
 \chapter{Prezentarea proiectului}
 
-Dup'a cum a fost subliniat 'si 'in capitolul de introducere, domeniul de reconstruc'tie 3D
-prezint'a o zon'a de interes deoarece ie'sirea unui sistem \tit{sfm} sau \tit{slam} este util
-c\ia nd vine vorba de sarcini ulterioare. Astfel dezvoltarea unui sistem robust cu o acurate'te
-ridicat'a devine un scop important c\ia nd vine vorba de 'imbun'at'a'tirea tehnicilor 'in domeniul
-de viziune artificial'a. Un alt aspect important este contextul de aplicare al acestor tehnici, deoarece
-c\ia nd vine vorba de aplica'tii reale, majoritate seturilor de date din lumea real'a prezint'a
-provoc'ari. 'In acest caz, un sistem de reconstruc'tie trebuie s'a fie 'in stare s'a disting'a
-'intre scene, chiar dac'a acestea sunt 'intrep'atrunse -- 'intr-un set de date imaginile
-provin de la mai multe scene. La fel de important este 'si complexitatea computa'tional'a,
-m'arimea unui set de date chiar 'si dac'a ii de c'ateva sute de imagini, poate s'a
-prezinte dificult'a'ti. Deoarece gama beneficiarilor unui astfel de sistem este mare, 'si
-abordarea trebuie s'a suporte scene din diferite medii: \tit{indoor}, \tit{outdoor}, imagini cu
-texturi minimaliste.
+Acest proiect de diserta'tie presupune explorarea capabilit'a'tilor ale sistemului de reconstruc'tie
+3D pe baza misc'arii (\tit{SfM}) 'in scenarii inspirate din lumea real'a. Reconstruc'tia presupune
+recuperarea parametrilor camerei 'si a structurii 3D folosind un set de imagini. 'Intr-un
+contextul real, provocarea nu este doar de a calcula o reconstruc'tie fidel'a, ci 'si de
+'tine cont de anumite provoc'ari adi'tionale. O provocare des 'int'alnit'a intr-un context real
+este neomogenitatea setului de date. 'In multe cazuri, aceste seturile de date sunt
+alc'atuite din mai multe scene, un sistem de reconstruc'tie trebuie
+s'a fie cababil s'a separe aceste scene, chiar dac'a acestea prezint'a similarit'a'ti vizuale.
+Un alt aspect important c\ia nd vine vorba de contexte reale este tipul de imagini ce alc'atuiesc
+setul de date. Pentru a calcula o reconstruc'tie c'at mai fidel'a, imaginile necesare
+reconstruc'tiei sunt cele ce prezint'a texturi complexe, acestea fiind cele favorabile
+c\ia nd vine vorba de detec'tia punctelor proeminente. 'Intr-un context real, setul de date
+poate s'a fie compus 'si din scene altc'atuite din imagini cu texturi minimaliste. 'In
+acest scenariu, num'arul de puncte detectate fiind mai redus, astfel limit\ia nd potrivirea
+acestora. Desigur, scenele pot proveni din medii \tit{indoor}, dar 'si din cele
+\tit{outdoor}. Provocarea 'in acest caz este adaptarea la diferen'ta mare de scalare 'intre cele
+dou'a tipuri de scene.
 
-Lu\ia nd aceste lucruri 'in considerare, construc'tia sistemului trebuie s'a 'tin'a cont de faptul
-c'a trebuie s'a func'tioneze 'intr-un context cu set de date neomogen, s'a fie aplicabil
-fie pe scene at'at \tit{indoor}, c'at 'si pe cele \tit{outdoor}, 'si s'a fie func'tional 'in scenarii
-ce con'tin imagini cu textur'a minimaliste. Acestea fiind spuse, 'in urm'atoarele
-subcapitole se va prezenta
-arhitectura abordat'a, iar 'in capitolele ce urmeaz'a se vor prezenta diferite moduri de 'incercare
-de 'imbun'at'a'tire a sistemului.
+Pe l\ia ng'a importan'ta acurate'tii reconstruc'tiei, 'si complexitatea prezint'a o zon'a
+de interes. Aceast'a provocare poate s'a fie abordat'a din dou'a puncte de vedere: (1) costul
+computa'tional la nivel de component'a, (2) numarul de perechi de imagini cre'ste
+cuadratic fat'a de numarul imaginilor dintr-un set de date. Aceas'ta lucrarea va explora
+2 mijloace de reducere a acestui cost.
+
+Lu\ia nd aceste lucruri 'in considerare, construc'tia trebuie s'a 'tin'a cont de faptul
+c'a sistemul trebuie s'a func'tioneze 'intr-un context cu set de date neomogen, s'a fie aplicabil
+pe scene  \tit{indoor}, c'at 'si pe cele \tit{outdoor}, 'si s'a fie func'tional
+'in scenarii ce con'tin imagini cu textur'a minimalist'a. 'In urm'atoarele subcapitole se
+va prezenta solu'tia abordat'a pentru recons'tia 'in astfel de medii, iar 'in capitolele ulterioare
+vor fi prezentate dou'a moduri de a reduce constul computa'tional.
 
 \section{Arhitectura sistemului de reconstruc'tie}
 
-Problema ce se vrea rezolvat'a 'in cazul de fa't'a este calcularea parametrilor extrinseci ai camerei
+Problema ce se vrea rezolvat'a 'in cazul de fa't'a este calcularea parametrilor
+extrinseci ai camerei
 'intr-un context ce reflect'a lumea real'a. Pentru a atinge acest scop, abordarea
 folosit'a este bazat'a pe sistem de reconstruc'tie incremental'a \tit{colmap}. Deoarece
 'in cazul de fa't'a se vrea reconstruc'tia folosind un set de date neomogen, setul
@@ -36,7 +46,8 @@ Aceast'a lucrare porne'ste de la designul standard al unui sistem de reconstruc'
 'imbun'at'a'tirile necesare pentru ca sistemul s'a fie fezabil pentru condi'tiile descrise anterior.
 
 Astea fiind zise, 'in subcapitolele urm'atoare urmeaz'a s'a fie descrise modulele
-folosite 'si motivarea acestor alegeri. Odat'a fixate aceste module, 'in capitolele ulterioare vor fi
+folosite 'si motivarea acestor alegeri. Odat'a fixate aceste module, 'in capitolele
+ulterioare vor fi
 descrise anumite 'imbun'at'a'tiri.
 \begin{figure}[h]
   \centering
@@ -122,15 +133,16 @@ s'a prezinte avantaje date fiind condi'tiile prezentate. Potrivit capitolului
 vorba de detec'tia 'si potrivirea punctelor saliente: detec'tia 'in doi pa'si (
   cunoscut'a 'si sub numele de detec'tia punctelor 'intr-o manier'a rar'a 'si potrivirea
 acestora) 'si potrivirea dens'a (detec'tia 'intr-un singur pas). Merg\ia nd pe prima variant'a,
-avantajul este eficien'ta computa'tional'a superioar'a fa't'a de cea de a dou'a abordare. Acest avantaj este
-posibil deoarece cei doi pa'si pot s'a fie folosi'ti independent, detec'tia fiind
-aplicat'a de $n$ ori, dup'a care aceste detec'tii sunt folosite pentru pasul de potrivire.
-Chiar dac'a potrivirea trebuie aplicat'a pe toate perechile propuse 'in pasul de
-propunere de perechi, acest pas (cel de potrivire) prezint'a o performan't'a
-computa'tional'a ridicat'a. Pe l\ia ng'a asta, num'arul de puncte detectate 'intr-o
-imagine sunt mai pu'tine comparativ cu cea de a doua variant'a. 'In momentul 'in care vorbim
-de cea de a doua variant'a, complexitatea computa'tional'a este semnificativ mai mare, 'ins'a
-avantajul unei astfel de metode st'a 'in puterea sa de reprezentare.
+avantajul este eficien'ta computa'tional'a superioar'a fa't'a de cea de a dou'a abordare.
+Acest avantaj este posibil deoarece cei doi pa'si pot s'a fie aplica'ti 'intr-o manier'a
+independent'a, detec'tia fiind aplicat'a de $n$ ori, dup'a care aceste detec'tii sunt
+folosite pentru pasul de potrivire.  Chiar dac'a potrivirea trebuie aplicat'a pe toate
+perechile propuse 'in pasul de propunere de perechi, acest pas (cel de potrivire)
+prezint'a o performan't'a computa'tional'a ridicat'a. Pe l\ia ng'a asta, num'arul de
+puncte detectate 'intr-o imagine sunt mai pu'tine comparativ cu cea de a doua variant'a.
+'In momentul 'in care vorbim de cea de a doua variant'a, complexitatea computa'tional'a
+este semnificativ mai mare, 'ins'a avantajul unei astfel de metode st'a 'in puterea sa de
+reprezentare.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
@@ -173,7 +185,8 @@ fi folosite pentru filtrarea potrivirilor eronate, dup'a cum este explicitat 'si
 un model de prezicere a ad\ia ncimii. Un al doilea avantaj este prezentat 'in lucrarea
 \tit{Mast3r-SfM}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}; autorii
 folosesc partea de encoder pentru a propune perechile de imagini. Desigur c'a 'in cadrul acestei
-lucr'ari, 'si alte tipuri de modele vor fi supuse experiment'arii, astfel fiind posibil'a prezentarea
+lucr'ari, 'si alte tipuri de modele vor fi supuse experiment'arii, astfel fiind posibil'a
+prezentarea
 unor concluzii.
 
 \subsection{Modulul de propunere a perechilor de imagini}
@@ -184,7 +197,8 @@ performan'ta computa'tional'a. Pe l\ia ng'a problema clasic'a de reconstruc'tie,
 con'tine seturi de date formate din mai multe scene; acest lucru 'ingreun\ia nd reconstruc'tia.
 Astfel, pe l\ia ng'a generarea de perechi utile reconstruc'tiei, acest modul trebuie s'a fie capabil
 s'a reduc'a num'arul de perechi \tit{false-positive}. Conform abord'arilor clasice, acest lucru
-este realizabil folosind descriptorii detecta'ti; ace'stia fiind organiza'ti folosind procedee precum
+este realizabil folosind descriptorii detecta'ti; ace'stia fiind organiza'ti folosind
+procedee precum
 \tit{Bag-of-words} sau alte varia'tiunile ale acestora. Conform sec'tiunii
 \ref{ch4:Arch/Detection-and-Matching}, modulul ales pentru detec'tie 'si potrivire poate s'a fie
 folosit pentru partea de propunere de perechi, conform autorilor. 'Ins'a, experiment\ia
@@ -200,7 +214,8 @@ astfel aceast'a cerin't'a de separare. Dup'a cum se 'stie, 'in literatur'a exist
 ce pot fi folosite pentru procedeul de extragere (\tit{retrieval}). De obicei, aceste
 metode sunt construite cu scopul de a putea extrage imagini ce au fost captate 'in
 aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de perechi ini'tiale.
-\tbit{TODO: reduce ambiguitatea} Aceast'a lucrare experimenteaz'a cu modelele \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
+\tbit{TODO: reduce ambiguitatea} Aceast'a lucrare experimenteaz'a cu modelele
+\tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
 \tbit{TODO: an example using an image}
 
 \begin{figure}[H]
@@ -214,7 +229,7 @@ Un lucru important de luat 'in considerare este costul computa'tional ridicat 'i
 folosirii metodelor dense de computare a punctelor 'si potrivirea acestora. Pentru a
 minimiza acest cost, perechile trimise c'atre potrivirea dens'a trebuie s'a fie deja
 filtrate astfel 'inc'at potrivirea s'a fie aplicat'a pe un set de perechi cu un num'ar
-sc'azut de \tit{false positive}. Folosirea abord'arilor de 'inv'a'tare profund'a ajut'a
+sc'azut de positive false. Folosirea abord'arilor de 'inv'a'tare profund'a ajut'a
 'in acest caz, dar chiar 'si cu ajutorul acestora, num'arul perechilor \tit{false-positive}
 poate s'a fie mare. Dac'a s-ar opta pentru o filtrare mai conservatoare a perechilor, acest lucru
 ar duce la un \tit{recall} sc'azut, ceea ce nu este de dorit. 'In acest caz, pasul de propunere
@@ -234,9 +249,11 @@ imagini cu texturi minimaliste, deoarece similaritatea 'intre aceste imagini est
 mare, discriminarea acestora fiind o ac'tiune destul de grea, ceea ce ar rezulta 'in multe perechi
 \tit{false positive}.
 
-Prin folosirea verific'arii geometrice 'in acest modul se presupune implicit 'si folosirea unui modul
+Prin folosirea verific'arii geometrice 'in acest modul se presupune implicit 'si
+folosirea unui modul
 de detec'tie a punctelor 'si a descriptorilor. A'sadar, pentru acest pas de verificare geometric'a,
-tipul de detectoare folosite o sa fie de tipul \tit{sparse}; 'in cadrul lucr'arii se vor folosi at'at
+tipul de detectoare folosite o sa fie de tipul \tit{sparse}; 'in cadrul lucr'arii se vor
+folosi at'at
 cele tradi'tionale, c'at 'si cele bazate pe 'inv'a'tare profund'a (aceste lucr'ari au
 fost prezentate 'in \ref{ch3:Keypoint-Detection} 'si \ref{ch3:Keypoint-Matching}); un raport de
 compara'tie a acestora va fi prezentat 'in capitolul urm'ator.
@@ -332,55 +349,231 @@ de performan't'a ar putea fi redus, 'ins'a acest lucru ar induce o pierdere a ac
 'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
 nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
 
-\tbf{TODO: explain the things with mst}
+\todo{explain the things with mst}
 
-\subsection{Memoizarea codific'arii 'in contextul detec'tiei dense}
+\todo{Maybe rethink the name of this chapter}
+\subsection{Memoizarea codific'arii 'in contextul detec'tiei dense. }
 
-\todo{Add a section bottleneck and motivation}
+La fel ca 'si solu'tia prezentat'a 'in sec'tiunea precedent'a, 'si tehnica abordat'a 'in
+acest capitol este introdus'a cu scopul de a eficientiza modul de folosire a modelelor de
+detec'tie 'si potrivire 'in contextul unui sistem \tit{SfM}. Tehnica tranzitivit'a'tii
+este o tehnic'a ce exploateaz'a natura ie'sirilor produse de c'atre un modul de detec'tie dens'a,
+arhitectura acestor modele nefiind luat'a 'in considerare. Tehnica de memoizare presupune
+exploatarea arhitecturilor de detec'tie dens'a; se poate aplica 'si cazul celor de dect'ie rar'a
+deoarece acestea modele acestora prezint'a anumite similarit'a'ti atunci c\ia nd vine vorba
+de arhitectur'a.
 
-Solu'tia prezentat'a 'in sec'tiunea precedent'a are ca scop reducerea costului de computa'tie
-al pasului de detec'tie 'si potrivire dens'a. Un alt pentru a
-reduce costul computa'tional, pe l\ia ng'a abordarea precedent'a, 'in acest capitol
-va fi explicitat'a cea de a dou'a tehnic'a. C\ia nd vine vorba de arhitectura modelelor dense de
-detectare a punctelor, 'in majoritatea cazurilor prezint'a o arhitectur'a de tipul
-\tit{encoder-decoder}. Cele dou'a module 'imp'art'a'sesc dou'a roluri diferite. Rolul modulului
-\tit{encoder} este de a calcula reprezentarea imaginilor primite ca intrare. Rolul
-modulului de \tit{decoder} este de a folosi reprezent'arile calculate de modulul anterior pentru
-a prezice o potrivire 'intre acestea. 'In multe cazuri, modulul de encoder este folosit 'in regim
-de \tit{siamese network}; chiar dac'a ca 'si intrare vin dou'a imagini, 'in etapa de codificare nu
-sunt folosite dou'a re'tele separate, ci o re'tea, aceasta fiind aplicat'a pe ambele
-imagini. O reprezentare generic'a a unei astfel de arhitecturi poate fi observat'a 'in
-\figg{\ref{fig:ch4:dense-caching/generic-architecture}}
+C\ia nd vine vorba de arhitectura modelelor profunde abordate 'in aceast capitol, acesta prezint'a
+trei componente principale: un modul de condificare (partea portocalie din
+\figg{\ref{fig:ch4:dense-caching/generic-architecture}}), un modul de decodificarea
+(partea ro'sie din \figg{\ref{fig:ch4:dense-caching/generic-architecture}}),
+un modul de specializare(partea mov din
+\figg{\ref{fig:ch4:dense-caching/generic-architecture}}), 'si un modul de
+agregarea(partea galben'a din \figg{\ref{fig:ch4:dense-caching/generic-architecture}}).
+Modulul ce condificarea are ca scop calcularea unei reprezent'ari pentru fiecare dintre
+cele dou'a imagini, acesta fiind aplicat 'intr-o manier'a siamez'a\footnote{Acela'si model
+  este folosit pentru dou'a sau mai multe intr'ari, nefiind nevoie de
+dou'a seturi de parametrii, ci de doar un set.}. Deoarece potrivirea presupune folosirea
+a dou'a sau mai multe imagini, reprezent'arile calculate invdividual per imagine nu sunt
+'indeajuns. Astfel, 'in momentul potrivirii, reprezent'arile primei imagini sunt 'imbun'at'a'tite
+folosind reprezent'arile celei de a doua imagini, rezult\ia nd 'intro reprezentare adaptat'a
+pentru un pas de potrivire. 'In cazul modelelor explecitate 'in aceast'a lucrare, modulul
+de decodificare folose'ste mecanismul de aten'tie\cite{attentionisallyouneed} 'intr-o manier'a
+\tit{cross-attention}\footnote{\tit{Parametrii} de query vin din prima imagine, iar
+  parmetrii de \tit{key} 'si \tit{value} vin din a doua imagine, astfel reprezent'arile
+primei imagini fiind 'imbog'a'tite folosind reprezent'arile din imagine.}.
+Reprezent'arile calculate 'in urma modulului de condificare sunt supuse unui pas
+potrivirie, astfel rezult\ia nd o potrivire 'intre dou'a imagini.
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      font=\sffamily\small,
+      >=Stealth,
+      every node/.style={align=center},
+      box/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=orange!25,
+      minimum width=22mm, minimum height=16mm, line width=0.6pt},
+      decbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=red!25,
+      minimum width=22mm, minimum height=16mm, line width=0.6pt},
+      smallbox/.style={rectangle, rounded corners=2pt, draw=gray!70, fill=gray!18,
+      minimum width=17mm, minimum height=8mm, line width=0.6pt},
+      endbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
+      minimum width=22mm, minimum height=16mm, line width=0.6pt},
+      descbox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=blue!8,
+      minimum width=17mm, minimum height=8mm, line width=0.6pt},
+      imagebox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=green!8,
+      minimum width=17mm, minimum height=8mm, line width=0.6pt},
+      nnbox/.style={rectangle, rounded corners=3pt, draw=blue!45, fill=blue!8,
+      minimum width=20mm, minimum height=9mm, line width=0.6pt},
+      arrg/.style={-{Stealth[length=2mm]}, draw=gray!60, line width=0.5pt},
+      arrb/.style={-{Stealth[length=2mm]}, draw=blue!55, line width=0.5pt},
+    ]
 
+    % ===================== ROW 1 (y = 0) =====================
+    \node[imagebox] (img1) at (0,0) {Imagine$_{1}$};
+    \node[box] (vit1) at (3,0) {Codificator};
+    \node[decbox] (dec1) at (6.5,0) {Decodificator};
+    \node[descbox] (head3d1) at (9.5,1) {Specializare$_{1}$};
+    % \draw[arrg] (head3d1) -- ++(1.5,0) node[right, font=\small] {Output};
+    \node[descbox]  (headdesc1) at (9.5,-1) {Specializare$_{N}$};
+    % \draw[arrg] (headdesc1) -- ++(1.5,0) node[right, font=\small] {Output};
+
+    % \node[nnbox] (nn1) at (12.6,-0.6) {Fast NN};
+
+    % ===================== ROW 2 (y = -4) =====================
+    \node[imagebox] (img1) at (0,-4) {Image$_{2}$};
+    \node[box] (vit2) at (3,-4) {Codificator};
+    \node[decbox] (dec2) at (6.5,-4) {Decodificator};
+    \node[descbox] (head3d2) at (9.5,-3.4) {Specializare$_{1}$};
+    % \draw[arrg] (head3d2) -- ++(1.5,0) node[right, font=\small] {Output};
+    \node[descbox]  (headdesc2) at (9.5,-5.2) {Specializare$_{N}$};
+    \node[endbox]  (merge) at (12.5,-2.3) {Agregare};
+    \draw[arrg] (merge) -- ++(1.5,0) node[right, font=\small] {Ie'sire};
+    % \draw[arrg] (headdesc2) -- ++(1.5,0) node[right, font=\small] {Output};
+
+    \node[font=\Large, gray!70] at (9.5,0.1)  {$\vdots$};
+    \node[font=\Large, gray!70] at (9.5,-4.2)  {$\vdots$};
+    % \node[nnbox] (nn2) at (12.6,-4.6) {Fast NN};
+
+    % ===================== Final combining Fast NN =====================
+    % \node[nnbox] (nnfinal) at (14.4,-2.6) {Fast NN};
+
+    % ===================== Input arrows =====================
+    \draw[arrg] ($(vit1.west)+(-1.0,0)$) -- (vit1.west);
+    \draw[arrg] ($(vit2.west)+(-1.0,0)$) -- (vit2.west);
+
+    % ===================== ViT -> Decoder =====================
+    \draw[arrg] (vit1.east) -- node[above, font=\scriptsize\itshape] {$H^1$} (dec1.west);
+    \draw[arrg] (vit2.east) -- node[above, font=\scriptsize\itshape] {$H^2$} (dec2.west);
+
+    % ===================== Shared weights (dashed link between encoders) =====================
+    \draw[gray!70, dashed, line width=0.5pt]
+    (vit1.south) -- (vit2.north)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Parametrii comuni};
+
+    % ===================== Cross-attention between decoders =====================
+    \draw[gray!70, <->, line width=0.5pt]
+    ($(dec1.south)+(-0.6,0)$) -- ($(dec2.north)+(-0.6,0)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Cross-attention};
+    \draw[gray!70, <->, line width=0.5pt]
+    ($(dec1.south)+(0.6,0)$) -- ($(dec2.north)+(0.6,0)$);
+
+    % ===================== Decoder -> Heads =====================
+    \draw[arrg] (dec1.east) -- (head3d1.west);
+    \draw[arrg] (dec1.east) -- (headdesc1.west);
+    \draw[arrg] (dec2.east) -- (head3d2.west);
+    \draw[arrg] (dec2.east) -- (headdesc2.west);
+    \draw[arrg] (head3d1.east) -- (merge.west);
+    \draw[arrg] (headdesc1.east) -- (merge.west);
+    \draw[arrg] (head3d2.east) -- (merge.west);
+    \draw[arrg] (headdesc2.east) -- (merge.west);
+
+    % ===================== Heads -> outputs (row 1) =====================
+    % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (pm1.west);
+    % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (conf1.west);
+    % \draw[arrb] (headdesc1.east) -- (feat1.west);
+
+    % ===================== Heads -> outputs (row 2) =====================
+    % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (pm2.west);
+    % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (conf2.west);
+    % \draw[arrb] (headdesc2.east) -- (feat2.west);
+
+    % ===================== Features -> Fast NN =====================
+    % \draw[arrb] (feat1.east) -- (nn1.west);
+    % \draw[arrb] (feat2.east) -- (nn2.west);
+
+    % ===================== Fast NN (row) -> final Fast NN =====================
+    % \draw[arrb] (nn1.east) -| (nnfinal.north);
+    % \draw[arrb] (nn2.east) -| (nnfinal.south);
+
+    % ===================== Final output arrow =====================
+    % \draw[arrg] (head3d1.east) -- ++(1.0,0);
+    % \draw[arrg] (headdesc1.east) -- ++(1.0,0);
+    % \draw[arrg] (head3d2.east) -- ++(1.0,0);
+    % \draw[arrg] (headdesc2.east) -- ++(1.0,0);
+
+  \end{tikzpicture}
+  \caption{Arhitectura generic'a abordat'a 'in cazul detect'arii dense}
+  \label{fig:ch4:dense-caching/generic-architecture}
+\end{figure}
+
+C\ia nd vine vorba de un sistem de tipul \tit{SfM}, punctele detectate 'si potrivite sunt
+folosite pentru crearea unui graf de scen'a; nodurile find date de imagini, iar laturile
+fiind date de potrivirile calculate pe perechile de imagini propuse, asta 'insemn\ia nd
+aplicarea modulului pe fiecare pereche. Aceste tipuri de modele sunt construite cu
+scopul de calcula potrivirile a unei perechi de imagini, utilizarea acestora 'intr-un
+sistem de tipul \tit{SfM} fiind doar un produs secundar. Astfel, folosirea acestor modele
+'intr-un mod atomic duce la aplicarea redundant'a a modulului de codificare.  'In lucrerea
+\tit{mast3r-sfm}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024} se prezint'a
+folosirea submodulelor \tbit{mast3r}\cite{groundingimagematching3dleroy2024} de
+codificare 'si decodificare ca doi pa'si separa'ti, partea de condificare fiind memoizat'a. Aceast'a
+abordare de memoizare nu este valabil'a doar pentru modelul \tit{mast3r}, ci poate s'a
+fie generalizat'a pentru orice tip de model ce prezint'a o arhitectur'a de tipul
+\tit{encoder-decoder}.
+
+A'sadar, modelul prezentat 'in \figg{\ref{fig:ch4:dense-caching/generic-architecture}}
+este spart 'in dou'a submodule: modulul \tit{encoder} 'si modulul \tit{decoder}. Modulul
+de codificare este aplicat pe fiecare imagine cu scopul de a calcula c'ate o reprezentare
+profund'a a acestora - ilustrate 'in partea st\ia ng'a din
+\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}. Odat'a memoizate aceste reprezent'ari,
+potrivirile sunt calculate prin aplicarea modulul de decodificare - ilustrat in partea
+dreapt'a a \fiig{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}.
+'In contextul de fa't'a, cel de reconstruc'tie \tit{SfM}, submodulul de decodificare con'tine
+de fapt componentele de deocodificare, de specializare 'si de agregare din
+\figg{\ref{fig:ch4:dense-caching/generic-architecture}}. 'In contextul acestei lucr'ari
+de diserta'tie, aceste puncte sunt folosite ca intrare pentru sistemul \tit{colmap},
+rezultul fiind una sau mai multe reconstruc'tii. Bine'in'teles, graful de scen'a poate s'a
+fie folosind pentru oricare alt sistem \tit{SfM}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Arhitectura \tit{SfM} bazat'a pe detec'tia dens'a}
-  \label{fig:ch4:dense-structure-from-motion}
+  \caption{un graf de scen'a sau o arhitectur'a pt un sfm bazat pe modul dens ca un singur pas}
+  \label{fig:ch4:dense-matching/dense-sfm-architecture}
 \end{figure}
 
-Dup'a cum se poate 'intelege ('si observa 'in
-\figg{\ref{fig:ch4:dense-caching/generic-architecture}}) din descrierea de mai sus, doar
-modulul de decodificare este nevoit s'a fie executat pentru fiecare pereche
-separat'a. 'In schimb, modulul de codificare este dependent doar de imagini, nu 'si de
-perechi. Astfel, procedeul de potrivire dens'a se poate 'imp'ar'ti 'in doi pa'si. Primul
-pas este cel de extragere a reprezent'arilor pentru fiecare imagine. 'In loc ca acestea
-(reprezent'arile) s'a fie recalculate pentru fiecare pereche propus'a, reprezent'arile se
-stocheaz'a ca apoi s'a fie folosite pentru procedeul de decodare. Pasul de codificare nu
-va suferi nicio modificare, acesta fiind executat pentru fiecare pereche propus'a. Folosind
-acest artificiu, costul computa'tional este redus de la $\mathcal{O}\left(\left(2 \times
-E + D\right) \times P\right)$ la $\mathcal{O}\left(N \times E + D \times P\right)$, unde
-$E = \text{cost \tit{encoder}}$, $D = \text{cost \tit{decoder}}$, $P = \text{num'arul
-perechilor propuse }$, $N = \text{num'arul imaginilor}$. Factorul $2 \times E$ din formula
-ini'tial'a reflect'a faptul c'a, 'in arhitectura de tip \tit{siamese}, encodul este aplicat
-o dat'a pentru fiecare imagine din pereche. 'In majoritatea cazurilor,
-num'arul de imagini este cu un ordin de m'arime mai mic dec'at cel al perechilor, a'sa
-acest artificiu are un poten'tial mare de a reduce costul. Un alt aspect important este
-faptul c'a modulul de codificare este semnificativ mai mare dec\ia t cel de decodificare.
-Prin reducerea num'arului de aplic'ari ale acestui modul se reduce de fapt costul 'in
-partea cea mai costisitoare. Desigur, acest artificiu poate fi aplicat mai multor
-arhitecturi de detec'tie dens'a, nu doar 'in cazul abord'arii \tit{Mast3r}.
+\subsubsection{Reducerea complexit'a'tii computa'tionale}
+Reducerea complexit'a'tii computa'tioanle a unui detector de puncte dense este
+posibil'a deoarece codificatorul este dependent doar de imagini, nu 'si de perechi. C\ia nd vine
+vorba de un sistem de reconstruc'tie, num'arul perechilor de imagini este mai mare dec\ia t num'arul
+imaginilor. Deoarece num'arul executa'tiilor codificatorului nu mai este egal cu num'arul
+perechilor, ci este egal cu num'arul imaginilor, 'imbun'at'a'tirea performan'tei este
+dat'a de diferenta
+dintre num'arul de perechi propuse 'si num'arul de imagini.
 
-\tbf{TODO: Make two separate subsection for mast3r and RoMa}
+Fie $E = \text{cost \tit{encoder}}$, $D = \text{cost \tit{decoder}}$,
+$P = \text{num'arul perechilor propuse}$, $N = \text{num'arul imaginilor}$. A'sadar,
+'imbun'a'tirea computa'tional'a este redus'a de la $\mathcal{O}\left(\left(2 \times E +
+D\right) \times P\right)$ la $\mathcal{O}\left(N \times E + D \times P\right)$.
+Diferen'ta $\left(2 \times E \times P\right) - \left(N \times E\right)$ reprezent\ia nd
+num'arul de execu'tii omise.
+
+\subsubsection{Propunere arhitectural'a}
+
+Desigur, pentru a profita de acest aritificiu, modulele de codificare
+trebuie s'a prezinte un cost cumpata'tional sesizabil. 'In cadrul modelelor abordate 'in
+aceast'a lucrare de diserta'tie, costul computa'tional a celor dou'a module (blocurile
+portocalii, albastri 'si cele ro'sii din \figg{\ref{fig:ch4:dense-caching/generic-architecture}})
+este comparabil. Un alt cost computa'tional este dat de componenta de agregare (blocul
+mov din \figg{\ref{fig:ch4:dense-caching/generic-architecture}}). Aceast'a component'a
+este dependent'a
+de componenta decodificatoare, asta rezult\ia nd 'intr-un cost ce nu se poate reduce prin folosirea
+memoiz'arii rezultatelor calculate de codificator. Pentru a valorifica 'si mai mult
+aceast'a tehnic'a de memoizare, puterea reprezenta'tional'a 'si costul computa'tional
+trebuie concentrat'a 'in partea codificatorului, iar pasul de decodificare nefiind nevoit
+s'a afi'seze o putere reprezenta'tional'a, asta rezult\ia nd 'intr-un decodificator cu un
+cost computa'tional redus. \todo{Prezint'a 'si partea de arhitectur'a 'in doi pa'si:
+semi-dens'a 'si dens'a}
+\subsubsection{Potrivirea dens'a prezentat'a din perspectiva potrivirii rare}
+
+'In contextul de fa't'a, detec'tia 'si potrivirea dens'a pot
+aceste reprezent'ari sunt de fapt descriptorii dens'i pentru o anumit'a imagine. 'In loc de
+a extrage doar punctele simnificative 'si calcularea descriptorilor pentru acesti'a, reprezent'arile
+rezultate 'in urma condific'arii sunt tratate ca 'si descriptori, punctele proeminente nefi
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
+  \caption{un graf de scen'a sau o arhitectur'a pt un sfm bazat pe modul dens ca un singur pas}
+  \label{fig:ch4:dense-matching/dense-matching-as-sparse-matching}
+\end{figure}
