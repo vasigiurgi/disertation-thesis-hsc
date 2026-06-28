@@ -257,7 +257,7 @@ aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de pe
         imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
         minimum size=20pt, line width=0.9pt},
         mstedge/.style={draw=blue!30!black, line width=1.1pt},
-        mergededge/.style={draw=green!55!black, line width=1.1pt},
+        mergededge/.style={draw=green!75, line width=1.1pt},
         matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
         labeltext/.style={font=\footnotesize, text=black!80},
         edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
@@ -265,94 +265,119 @@ aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de pe
       }
 
       % ---------- Node (image) coordinates ----------
-      \coordinate (I18) at (0.2, 1.35);
-      \coordinate (I20) at (2.3, 1.95);
-      \coordinate (I3)  at (2.4, 4.1);
-      \coordinate (I19) at (0.6, 5.1);
-      \coordinate (I16) at (5.1, 3.7);
-      \coordinate (I21) at (7.3, 1.45);
-      \coordinate (I2)  at (7.75, 3.85);
-      \coordinate (I15) at (8.3, 4.95);
-      \coordinate (I17) at (9.3, 3.6);
+      \coordinate (I01) at (0.20, 1.35);
+      \coordinate (I02) at (2.30, 1.95);
+      \coordinate (I03) at (2.40, 4.10);
+      \coordinate (I04) at (0.60, 5.10);
+      \coordinate (I05) at (5.10, 3.70);
+      \coordinate (I06) at (7.30, 1.45);
+      \coordinate (I07) at (7.75, 3.85);
+      \coordinate (I08) at (8.30, 4.95);
+      \coordinate (I09) at (9.30, 3.60);
+      \coordinate (I10) at (9.30, 2.60);
+      \coordinate (I11) at (5.30, 2.60);
 
       % ---------- Merged edges (green) ----------
-      \draw[mergededge] (I18) -- (I19);
-      \draw[mergededge] (I18) -- (I20);
-      \draw[mergededge] (I19) -- (I20);
-      \draw[mergededge] (I20) -- (I16);
-      \draw[mergededge] (I2)  -- (I15);
+      \draw[mergededge] (I02) -- (I03);
+      \draw[mergededge] (I02) -- (I11);
+      \draw[mergededge] (I06) -- (I07);
+      \draw[mergededge] (I01) -- (I04);
+      \draw[mergededge] (I01) -- (I06);
+      \draw[mergededge] (I01) -- (I03);
+      \draw[mergededge] (I01) -- (I05);
+      \draw[mergededge] (I02) -- (I04);
+      \draw[mergededge] (I04) -- (I07);
+      \draw[mergededge] (I04) -- (I08);
+      \draw[mergededge] (I03) -- (I08);
+      \draw[mergededge] (I09) -- (I08);
+      \draw[mergededge] (I02) -- (I06);
+      \draw[mergededge] (I06) -- (I10);
+      \draw[mergededge] (I02) -- (I10);
+      \draw[mergededge] (I07) -- (I10);
+      \draw[mergededge] (I07) -- (I11);
+      \draw[mergededge] (I05) -- (I10);
+      \draw[mergededge] (I08) -- (I10);
 
       % ---------- MST edges (blue) ----------
-      % \draw[mstedge] (I18) -- (I20);
-      \draw[mstedge] (I18) -- (I3);
-      \draw[mstedge] (I20) -- (I3);
-      \draw[mstedge] (I19) -- (I3);
-      \draw[mstedge] (I3)  -- (I16);
-      \draw[mstedge] (I16) -- (I2);
-      \draw[mstedge] (I21) -- (I2);
-      \draw[mstedge] (I2)  -- (I17);
-      \draw[mstedge] (I15) -- (I17);
+      \draw[mstedge] (I01) -- (I02);
+      \draw[mstedge] (I02) -- (I06);
+      \draw[mstedge] (I02) -- (I05);
+      \draw[mstedge] (I03) -- (I04);
+      \draw[mstedge] (I03) -- (I05);
+      \draw[mstedge] (I03) -- (I06);
+      \draw[mstedge] (I04) -- (I05);
+      \draw[mstedge] (I04) -- (I06);
+      \draw[mstedge] (I05) -- (I07);
+      \draw[mstedge] (I07) -- (I08);
+      \draw[mstedge] (I05) -- (I08);
+      \draw[mstedge] (I05) -- (I09);
+      \draw[mstedge] (I09) -- (I10);
+      \draw[mstedge] (I10) -- (I11);
 
       % ---------- Matched edges (yellow) ----------
-      \draw[matchededge] (I21) -- (I16);
-      \draw[matchededge] (I16) -- (I15);
+      % \draw[matchededge] (I21) -- (I16);
+      % \draw[matchededge] (I16) -- (I15);
 
       % ---------- Image (main) nodes drawn on top of edges ----------
-      \node[imgnode] (n18) at (I18) {};
-      \node[imgnode] (n20) at (I20) {};
-      \node[imgnode] (n3)  at (I3)  {};
-      \node[imgnode] (n19) at (I19) {};
-      \node[imgnode] (n16) at (I16) {};
-      \node[imgnode] (n21) at (I21) {};
-      \node[imgnode] (n2)  at (I2)  {};
-      \node[imgnode] (n15) at (I15) {};
-      \node[imgnode] (n17) at (I17) {};
+      \node[imgnode] (n01) at (I01) {};
+      \node[imgnode] (n02) at (I02) {};
+      \node[imgnode] (n03) at (I03) {};
+      \node[imgnode] (n04) at (I04) {};
+      \node[imgnode] (n05) at (I05) {};
+      \node[imgnode] (n06) at (I06) {};
+      \node[imgnode] (n07) at (I07) {};
+      \node[imgnode] (n08) at (I08) {};
+      \node[imgnode] (n09) at (I09) {};
+      \node[imgnode] (n10) at (I10) {};
+      \node[imgnode] (n11) at (I11) {};
 
       % ---------- Image labels ----------
-      \node[labeltext, above=2pt] at (I18) {Image$_{18}$};
-      \node[labeltext, above=2pt] at (I20) {Image$_{20}$};
-      \node[labeltext, below=2pt] at (I3)  {Image$_{3}$};
-      \node[labeltext, below=2pt] at (I19) {Image$_{19}$};
-      \node[labeltext, below=2pt] at (I16) {Image$_{16}$};
-      \node[labeltext, above=2pt] at (I21) {Image$_{21}$};
-      \node[labeltext, above=2pt] at (I2)  {Image$_{2}$};
-      \node[labeltext, below=2pt] at (I15) {Image$_{15}$};
-      \node[labeltext, above=2pt] at (I17) {Image$_{17}$};
+      \node[labeltext, above=2pt] at (I01) {Image$_{1}$};
+      \node[labeltext, above=2pt] at (I02) {Image$_{2}$};
+      \node[labeltext, below=2pt] at (I03) {Image$_{3}$};
+      \node[labeltext, below=2pt] at (I04) {Image$_{4}$};
+      \node[labeltext, below=2pt] at (I05) {Image$_{5}$};
+      \node[labeltext, above=2pt] at (I06) {Image$_{6}$};
+      \node[labeltext, above=2pt] at (I07) {Image$_{7}$};
+      \node[labeltext, below=2pt] at (I08) {Image$_{8}$};
+      \node[labeltext, above=2pt] at (I09) {Image$_{9}$};
+      \node[labeltext, above=2pt] at (I10) {Image$_{10}$};
+      \node[labeltext, above=2pt] at (I11) {Image$_{11}$};
 
       % ---------- Edge (weight) labels, placed at edge midpoints ----------
       % Merged edges (green)
-      \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
-      \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
-      \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
-      \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
-      \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
+      % \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
+      % \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
+      % \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
+      % \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
+      % \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
 
       % MST edges (blue)
-      \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
-      \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
-      \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
-      \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
-      \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
-      \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
-      \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
-      \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
+      % \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
+      % \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
+      % \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
+      % \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
+      % \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
+      % \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
+      % \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
+      % \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
 
       % Matched edges (yellow)
-      \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
-      \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
+      % \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
+      % \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
 
       % ---------- Legend ----------
       \begin{scope}[shift={(-0.5,0)}]
         \draw[draw=black!40, line width=0.6pt]
-        (-0.2,-0.35) rectangle (7,0.35);
-        \node[imgnode, scale=0.6] at (0.3,0) {};
-        \node[labeltext, right=2pt] at (0.5,0) {Image};
-        \draw[mstedge] (1.7,0) -- (2.3,0);
-        \node[labeltext, right=2pt] at (2.3,0) {MST};
-        \draw[mergededge] (3.3,0) -- (3.9,0);
-        \node[labeltext, right=2pt] at (3.9,0) {Merged};
-        \draw[matchededge] (5.0,0) -- (5.6,0);
-        \node[labeltext, right=2pt] at (5.6,0) {Matched};
+        (-0.2,-0.35) rectangle (6.3,0.35);
+        % \node[imgnode, scale=0.6] at (0.3,0) {};
+        % \node[labeltext, right=2pt] at (0.5,0) {Image};
+        \draw[mstedge] (0,0) -- (0.7,0);
+        \node[labeltext, right=2pt] at (0.8,0) {Latur'a verificat'a};
+        \draw[mergededge] (3.3,0) -- (4,0);
+        \node[labeltext, right=2pt] at (4.1,0) {Latur'a eliminat'a};
+        % \draw[matchededge] (5.0,0) -- (5.6,0);
+        % \node[labeltext, right=2pt] at (5.6,0) {Matched};
       \end{scope}
 
     \end{tikzpicture}
