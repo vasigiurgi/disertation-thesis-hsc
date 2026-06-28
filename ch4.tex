@@ -143,11 +143,26 @@ puncte detectate 'intr-o imagine sunt mai pu'tine comparativ cu cea de a doua va
 'In momentul 'in care vorbim de cea de a doua variant'a, complexitatea computa'tional'a
 este semnificativ mai mare, 'ins'a avantajul unei astfel de metode st'a 'in puterea sa de
 reprezentare.
+
+\todo{Add reference to the dataset}
+
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Detec'tie 'in doi pa'si}
-  \label{fig:ch4:arch/sparse-detection}
+  \begin{subfigure}[b]{\linewidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/ch4/matching-step/stairs-dense.png}
+    \caption{Detec'tie 'si potrivire dens'a}
+    \label{fig:ch4:arch/dense-detection/minimal-texture}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{\linewidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/ch4/matching-step/stairs-sparse.png}
+    \caption{Detec'tie 'si potrivire rar'a}
+    \label{fig:ch4:arch/sparse-detection/minimal-texture}
+  \end{subfigure}
+  \caption{Pereche de imagini cu textur'a minimalist'a}
+  \label{fig:ch4:arch/dense-detection}
 \end{figure}
 
 'In cazul unor imagini
@@ -166,8 +181,20 @@ adecvat'a 'in acest caz este metoda de detec'tie dens'a.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Detec'tie 'intr-un singur pas}
+  \begin{subfigure}[b]{\linewidth}
+    \centering
+    \includegraphics[width=0.6\linewidth]{assets/ch4/matching-step/haiper-dense.png}
+    \caption{Detec'tie 'si potrivire dens'a}
+    \label{fig:ch4:arch/dense-detection/complex-texture}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{\linewidth}
+    \centering
+    \includegraphics[width=0.6\linewidth]{assets/ch4/matching-step/haiper-sparse.png}
+    \caption{Detec'tie 'si potrivire rar'a}
+    \label{fig:ch4:arch/dense-detection/complex-texture}
+  \end{subfigure}
+  \caption{Pereche de imagini cu textur'a complex'a}
   \label{fig:ch4:arch/dense-detection}
 \end{figure}
 
@@ -218,9 +245,119 @@ aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de pe
 \tit{DinoV2}, \tit{NetVlad} 'si \tit{MegaLoc}.
 \tbit{TODO: an example using an image}
 
+\todo{Show an example why we need pair proposal}
+
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
+  \resizebox{\linewidth}{0.65\linewidth}{%
+    \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
+
+      % ---------- Style definitions ----------
+      \tikzset{
+        imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
+        minimum size=20pt, line width=0.9pt},
+        mstedge/.style={draw=blue!30!black, line width=1.1pt},
+        mergededge/.style={draw=green!55!black, line width=1.1pt},
+        matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
+        labeltext/.style={font=\footnotesize, text=black!80},
+        edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
+        inner sep=1pt}
+      }
+
+      % ---------- Node (image) coordinates ----------
+      \coordinate (I18) at (0.2, 1.35);
+      \coordinate (I20) at (2.3, 1.95);
+      \coordinate (I3)  at (2.4, 4.1);
+      \coordinate (I19) at (0.6, 5.1);
+      \coordinate (I16) at (5.1, 3.7);
+      \coordinate (I21) at (7.3, 1.45);
+      \coordinate (I2)  at (7.75, 3.85);
+      \coordinate (I15) at (8.3, 4.95);
+      \coordinate (I17) at (9.3, 3.6);
+
+      % ---------- Merged edges (green) ----------
+      \draw[mergededge] (I18) -- (I19);
+      \draw[mergededge] (I18) -- (I20);
+      \draw[mergededge] (I19) -- (I20);
+      \draw[mergededge] (I20) -- (I16);
+      \draw[mergededge] (I2)  -- (I15);
+
+      % ---------- MST edges (blue) ----------
+      % \draw[mstedge] (I18) -- (I20);
+      \draw[mstedge] (I18) -- (I3);
+      \draw[mstedge] (I20) -- (I3);
+      \draw[mstedge] (I19) -- (I3);
+      \draw[mstedge] (I3)  -- (I16);
+      \draw[mstedge] (I16) -- (I2);
+      \draw[mstedge] (I21) -- (I2);
+      \draw[mstedge] (I2)  -- (I17);
+      \draw[mstedge] (I15) -- (I17);
+
+      % ---------- Matched edges (yellow) ----------
+      \draw[matchededge] (I21) -- (I16);
+      \draw[matchededge] (I16) -- (I15);
+
+      % ---------- Image (main) nodes drawn on top of edges ----------
+      \node[imgnode] (n18) at (I18) {};
+      \node[imgnode] (n20) at (I20) {};
+      \node[imgnode] (n3)  at (I3)  {};
+      \node[imgnode] (n19) at (I19) {};
+      \node[imgnode] (n16) at (I16) {};
+      \node[imgnode] (n21) at (I21) {};
+      \node[imgnode] (n2)  at (I2)  {};
+      \node[imgnode] (n15) at (I15) {};
+      \node[imgnode] (n17) at (I17) {};
+
+      % ---------- Image labels ----------
+      \node[labeltext, above=2pt] at (I18) {Image$_{18}$};
+      \node[labeltext, above=2pt] at (I20) {Image$_{20}$};
+      \node[labeltext, below=2pt] at (I3)  {Image$_{3}$};
+      \node[labeltext, below=2pt] at (I19) {Image$_{19}$};
+      \node[labeltext, below=2pt] at (I16) {Image$_{16}$};
+      \node[labeltext, above=2pt] at (I21) {Image$_{21}$};
+      \node[labeltext, above=2pt] at (I2)  {Image$_{2}$};
+      \node[labeltext, below=2pt] at (I15) {Image$_{15}$};
+      \node[labeltext, above=2pt] at (I17) {Image$_{17}$};
+
+      % ---------- Edge (weight) labels, placed at edge midpoints ----------
+      % Merged edges (green)
+      \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
+      \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
+      \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
+      \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
+      \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
+
+      % MST edges (blue)
+      \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
+      \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
+      \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
+      \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
+      \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
+      \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
+      \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
+      \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
+
+      % Matched edges (yellow)
+      \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
+      \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
+
+      % ---------- Legend ----------
+      \begin{scope}[shift={(-0.5,0)}]
+        \draw[draw=black!40, line width=0.6pt]
+        (-0.2,-0.35) rectangle (7,0.35);
+        \node[imgnode, scale=0.6] at (0.3,0) {};
+        \node[labeltext, right=2pt] at (0.5,0) {Image};
+        \draw[mstedge] (1.7,0) -- (2.3,0);
+        \node[labeltext, right=2pt] at (2.3,0) {MST};
+        \draw[mergededge] (3.3,0) -- (3.9,0);
+        \node[labeltext, right=2pt] at (3.9,0) {Merged};
+        \draw[matchededge] (5.0,0) -- (5.6,0);
+        \node[labeltext, right=2pt] at (5.6,0) {Matched};
+      \end{scope}
+
+    \end{tikzpicture}
+  }
+
   \caption{Propunerea perechilor de imagini}
   \label{fig:ch4:arch/pair-proposal}
 \end{figure}
@@ -275,9 +412,117 @@ este \tit{colmap} \cite{schoenberger2016sfm}. Alegerea acestui sistem este una e
 chiar dac'a domeniul de reconstruc'tie a adoptat din ce 'in ce mai mult tehnici bazate pe
 'inv'a'tarea profund'a, sistemul \tit{colmap} este folosit ca 'si etalon, ba chiar este
 folosit pentru calcularea parametrilor extrinseci ai camerelor.
+\todo{make some clusters, then show how they would be separated}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
+  \resizebox{\linewidth}{0.65\linewidth}{%
+    \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
+
+      % ---------- Style definitions ----------
+      \tikzset{
+        imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
+        minimum size=20pt, line width=0.9pt},
+        mstedge/.style={draw=blue!30!black, line width=1.1pt},
+        mergededge/.style={draw=green!55!black, line width=1.1pt},
+        matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
+        labeltext/.style={font=\footnotesize, text=black!80},
+        edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
+        inner sep=1pt}
+      }
+
+      % ---------- Node (image) coordinates ----------
+      \coordinate (I18) at (0.2, 1.35);
+      \coordinate (I20) at (2.3, 1.95);
+      \coordinate (I3)  at (2.4, 4.1);
+      \coordinate (I19) at (0.6, 5.1);
+      \coordinate (I16) at (5.1, 3.7);
+      \coordinate (I21) at (7.3, 1.45);
+      \coordinate (I2)  at (7.75, 3.85);
+      \coordinate (I15) at (8.3, 4.95);
+      \coordinate (I17) at (9.3, 3.6);
+
+      % ---------- Merged edges (green) ----------
+      \draw[mergededge] (I18) -- (I19);
+      \draw[mergededge] (I18) -- (I20);
+      \draw[mergededge] (I19) -- (I20);
+      \draw[mergededge] (I20) -- (I16);
+      \draw[mergededge] (I2)  -- (I15);
+
+      % ---------- MST edges (blue) ----------
+      % \draw[mstedge] (I18) -- (I20);
+      \draw[mstedge] (I18) -- (I3);
+      \draw[mstedge] (I20) -- (I3);
+      \draw[mstedge] (I19) -- (I3);
+      \draw[mstedge] (I3)  -- (I16);
+      \draw[mstedge] (I16) -- (I2);
+      \draw[mstedge] (I21) -- (I2);
+      \draw[mstedge] (I2)  -- (I17);
+      \draw[mstedge] (I15) -- (I17);
+
+      % ---------- Matched edges (yellow) ----------
+      \draw[matchededge] (I21) -- (I16);
+      \draw[matchededge] (I16) -- (I15);
+
+      % ---------- Image (main) nodes drawn on top of edges ----------
+      \node[imgnode] (n18) at (I18) {};
+      \node[imgnode] (n20) at (I20) {};
+      \node[imgnode] (n3)  at (I3)  {};
+      \node[imgnode] (n19) at (I19) {};
+      \node[imgnode] (n16) at (I16) {};
+      \node[imgnode] (n21) at (I21) {};
+      \node[imgnode] (n2)  at (I2)  {};
+      \node[imgnode] (n15) at (I15) {};
+      \node[imgnode] (n17) at (I17) {};
+
+      % ---------- Image labels ----------
+      \node[labeltext, above=2pt] at (I18) {Image$_{18}$};
+      \node[labeltext, above=2pt] at (I20) {Image$_{20}$};
+      \node[labeltext, below=2pt] at (I3)  {Image$_{3}$};
+      \node[labeltext, below=2pt] at (I19) {Image$_{19}$};
+      \node[labeltext, below=2pt] at (I16) {Image$_{16}$};
+      \node[labeltext, above=2pt] at (I21) {Image$_{21}$};
+      \node[labeltext, above=2pt] at (I2)  {Image$_{2}$};
+      \node[labeltext, below=2pt] at (I15) {Image$_{15}$};
+      \node[labeltext, above=2pt] at (I17) {Image$_{17}$};
+
+      % ---------- Edge (weight) labels, placed at edge midpoints ----------
+      % Merged edges (green)
+      \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
+      \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
+      \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
+      \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
+      \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
+
+      % MST edges (blue)
+      \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
+      \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
+      \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
+      \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
+      \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
+      \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
+      \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
+      \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
+
+      % Matched edges (yellow)
+      \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
+      \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
+
+      % ---------- Legend ----------
+      \begin{scope}[shift={(-0.5,0)}]
+        \draw[draw=black!40, line width=0.6pt]
+        (-0.2,-0.35) rectangle (7,0.35);
+        \node[imgnode, scale=0.6] at (0.3,0) {};
+        \node[labeltext, right=2pt] at (0.5,0) {Image};
+        \draw[mstedge] (1.7,0) -- (2.3,0);
+        \node[labeltext, right=2pt] at (2.3,0) {MST};
+        \draw[mergededge] (3.3,0) -- (3.9,0);
+        \node[labeltext, right=2pt] at (3.9,0) {Merged};
+        \draw[matchededge] (5.0,0) -- (5.6,0);
+        \node[labeltext, right=2pt] at (5.6,0) {Matched};
+      \end{scope}
+
+    \end{tikzpicture}
+  }
   \caption{Scenele separate pe baza verific'arii perechilor}
   \label{fig:ch4:arch/graph-based-scene-separation}
 \end{figure}
@@ -327,7 +572,16 @@ de abord'ari fac acest lucru. Diferen'ta dintre aceste dou'a abord'ari este cant
 puncte detectate. Folosind detectarea 'in doi pa'si, num'arul de puncte g'asite este mai mic
 fa't'a de varianta dens'a. Av\ia nd un num'ar mai mare de puncte detectate ne permite s'a ne
 folosim de o rela'tie de tranzitivitate pentru a recicla punctele deja detectate, astfel detectarea
-dens'a fiind omis'a. Av\ia nd un punct din prima imagine $I^{i}_{r, c}$ potrivit cu un punct
+dens'a fiind omis'a.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{assets/ch4/transivity/three-way-transivity.png}
+  \caption{Extragerea punctelor folosind tranzitivitatea}
+  \label{fig:ch4:dense-maching-changes/transitivity}
+\end{figure}
+
+Av\ia nd un punct din prima imagine $I^{i}_{r, c}$ potrivit cu un punct
 din a doua imagine $I^{j}_{x, y}$. Acela'si punct din a doua imagine $I^{j}_{x, y}$
 fiind potrivit cu un punct din a treia imagine $I^{k}_{p, q}$. Av\ia nd aceste potriviri, folosind
 tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{r, c}$ se poate
@@ -336,18 +590,125 @@ potrivi cu punctul din a treia imagine $I^{k}_{p, q}$.
 La fel ca 'si 'in cazul pasului de propunere de perechi, aceste puncte unite prin tranzitivitate
 vor fi supuse verific'arii geometrice, astfel minimiz\ia nd num'arul de \tit{false positive}.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.45\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{Extragerea punctelor folosind tranzitivitatea}
-  \label{fig:ch4:dense-maching-changes/transitivity}
-\end{figure}
-
 Tranzitivitatea a fost prezentat'a pe un num'ar de trei imagini, 'ins'a aceast'a caracteristic'a
 se poate extinde pe mai multe imagini. Prin folosirea unei tranzitivit'a'ti extinse, costul
 de performan't'a ar putea fi redus, 'ins'a acest lucru ar induce o pierdere a acurate'tii.
 'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
 nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{0.65\linewidth}{%
+    \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
+
+      % ---------- Style definitions ----------
+      \tikzset{
+        imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
+        minimum size=20pt, line width=0.9pt},
+        mstedge/.style={draw=blue!30!black, line width=1.1pt},
+        mergededge/.style={draw=green!55!black, line width=1.1pt},
+        matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
+        labeltext/.style={font=\footnotesize, text=black!80},
+        edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
+        inner sep=1pt}
+      }
+
+      % ---------- Node (image) coordinates ----------
+      \coordinate (I18) at (0.2, 1.35);
+      \coordinate (I20) at (2.3, 1.95);
+      \coordinate (I3)  at (2.4, 4.1);
+      \coordinate (I19) at (0.6, 5.1);
+      \coordinate (I16) at (5.1, 3.7);
+      \coordinate (I21) at (7.3, 1.45);
+      \coordinate (I2)  at (7.75, 3.85);
+      \coordinate (I15) at (8.3, 4.95);
+      \coordinate (I17) at (9.3, 3.6);
+
+      % ---------- Merged edges (green) ----------
+      \draw[mergededge] (I18) -- (I19);
+      \draw[mergededge] (I18) -- (I20);
+      \draw[mergededge] (I19) -- (I20);
+      \draw[mergededge] (I20) -- (I16);
+      \draw[mergededge] (I2)  -- (I15);
+
+      % ---------- MST edges (blue) ----------
+      % \draw[mstedge] (I18) -- (I20);
+      \draw[mstedge] (I18) -- (I3);
+      \draw[mstedge] (I20) -- (I3);
+      \draw[mstedge] (I19) -- (I3);
+      \draw[mstedge] (I3)  -- (I16);
+      \draw[mstedge] (I16) -- (I2);
+      \draw[mstedge] (I21) -- (I2);
+      \draw[mstedge] (I2)  -- (I17);
+      \draw[mstedge] (I15) -- (I17);
+
+      % ---------- Matched edges (yellow) ----------
+      \draw[matchededge] (I21) -- (I16);
+      \draw[matchededge] (I16) -- (I15);
+
+      % ---------- Image (main) nodes drawn on top of edges ----------
+      \node[imgnode] (n18) at (I18) {};
+      \node[imgnode] (n20) at (I20) {};
+      \node[imgnode] (n3)  at (I3)  {};
+      \node[imgnode] (n19) at (I19) {};
+      \node[imgnode] (n16) at (I16) {};
+      \node[imgnode] (n21) at (I21) {};
+      \node[imgnode] (n2)  at (I2)  {};
+      \node[imgnode] (n15) at (I15) {};
+      \node[imgnode] (n17) at (I17) {};
+
+      % ---------- Image labels ----------
+      \node[labeltext, above=2pt] at (I18) {Image$_{18}$};
+      \node[labeltext, above=2pt] at (I20) {Image$_{20}$};
+      \node[labeltext, below=2pt] at (I3)  {Image$_{3}$};
+      \node[labeltext, below=2pt] at (I19) {Image$_{19}$};
+      \node[labeltext, below=2pt] at (I16) {Image$_{16}$};
+      \node[labeltext, above=2pt] at (I21) {Image$_{21}$};
+      \node[labeltext, above=2pt] at (I2)  {Image$_{2}$};
+      \node[labeltext, below=2pt] at (I15) {Image$_{15}$};
+      \node[labeltext, above=2pt] at (I17) {Image$_{17}$};
+
+      % ---------- Edge (weight) labels, placed at edge midpoints ----------
+      % Merged edges (green)
+      \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
+      \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
+      \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
+      \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
+      \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
+
+      % MST edges (blue)
+      \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
+      \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
+      \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
+      \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
+      \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
+      \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
+      \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
+      \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
+
+      % Matched edges (yellow)
+      \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
+      \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
+
+      % ---------- Legend ----------
+      \begin{scope}[shift={(-0.5,0)}]
+        \draw[draw=black!40, line width=0.6pt]
+        (-0.2,-0.35) rectangle (7,0.35);
+        \node[imgnode, scale=0.6] at (0.3,0) {};
+        \node[labeltext, right=2pt] at (0.5,0) {Image};
+        \draw[mstedge] (1.7,0) -- (2.3,0);
+        \node[labeltext, right=2pt] at (2.3,0) {MST};
+        \draw[mergededge] (3.3,0) -- (3.9,0);
+        \node[labeltext, right=2pt] at (3.9,0) {Merged};
+        \draw[matchededge] (5.0,0) -- (5.6,0);
+        \node[labeltext, right=2pt] at (5.6,0) {Matched};
+      \end{scope}
+
+    \end{tikzpicture}
+  }
+  \caption{Graf de scena calculat folosind tranzitivitatea}
+  \label{fig:ch4:dense-maching-changes/mst-graph}
+\end{figure}
 
 \todo{explain the things with mst}
 
@@ -387,112 +748,114 @@ potrivirie, astfel rezult\ia nd o potrivire 'intre dou'a imagini.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-      font=\sffamily\small,
-      >=Stealth,
-      every node/.style={align=center},
-      box/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=orange!25,
-      minimum width=22mm, minimum height=16mm, line width=0.6pt},
-      decbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=red!25,
-      minimum width=22mm, minimum height=16mm, line width=0.6pt},
-      smallbox/.style={rectangle, rounded corners=2pt, draw=gray!70, fill=gray!18,
-      minimum width=17mm, minimum height=8mm, line width=0.6pt},
-      endbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
-      minimum width=22mm, minimum height=16mm, line width=0.6pt},
-      descbox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=blue!8,
-      minimum width=17mm, minimum height=8mm, line width=0.6pt},
-      imagebox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=green!8,
-      minimum width=17mm, minimum height=8mm, line width=0.6pt},
-      nnbox/.style={rectangle, rounded corners=3pt, draw=blue!45, fill=blue!8,
-      minimum width=20mm, minimum height=9mm, line width=0.6pt},
-      arrg/.style={-{Stealth[length=2mm]}, draw=gray!60, line width=0.5pt},
-      arrb/.style={-{Stealth[length=2mm]}, draw=blue!55, line width=0.5pt},
-    ]
+  \resizebox{0.9\linewidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily\small,
+        >=Stealth,
+        every node/.style={align=center},
+        box/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=orange!25,
+        minimum width=22mm, minimum height=16mm, line width=0.6pt},
+        decbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=red!25,
+        minimum width=22mm, minimum height=16mm, line width=0.6pt},
+        smallbox/.style={rectangle, rounded corners=2pt, draw=gray!70, fill=gray!18,
+        minimum width=17mm, minimum height=8mm, line width=0.6pt},
+        endbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
+        minimum width=22mm, minimum height=16mm, line width=0.6pt},
+        descbox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=blue!8,
+        minimum width=17mm, minimum height=8mm, line width=0.6pt},
+        imagebox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=green!8,
+        minimum width=17mm, minimum height=8mm, line width=0.6pt},
+        nnbox/.style={rectangle, rounded corners=3pt, draw=blue!45, fill=blue!8,
+        minimum width=20mm, minimum height=9mm, line width=0.6pt},
+        arrg/.style={-{Stealth[length=2mm]}, draw=gray!60, line width=0.5pt},
+        arrb/.style={-{Stealth[length=2mm]}, draw=blue!55, line width=0.5pt},
+      ]
 
-    % ===================== ROW 1 (y = 0) =====================
-    \node[imagebox] (img1) at (0,0) {Imagine$_{1}$};
-    \node[box] (vit1) at (3,0) {Codificator};
-    \node[decbox] (dec1) at (6.5,0) {Decodificator};
-    \node[descbox] (head3d1) at (9.5,1) {Specializare$_{1}$};
-    % \draw[arrg] (head3d1) -- ++(1.5,0) node[right, font=\small] {Output};
-    \node[descbox]  (headdesc1) at (9.5,-1) {Specializare$_{N}$};
-    % \draw[arrg] (headdesc1) -- ++(1.5,0) node[right, font=\small] {Output};
+      % ===================== ROW 1 (y = 0) =====================
+      \node[imagebox] (img1) at (0,0) {Imagine$_{1}$};
+      \node[box] (vit1) at (3,0) {Codificator};
+      \node[decbox] (dec1) at (6.5,0) {Decodificator};
+      \node[descbox] (head3d1) at (9.5,1) {Specializare$_{1}$};
+      % \draw[arrg] (head3d1) -- ++(1.5,0) node[right, font=\small] {Output};
+      \node[descbox]  (headdesc1) at (9.5,-1) {Specializare$_{N}$};
+      % \draw[arrg] (headdesc1) -- ++(1.5,0) node[right, font=\small] {Output};
 
-    % \node[nnbox] (nn1) at (12.6,-0.6) {Fast NN};
+      % \node[nnbox] (nn1) at (12.6,-0.6) {Fast NN};
 
-    % ===================== ROW 2 (y = -4) =====================
-    \node[imagebox] (img1) at (0,-4) {Image$_{2}$};
-    \node[box] (vit2) at (3,-4) {Codificator};
-    \node[decbox] (dec2) at (6.5,-4) {Decodificator};
-    \node[descbox] (head3d2) at (9.5,-3.4) {Specializare$_{1}$};
-    % \draw[arrg] (head3d2) -- ++(1.5,0) node[right, font=\small] {Output};
-    \node[descbox]  (headdesc2) at (9.5,-5.2) {Specializare$_{N}$};
-    \node[endbox]  (merge) at (12.5,-2.3) {Agregare};
-    \draw[arrg] (merge) -- ++(1.5,0) node[right, font=\small] {Ie'sire};
-    % \draw[arrg] (headdesc2) -- ++(1.5,0) node[right, font=\small] {Output};
+      % ===================== ROW 2 (y = -4) =====================
+      \node[imagebox] (img1) at (0,-4) {Image$_{2}$};
+      \node[box] (vit2) at (3,-4) {Codificator};
+      \node[decbox] (dec2) at (6.5,-4) {Decodificator};
+      \node[descbox] (head3d2) at (9.5,-3.4) {Specializare$_{1}$};
+      % \draw[arrg] (head3d2) -- ++(1.5,0) node[right, font=\small] {Output};
+      \node[descbox]  (headdesc2) at (9.5,-5.2) {Specializare$_{N}$};
+      \node[endbox]  (merge) at (12.5,-2.3) {Agregare};
+      \draw[arrg] (merge) -- ++(1.5,0) node[right, font=\small] {Ie'sire};
+      % \draw[arrg] (headdesc2) -- ++(1.5,0) node[right, font=\small] {Output};
 
-    \node[font=\Large, gray!70] at (9.5,0.1)  {$\vdots$};
-    \node[font=\Large, gray!70] at (9.5,-4.2)  {$\vdots$};
-    % \node[nnbox] (nn2) at (12.6,-4.6) {Fast NN};
+      \node[font=\Large, gray!70] at (9.5,0.1)  {$\vdots$};
+      \node[font=\Large, gray!70] at (9.5,-4.2)  {$\vdots$};
+      % \node[nnbox] (nn2) at (12.6,-4.6) {Fast NN};
 
-    % ===================== Final combining Fast NN =====================
-    % \node[nnbox] (nnfinal) at (14.4,-2.6) {Fast NN};
+      % ===================== Final combining Fast NN =====================
+      % \node[nnbox] (nnfinal) at (14.4,-2.6) {Fast NN};
 
-    % ===================== Input arrows =====================
-    \draw[arrg] ($(vit1.west)+(-1.0,0)$) -- (vit1.west);
-    \draw[arrg] ($(vit2.west)+(-1.0,0)$) -- (vit2.west);
+      % ===================== Input arrows =====================
+      \draw[arrg] ($(vit1.west)+(-1.0,0)$) -- (vit1.west);
+      \draw[arrg] ($(vit2.west)+(-1.0,0)$) -- (vit2.west);
 
-    % ===================== ViT -> Decoder =====================
-    \draw[arrg] (vit1.east) -- node[above, font=\scriptsize\itshape] {$H^1$} (dec1.west);
-    \draw[arrg] (vit2.east) -- node[above, font=\scriptsize\itshape] {$H^2$} (dec2.west);
+      % ===================== ViT -> Decoder =====================
+      \draw[arrg] (vit1.east) -- node[above, font=\scriptsize\itshape] {$H^1$} (dec1.west);
+      \draw[arrg] (vit2.east) -- node[above, font=\scriptsize\itshape] {$H^2$} (dec2.west);
 
-    % ===================== Shared weights (dashed link between encoders) =====================
-    \draw[gray!70, dashed, line width=0.5pt]
-    (vit1.south) -- (vit2.north)
-    node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Parametrii comuni};
+      % ===================== Shared weights (dashed link between encoders) =====================
+      \draw[gray!70, dashed, line width=0.5pt]
+      (vit1.south) -- (vit2.north)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Parametrii comuni};
 
-    % ===================== Cross-attention between decoders =====================
-    \draw[gray!70, <->, line width=0.5pt]
-    ($(dec1.south)+(-0.6,0)$) -- ($(dec2.north)+(-0.6,0)$)
-    node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Cross-attention};
-    \draw[gray!70, <->, line width=0.5pt]
-    ($(dec1.south)+(0.6,0)$) -- ($(dec2.north)+(0.6,0)$);
+      % ===================== Cross-attention between decoders =====================
+      \draw[gray!70, <->, line width=0.5pt]
+      ($(dec1.south)+(-0.6,0)$) -- ($(dec2.north)+(-0.6,0)$)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Cross-attention};
+      \draw[gray!70, <->, line width=0.5pt]
+      ($(dec1.south)+(0.6,0)$) -- ($(dec2.north)+(0.6,0)$);
 
-    % ===================== Decoder -> Heads =====================
-    \draw[arrg] (dec1.east) -- (head3d1.west);
-    \draw[arrg] (dec1.east) -- (headdesc1.west);
-    \draw[arrg] (dec2.east) -- (head3d2.west);
-    \draw[arrg] (dec2.east) -- (headdesc2.west);
-    \draw[arrg] (head3d1.east) -- (merge.west);
-    \draw[arrg] (headdesc1.east) -- (merge.west);
-    \draw[arrg] (head3d2.east) -- (merge.west);
-    \draw[arrg] (headdesc2.east) -- (merge.west);
+      % ===================== Decoder -> Heads =====================
+      \draw[arrg] (dec1.east) -- (head3d1.west);
+      \draw[arrg] (dec1.east) -- (headdesc1.west);
+      \draw[arrg] (dec2.east) -- (head3d2.west);
+      \draw[arrg] (dec2.east) -- (headdesc2.west);
+      \draw[arrg] (head3d1.east) -- (merge.west);
+      \draw[arrg] (headdesc1.east) -- (merge.west);
+      \draw[arrg] (head3d2.east) -- (merge.west);
+      \draw[arrg] (headdesc2.east) -- (merge.west);
 
-    % ===================== Heads -> outputs (row 1) =====================
-    % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (pm1.west);
-    % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (conf1.west);
-    % \draw[arrb] (headdesc1.east) -- (feat1.west);
+      % ===================== Heads -> outputs (row 1) =====================
+      % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (pm1.west);
+      % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (conf1.west);
+      % \draw[arrb] (headdesc1.east) -- (feat1.west);
 
-    % ===================== Heads -> outputs (row 2) =====================
-    % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (pm2.west);
-    % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (conf2.west);
-    % \draw[arrb] (headdesc2.east) -- (feat2.west);
+      % ===================== Heads -> outputs (row 2) =====================
+      % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (pm2.west);
+      % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (conf2.west);
+      % \draw[arrb] (headdesc2.east) -- (feat2.west);
 
-    % ===================== Features -> Fast NN =====================
-    % \draw[arrb] (feat1.east) -- (nn1.west);
-    % \draw[arrb] (feat2.east) -- (nn2.west);
+      % ===================== Features -> Fast NN =====================
+      % \draw[arrb] (feat1.east) -- (nn1.west);
+      % \draw[arrb] (feat2.east) -- (nn2.west);
 
-    % ===================== Fast NN (row) -> final Fast NN =====================
-    % \draw[arrb] (nn1.east) -| (nnfinal.north);
-    % \draw[arrb] (nn2.east) -| (nnfinal.south);
+      % ===================== Fast NN (row) -> final Fast NN =====================
+      % \draw[arrb] (nn1.east) -| (nnfinal.north);
+      % \draw[arrb] (nn2.east) -| (nnfinal.south);
 
-    % ===================== Final output arrow =====================
-    % \draw[arrg] (head3d1.east) -- ++(1.0,0);
-    % \draw[arrg] (headdesc1.east) -- ++(1.0,0);
-    % \draw[arrg] (head3d2.east) -- ++(1.0,0);
-    % \draw[arrg] (headdesc2.east) -- ++(1.0,0);
+      % ===================== Final output arrow =====================
+      % \draw[arrg] (head3d1.east) -- ++(1.0,0);
+      % \draw[arrg] (headdesc1.east) -- ++(1.0,0);
+      % \draw[arrg] (head3d2.east) -- ++(1.0,0);
+      % \draw[arrg] (headdesc2.east) -- ++(1.0,0);
 
-  \end{tikzpicture}
+    \end{tikzpicture}
+  }
   \caption{Arhitectura generic'a abordat'a 'in cazul detect'arii dense}
   \label{fig:ch4:dense-caching/generic-architecture}
 \end{figure}
@@ -511,26 +874,244 @@ abordare de memoizare nu este valabil'a doar pentru modelul \tit{mast3r}, ci poa
 fie generalizat'a pentru orice tip de model ce prezint'a o arhitectur'a de tipul
 \tit{encoder-decoder}.
 
+\subsubsection{Potrivirea dens'a prezentat'a din perspectiva potrivirii rare}
+
+'In contextul de fa't'a, detec'tia 'si potrivirea dens'a pot
+aceste reprezent'ari sunt de fapt descriptorii dens'i pentru o anumit'a imagine. 'In loc de
+a extrage doar punctele simnificative 'si calcularea descriptorilor pentru acesti'a, reprezent'arile
+rezultate 'in urma condific'arii sunt tratate ca 'si descriptori, punctele proeminente nefi
+
+\subsubsection{Arhitectura sistemului \tit{SfM} folosind un detector dens}
+
 A'sadar, modelul prezentat 'in \figg{\ref{fig:ch4:dense-caching/generic-architecture}}
 este spart 'in dou'a submodule: modulul \tit{encoder} 'si modulul \tit{decoder}. Modulul
 de codificare este aplicat pe fiecare imagine cu scopul de a calcula c'ate o reprezentare
 profund'a a acestora - ilustrate 'in partea st\ia ng'a din
-\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}. Odat'a memoizate aceste reprezent'ari,
+\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}. \todo{Use color coading, also
+explain some things about the pairs used}.
+Odat'a memoizate aceste reprezent'ari,
 potrivirile sunt calculate prin aplicarea modulul de decodificare - ilustrat in partea
 dreapt'a a \fiig{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.9\linewidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily\small,
+        >=Stealth,
+        every node/.style={align=center},
+        wrap/.style={rectangle, rounded corners=3pt, draw=gray!70,
+        minimum width=22mm, minimum height=10mm, line width=0.6pt},
+        box/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=orange!25,
+        minimum width=22mm, minimum height=10mm, line width=0.6pt},
+        decbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=red!25,
+        minimum width=16mm, minimum height=10mm, line width=0.5pt,font=\tiny},
+        smallbox/.style={rectangle, rounded corners=2pt, draw=gray!70, fill=gray!18,
+        minimum width=17mm, minimum height=8mm, line width=0.6pt},
+        endbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
+        minimum width=10mm, minimum height=8mm, line width=0.6pt, font=\tiny},
+        descbox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=blue!8,
+        minimum width=15mm, minimum height=6mm, line width=0.5pt, font=\tiny},
+        imagebox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=green!8,
+        minimum width=17mm, minimum height=8mm, line width=0.6pt},
+        nnbox/.style={rectangle, rounded corners=3pt, draw=blue!45, fill=blue!8,
+        minimum width=20mm, minimum height=9mm, line width=0.6pt},
+        arrg/.style={-{Stealth[length=2mm]}, draw=gray!60, line width=0.5pt},
+        arrb/.style={-{Stealth[length=2mm]}, draw=blue!55, line width=0.5pt},
+        node/.style={circle, draw, fill=blue!15, minimum size=1cm, font=\tiny}
+      ]
+
+      % ===================== ROW 1 (y = 0) =====================
+      \node[imagebox] (img1) at (0,0) {Imagine$_{1}$};
+      \node[imagebox] (img2) at ($(img1.east)+(2,0)$) {Image$_{2}$};
+      \node[imagebox] (imgn) at ($(img2.east)+(5,0)$) {Image$_{N}$};
+      \node[font=\Large, gray!70] at ($(img2.center)!0.5!(imgn.center)$) {$\hdots$};
+
+      \node[box] (enc1) at ($(img1.south)+(0, -1.5)$) {Codificator};
+      \node[box] (enc2) at ($(img2.south)+(0, -1.5)$) {Codificator};
+      \node[box] (encn) at ($(imgn.south)+(0, -1.5)$) {Codificator};
+      \node[font=\Large, gray!70] at ($(enc2.center)!0.5!(encn.center)$) {$\hdots$};
+
+      \draw[arrg] (img1.south) -- (enc1.north);
+      \draw[arrg] (img2.south) -- (enc2.north);
+      \draw[arrg] (imgn.south) -- (encn.north);
+
+      \node[decbox] (dec-loop) at ($(enc1.center)!0.5!(encn.center)+(0, -3)$) {Loop de
+      decodificare};
+
+      \draw[arrg] (enc1.south) -- node[above, font=\scriptsize\itshape] {$H^1$} (dec-loop.north);
+      \draw[arrg] (enc2.south) -- node[above, font=\scriptsize\itshape] {$H^2$} (dec-loop.north);
+      \draw[arrg] (encn.south) -- node[above, font=\scriptsize\itshape] {$H^N$} (dec-loop.north);
+
+      \node[decbox] (dec1) at ($(dec-loop.west)+(-7.4,1)$) {Decodificator};
+      \node[descbox] (head1d1) at ($(dec1.east)+(1.2,0.5)$) {Specializare$_{1}$};
+      \node[descbox] (head1dn) at ($(dec1.east)+(1.2,-0.5)$) {Specializare$_{N}$};
+      \node[font=\small, gray!70] at ($(head1d1.south)!0.3!(head1dn.north)$)  {$\vdots$};
+
+      \node[decbox] (dec2) at ($(dec1.south)+(0,-1.7)$) {Decodificator};
+      \node[descbox] (head2d1) at ($(dec2.east)+(1.2,0.5)$) {Specializare$_{1}$};
+      \node[descbox] (head2dn) at ($(dec2.east)+(1.2,-0.5)$) {Specializare$_{N}$};
+      \node[font=\small, gray!70] at ($(head2d1.south)!0.3!(head2dn.north)$)  {$\vdots$};
+
+      \draw[gray!70, <->, line width=0.5pt]
+      ($(dec1.south)+(-0.6,0)$) -- ($(dec2.north)+(-0.6,0)$)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Cross-attention};
+      \draw[gray!70, <->, line width=0.5pt]
+      ($(dec1.south)+(0.6,0)$) -- ($(dec2.north)+(0.6,0)$);
+
+      \node[endbox]  (merge) at ($(head1dn.east)!0.5!(head2d1.east)+(1, 0)$) {Agregare};
+
+      \draw[arrg] ($(dec1.west)+(-0.5,0)$) -- node[above, font=\scriptsize\itshape]
+      {$H^{p^{i}_{1}}$}
+      (dec1.west);
+      \draw[arrg] ($(dec2.west)+(-0.5,0)$) -- node[above, font=\scriptsize\itshape]
+      {$H^{p^{i}_{2}}$}
+      (dec2.west);
+
+      \draw[arrg] (dec1.east) -- (head1d1.west);
+      \draw[arrg] (dec1.east) -- (head1dn.west);
+      \draw[arrg] (dec2.east) -- (head2d1.west);
+      \draw[arrg] (dec2.east) -- (head2dn.west);
+      \draw[arrg] (head1d1.east) -- (merge.west);
+      \draw[arrg] (head1dn.east) -- (merge.west);
+      \draw[arrg] (head2d1.east) -- (merge.west);
+      \draw[arrg] (head2dn.east) -- (merge.west);
+
+      \node[draw, rounded corners, fill=blue, fill opacity=0.05,inner sep=0.44cm,
+      fit=(dec1)(dec2)(head1d1)(head2dn)(merge), xshift=-0.3cm] (two-way-decoder) {};
+
+      \node[fill=white, font=\small, anchor=north, rounded corners=3pt] at
+      ($(two-way-decoder.north)+(-1,0.6)$) {Modulul de decodificare};
+
+      \draw[gray!70, <-, line width=0.5pt]
+      ($(two-way-decoder.east)+(0,0.45)$) -- ($(dec-loop.west)+(0, 0.3)$)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape]
+      {$H^{p^{i}_{1}},H^{p^{i}_{2}}$};
+      \draw[gray!70, ->, line width=0.5pt]
+      ($(two-way-decoder.east)+(0,-0.2)$) -- ($(dec-loop.west)+(0, -0.3)$)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {potriviri};
+
+      \node[decbox] (pair-step) at (dec-loop -| encn) {Perechi de imagini};
+      \draw[gray!70, <-, line width=0.5pt]
+      (dec-loop.east) -- (pair-step.west)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {$p^1,p^2 \dots p^n$};
+
+      \node[node] (n1) at ($(dec-loop.south)+(-1.8,-4.5)$)     {Img$_{1}$};
+      \node[node] (n2) at ($(n1)+(1.5,1.2)$)                 {Img$_{2}$};
+      \node[node] (n3) at ($(n1)+(3,0.3)$)                   {Img$_{3}$};
+      \node[node] (n4) at ($(n1)+(1.8,-1.3)$)                {Img$_{4}$};
+      \node[node] (n5) at ($(n1)+(3.6,-1.0)$)                {Img$_{5}$};
+      \node[node] (n6) at ($(n1)+(0.4,1.8)$)                 {Img$_{6}$};
+
+      % --- Edges (random connections) ---
+      \draw (n1) -- (n2);
+      \draw (n1) -- (n4);
+      \draw (n2) -- (n3);
+      \draw (n2) -- (n6);
+      \draw (n3) -- (n5);
+      \draw (n4) -- (n5);
+      \draw (n4) -- (n3);
+
+      % --- Wrapper rectangle around all nodes ---
+      \node[draw, rounded corners, fill=green, inner sep=0.4cm, fill opacity=0.05,
+      fit=(n1)(n2)(n3)(n4)(n5)(n6)] (scene-graph) {};
+      \node[fill=white, font=\small, anchor=north, rounded corners=3pt] at
+      ($(scene-graph.north)+(1.3,0.6)$) {Graf de scen'a};
+
+      \draw[gray!70, ->, line width=0.5pt]
+      (dec-loop.south) -- (scene-graph.north);
+      % % \draw[arrg] (head3d1) -- ++(1.5,0) node[right, font=\small] {Output};
+      % \node[decbox] (pair-prop) at (7.5,-6) {Modul de propunere perechi};
+
+      % \draw[arrg] (dec1.east) -- node[above, font=\scriptsize\itshape] {$H^1$} (dec-loop.west);
+      % \draw[arrg] (dec1.east) -- node[above, font=\scriptsize\itshape] {$H^2$} (dec-loop.west);
+      % \draw[arrg] (encn.east) -- node[above, font=\scriptsize\itshape] {$H^N$} (dec-loop.west);
+
+      % \node[descbox] (head3d1) at (9.5,1) {Specializare$_{1}$};
+      % \draw[arrg] (head3d1) -- ++(1.5,0) node[right, font=\small] {Output};
+      % \node[descbox]  (headdesc1) at (9.5,-1) {Specializare$_{N}$};
+      % \draw[arrg] (headdesc1) -- ++(1.5,0) node[right, font=\small] {Output};
+
+      % \node[nnbox] (nn1) at (12.6,-0.6) {Fast NN};
+
+      % ===================== ROW 2 (y = -4) =====================
+      % \node[box] (vit2) at (3,-4) {Codificator};
+      % \node[descbox] (head3d2) at (9.5,-3.4) {Specializare$_{1}$};
+      % \draw[arrg] (head3d2) -- ++(1.5,0) node[right, font=\small] {Output};
+      % \node[descbox]  (headdesc2) at (9.5,-5.2) {Specializare$_{N}$};
+      % \node[endbox]  (merge) at (12.5,-2.3) {Agregare};
+      % \draw[arrg] (merge) -- ++(1.5,0) node[right, font=\small] {Ie'sire};
+      % \draw[arrg] (headdesc2) -- ++(1.5,0) node[right, font=\small] {Output};
+
+      % \node[font=\Large, gray!70] at (9.5,0.1)  {$\vdots$};
+      % \node[font=\Large, gray!70] at (9.5,-4.2)  {$\vdots$};
+      % \node[nnbox] (nn2) at (12.6,-4.6) {Fast NN};
+
+      % ===================== Final combining Fast NN =====================
+      % \node[nnbox] (nnfinal) at (14.4,-2.6) {Fast NN};
+
+      % ===================== Input arrows =====================
+
+      % ===================== ViT -> Decoder =====================
+
+      % ===================== Shared weights (dashed link between encoders) =====================
+      % \draw[gray!70, dashed, line width=0.5pt]
+      % (vit1.south) -- (vit2.north)
+      % node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Parametrii comuni};
+
+      % ===================== Cross-attention between decoders =====================
+      % \draw[gray!70, <->, line width=0.5pt]
+      % ($(dec1.south)+(-0.6,0)$) -- ($(dec2.north)+(-0.6,0)$)
+      % node[midway, fill=white, inner sep=1pt, font=\scriptsize\itshape] {Cross-attention};
+      % \draw[gray!70, <->, line width=0.5pt]
+      % ($(dec1.south)+(0.6,0)$) -- ($(dec2.north)+(0.6,0)$);
+
+      % ===================== Decoder -> Heads =====================
+      % \draw[arrg] (dec1.east) -- (head3d1.west);
+      % \draw[arrg] (dec1.east) -- (headdesc1.west);
+      % \draw[arrg] (dec2.east) -- (head3d2.west);
+      % \draw[arrg] (dec2.east) -- (headdesc2.west);
+      % \draw[arrg] (head3d1.east) -- (merge.west);
+      % \draw[arrg] (headdesc1.east) -- (merge.west);
+      % \draw[arrg] (head3d2.east) -- (merge.west);
+      % \draw[arrg] (headdesc2.east) -- (merge.west);
+
+      % ===================== Heads -> outputs (row 1) =====================
+      % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (pm1.west);
+      % \draw[arrg] (head3d1.east) -- ++(0.55,0) |- (conf1.west);
+      % \draw[arrb] (headdesc1.east) -- (feat1.west);
+
+      % ===================== Heads -> outputs (row 2) =====================
+      % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (pm2.west);
+      % \draw[arrg] (head3d2.east) -- ++(0.55,0) |- (conf2.west);
+      % \draw[arrb] (headdesc2.east) -- (feat2.west);
+
+      % ===================== Features -> Fast NN =====================
+      % \draw[arrb] (feat1.east) -- (nn1.west);
+      % \draw[arrb] (feat2.east) -- (nn2.west);
+
+      % ===================== Fast NN (row) -> final Fast NN =====================
+      % \draw[arrb] (nn1.east) -| (nnfinal.north);
+      % \draw[arrb] (nn2.east) -| (nnfinal.south);
+
+      % ===================== Final output arrow =====================
+      % \draw[arrg] (head3d1.east) -- ++(1.0,0);
+      % \draw[arrg] (headdesc1.east) -- ++(1.0,0);
+      % \draw[arrg] (head3d2.east) -- ++(1.0,0);
+      % \draw[arrg] (headdesc2.east) -- ++(1.0,0);
+
+    \end{tikzpicture}
+  }
+  \caption{\tit{Structure from Motion} bazat pe potrivire dens'a}
+  \label{fig:ch4:dense-matching/dense-sfm-architecture}
+\end{figure}
+
 'In contextul de fa't'a, cel de reconstruc'tie \tit{SfM}, submodulul de decodificare con'tine
 de fapt componentele de deocodificare, de specializare 'si de agregare din
 \figg{\ref{fig:ch4:dense-caching/generic-architecture}}. 'In contextul acestei lucr'ari
 de diserta'tie, aceste puncte sunt folosite ca intrare pentru sistemul \tit{colmap},
 rezultul fiind una sau mai multe reconstruc'tii. Bine'in'teles, graful de scen'a poate s'a
 fie folosind pentru oricare alt sistem \tit{SfM}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{un graf de scen'a sau o arhitectur'a pt un sfm bazat pe modul dens ca un singur pas}
-  \label{fig:ch4:dense-matching/dense-sfm-architecture}
-\end{figure}
 
 \subsubsection{Reducerea complexit'a'tii computa'tionale}
 Reducerea complexit'a'tii computa'tioanle a unui detector de puncte dense este
@@ -564,16 +1145,3 @@ trebuie concentrat'a 'in partea codificatorului, iar pasul de decodificare nefii
 s'a afi'seze o putere reprezenta'tional'a, asta rezult\ia nd 'intr-un decodificator cu un
 cost computa'tional redus. \todo{Prezint'a 'si partea de arhitectur'a 'in doi pa'si:
 semi-dens'a 'si dens'a}
-\subsubsection{Potrivirea dens'a prezentat'a din perspectiva potrivirii rare}
-
-'In contextul de fa't'a, detec'tia 'si potrivirea dens'a pot
-aceste reprezent'ari sunt de fapt descriptorii dens'i pentru o anumit'a imagine. 'In loc de
-a extrage doar punctele simnificative 'si calcularea descriptorilor pentru acesti'a, reprezent'arile
-rezultate 'in urma condific'arii sunt tratate ca 'si descriptori, punctele proeminente nefi
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\linewidth]{assets/ch4/arch/fountain_image_056.png}
-  \caption{un graf de scen'a sau o arhitectur'a pt un sfm bazat pe modul dens ca un singur pas}
-  \label{fig:ch4:dense-matching/dense-matching-as-sparse-matching}
-\end{figure}
