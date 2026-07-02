@@ -3,3 +3,82 @@
 \label{ch5:results}
 
 \todo{Stress about the fact the decoder part is a havy procedure}
+
+\input{tables/ch5/scores.tex}
+\input{tables/ch5/reconstruction_timing.tex}
+
+\section{Experimente de compara'tie a costului computa'tional}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
+
+    \begin{axis}[
+        width=13cm,
+        height=8cm,
+        xlabel={Num'arul de perechi},
+        ylabel={Timp (secunde)},
+        xtick=data,
+        xticklabels from table={\datatable}{x},
+        ymin=0,
+        legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
+        legend cell align={left},
+        stack plots=y,
+        area style,
+    ]
+
+    \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+    \addlegendentry{Encoding}
+
+    \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+    \addlegendentry{Decoding}
+
+    \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+    \addlegendentry{Extract kpts}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Layer timing breakdown across samples.}
+    \label{fig:ch5:layer-timings-onw-step}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
+
+    \begin{axis}[
+        width=13cm,
+        height=8cm,
+        xlabel={Num'arul de perechi},
+        ylabel={Timp (secunde)},
+        xtick=data,
+        xticklabels from table={\datatable}{x},
+        ymin=0,
+        legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
+        legend cell align={left},
+        stack plots=y,
+        area style,
+    ]
+
+    \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+    \addlegendentry{Encoding}
+
+    \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+    \addlegendentry{Decoding}
+
+    \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+    \addlegendentry{Extract kpts}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Layer timing breakdown across samples.}
+    \label{fig:ch5:layer-timings-two-step}
+\end{figure}
