@@ -223,22 +223,20 @@ c\ia nd vine vorba de procedeul de reconstruc'tie, afect\ia nd at'at acurate'tea
 performan'ta computa'tional'a. Pe l\ia ng'a problema clasic'a de reconstruc'tie, problema curent'a
 con'tine seturi de date formate din mai multe scene; acest lucru 'ingreun\ia nd reconstruc'tia.
 Astfel, pe l\ia ng'a generarea de perechi utile reconstruc'tiei, acest modul trebuie s'a fie capabil
-s'a reduc'a num'arul de perechi \tit{false-positive}. Conform abord'arilor clasice, acest lucru
-este realizabil folosind descriptorii detecta'ti; ace'stia fiind organiza'ti folosind
-Modulul ales pentru detec'tie 'si potrivire poate s'a fie folosit pentru partea de propunere de
-perechi, conform autorilor. 'Ins'a, experiment\ia nd cu acest modul de propunere de
-perechi bazat pe modulul de codificare al modelului \tit{Mast3r}, harta de similaritate
-'intre imagini prezenta valori 'intr-un interval restr'ans $[0.85, 1.0]$. 'In acest
-context s-ar putea folosi un procedeu de extragere de tipul \tit{top-k}, aleg\ia nd
-\tit{k} cele mai similare imagini. Acest procedeu ar fi suficient 'in momentul 'in care
-vorbim de reconstruc'tia 'intr-un set de date omogen, nefiind important aspectul
-separ'arii scenelor din setul de date. Pentru a putea trece de acest obstacol de
-separare, propunerea perechilor trebuie s'a fie capabil'a s'a prezinte o abilitate de
-discriminare mai mare, un interval $\left(0.85, 1\right)$ 'ingreun\ia nd
-astfel aceast'a cerin't'a de separare. Dup'a cum se 'stie, 'in literatur'a exist'a metode
-ce pot fi folosite pentru procedeul de extragere (\tit{retrieval}). De obicei, aceste
-metode sunt construite cu scopul de a putea extrage imagini ce au fost captate 'in
-aceea'si zon'a, acest lucru put\ia nd fi exploatat pentru a propune un set de perechi ini'tiale.
+s'a reduc'a num'arul de perechi \tit{false-positive}, astfel reduc\ia nd posibilitatea cre'arii unei
+leg'aturi 'intre imgini provenite din scene diferite. Conform abord'arilor clasice, acest lucru
+este realizabil folosind descriptorii destina'ti potrivirii; ace'stia fiind organiza'ti folosind
+procedee precum \tit{Bag-of-words} sau alte varia'tiunile ale acestora, scopul final fiind crearea
+unei reprezent'ari gobale per imagine.
+
+C\ia nd vine vorba de 'inv'a'tarea profund'a, modelele bazate pe aceasta prezint'a o
+capabilitate intrinsec'a de calculare unor astfel de reprezent'ari. Astfel, modelele de
+'inv'a'tare profund'a pot s'a fie folosi'ti pentru a crea o astfel de reprezentare.
+s'a creeze reprezent'ari f'ar'a avea nevoie de ajustare. Bine'inteles, 'in literatura
+exist'a modele antrenate specific pentru reg'asirea imaginilor. Aceste modele prezint'a
+arhitecturi similare cu cele folosite pentru codificarea imaginilor in scopul calcul'arii
+potrivirilor dintre acestea. Un astfel de model este cel prezentat 'in
+\cite{groundingimagematching3dleroy2024}. Acest model este bazat pe un
 
 \begin{figure}[H]
   \centering
@@ -602,27 +600,11 @@ fa't'a de varianta dens'a. Av\ia nd un num'ar mai mare de puncte detectate ne pe
 folosim de o rela'tie de tranzitivitate pentru a recicla punctele deja detectate, astfel detectarea
 dens'a fiind omis'a.
 
-\todo{Add an image with minimal texture}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.70\linewidth]{assets/ch4/transivity/three-way-transivity.png}
-  \caption{Transitivitate pe pereche de imagini cu textur'a complex'a}
-  \label{fig:ch4:dense-maching-changes/transitivity-complex-texture}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.70\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
-  \caption{Transitivitate pe pereche de imagini cu textur'a minimalist'a}
-  \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
-\end{figure}
-
-Av\ia nd un punct din prima imagine $I^{i}_{r, c}$ potrivit cu un punct
-din a doua imagine $I^{j}_{x, y}$. Acela'si punct din a doua imagine $I^{j}_{x, y}$
-fiind potrivit cu un punct din a treia imagine $I^{k}_{p, q}$. Av\ia nd aceste potriviri, folosind
-tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{r, c}$ se poate
-potrivi cu punctul din a treia imagine $I^{k}_{p, q}$.
+Av\ia nd un punct din prima imagine $I^{i}_{x_i, y_i}$ potrivit cu un punct
+din a doua imagine $I^{j}_{x_j, y_j}$. Acela'si punct din a doua imagine $I^{j}_{x_j, y_j}$
+fiind potrivit cu un punct din a treia imagine $I^{k}_{x_k, y_k}$. Av\ia nd aceste potriviri, folosind
+tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{x_i, y_i}$ se poate
+potrivi cu punctul din a treia imagine $I^{k}_{x_k, y_k}$.
 
 La fel ca 'si 'in cazul pasului de propunere de perechi, aceste puncte unite prin tranzitivitate
 vor fi supuse verific'arii geometrice, astfel minimiz\ia nd num'arul de \tit{false positive}.
@@ -632,6 +614,70 @@ se poate extinde pe mai multe imagini. Prin folosirea unei tranzitivit'a'ti exti
 de performan't'a ar putea fi redus, 'ins'a acest lucru ar induce o pierdere a acurate'tii.
 'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
 nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
+
+\begin{figure}[h]
+  \centering
+  \resizebox{0.6\textwidth}{!}{%
+    \begin{tikzpicture}
+
+      % --- Rectangle 1 (top-left) ---
+      \begin{scope}[shift={(0,3)}]
+        \draw[step=0.25cm, gray, very thin] (0,0) grid (3,2);
+        \fill[orange!60] (0.75,0.75) rectangle (1,1);
+        \draw[thick] (0,0) rectangle (3,2);
+        \node[font=\tiny] at (0.625,0.625) {$\left(x_i, y_i\right)$};
+        \node[font=\small, above] at (1.5,2) {I$^i$};
+      \end{scope}
+
+      % --- Rectangle 2 (top-right) ---
+      \begin{scope}[shift={(4,3)}]
+        \draw[step=0.25cm, gray, very thin] (0,0) grid (3,2);
+        \fill[orange!60] (0.75,0.75) rectangle (1,1);
+        \draw[thick] (0,0) rectangle (3,2);
+        \node[font=\tiny] at (1.125,0.625) {$\left(x_k, y_k\right)$};
+        \node[font=\small, above] at (1.5,2) {I$^k$};
+      \end{scope}
+
+      % --- Rectangle 3 (bottom, centered under row 1) ---
+      \begin{scope}[shift={(2,0)}]
+        \draw[step=0.25cm, gray, very thin] (0,0) grid (3,2);
+        \fill[orange!60] (0.75,0.75) rectangle (1,1);
+        \draw[thick] (0,0) rectangle (3,2);
+        \node[font=\tiny] at (0.625,0.625) {$\left(x_j, y_j\right)$};
+        \node[font=\small, above] at (1.5,2) {I$^j$};
+      \end{scope}
+
+      % --- Connections between all three rectangles ---
+      % Rectangle 1 right edge mid -- Rectangle 2 left edge mid
+      \draw[thick, green!70] (0.875,3.875) -- (4.875,3.875);
+
+      % Rectangle 1 bottom-center -- Rectangle 3 top-center
+      \draw[thick, blue!70] (0.875,3.875) -- (2.875,0.875);
+
+      % Rectangle 2 bottom-center -- Rectangle 3 top-center
+      \draw[thick, red!70] (4.875,3.875) -- (2.875,0.875) node[midway, right,
+      font=\small] {Label C};
+
+    \end{tikzpicture}%
+  }
+  \caption{Tranzitivitate 'intre 3 imagini}
+  \label{fig:rectangles}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\linewidth]{assets/ch4/transivity/three-way-transivity.png}
+  \caption{Transitivitate pe pereche de imagini cu textur'a complex'a}
+  \label{fig:ch4:dense-maching-changes/transitivity-complex-texture}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
+  \caption{Transitivitate pe pereche de imagini cu textur'a minimalist'a}
+  \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
+\end{figure}
+
 
 \begin{figure}[H]
   \centering
