@@ -33,58 +33,55 @@ alte statistici captate 'in decursul dezvolt'arii acestui sistem.
 \input{tables/ch5/reconstruction_timing.tex}
 
 \section{Reducerea timpului de procesare prin folosirea memoiz'arii}
-Folosirea detectoarelor dense prezint'a un avantaj 'in materie de densitatea punctelor
-detectate 'si potrivite. Dezavantajul unei astfel de metode se resimte pe partea computa'tional'a,
-aceste tipuri de modele fiind mai costisitoare comparativ cu cele de dete'ctie rar'a. Pentru a
-atenua acest cost computa'tional, abordarea prezentat'a 'in aceast'a lucrare porne'ste de la un
-un model de detec'tie dens'a, care este aranjat astfel 'inc'at costul computa'tional a
-codificatorului s'a depind'a doar num'arul de imagini, nu si de num'arul de perechi, similar'a
-cu abordarea rar'a.
+Folosirea detectoarelor dense prezint'a un avantaj important 'in ceea ce prive'ste densitatea
+punctelor detectate 'si potrivite, oferind astfel o acoperire mai mare a imaginii.
+Dezavantajul unei astfel de metode se resimte pe partea computa'tional'a, aceste tipuri
+de modele fiind mai costisitoare din punct de vedere al timpului de procesare,
+comparativ cu cele de detec'tie rar'a. Pentru a atenua acest cost computa'tional, abordarea
+prezentat'a 'in aceast'a lucrare porne'ste de la un model de detec'tie dens'a, dup'a care este
+restructurat astfel 'inc'at costul computa'tional al codificatorului s'a depind'a doar de
+num'arul de imagini, 'si nu de num'arul de perechi propuse, similar cu procedeul de aplicare a
+modulelor de detec'tie rar'a.
 
-A'sadar, pentru a demonstra c\ia 'stigul de performant'a rezultat 'in urma restructur'a'rii, 'in
-acest capitol se va prezena un experiment ce pune accentul pe diferen'ta de timp 'intre
-cele dou'a abord'ari.
+A'sadar, pentru a demonstra c\ia 'stigul de performan'ta ob'tinut 'in urma acestei
+restructur'ari, 'in acest capitol va fi prezentat un experiment care pune accentul pe diferen'ta
+de timp de procesare dintre cele dou'a abord'ari: cea original'a (aplicat'a 'in doi pa'si) 'si
+cea propus'a (aplicat'a 'intr-un singur pas).
 
 \subsection{Configura'tie experimental'a}
-Setul de date folosit pentru crearea acestui experiment este cel din cadrul competi'tiei
+Setul de date folosit pentru realizarea acestui experiment este cel din cadrul competi'tiei
 \tit{Image Matching Challenge 2025
 Ongoing}\footurl{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}.
-Setul de date este alc'atuit din 13 scene, fiecare a\ia nd un num'ar diferit de imagini.
-Pentru fiecare scen'a se extrag perechi 'in mod exhaustiv, f'ar'a a
-se 'tine cont de covisibilitate 'si similaritate. 'In cazul experimentului curent, metoda de
-propunere a perechilor nu este important'a, deoarece costul computa'tional al modelului nu
-depinde natura perechii propuse, costul fiind similar indifirent dac'a imaginile provin
-din acea'si loca'tie sau nu. A'sadar, pentru fiecare scen'a se extrag cel mult 1000 de perechi.
-Scenele ce nu trec de acest prag nu sunt considerate 'in experimentul actual: doar o singur'a scen'a
-nu trece de acest prag, astfel r'am'an\ia nd 12 scene, asta rezult\ia nd 'in 12000 de
-perechi. Fiecare scen'a este procesat'a 'intr-un mod izolat, astfel modulele fiind exectutate
-de 12 pentru fiecare tip de experiment: un experiment pentru modul de aplicare 'intr-un singur psa,
-un alt experiment pentru modul de aplicare 'in doi pa'si.
+Acest set de date este alc'atuit din 13 scene, fiecare dintre acestea av\ia nd un num'ar diferit
+de imagini. Pentru fiecare scen'a 'in parte, perechile de imagini sunt extrase 'in mod
+exhaustiv, f'ar'a a se 'tine cont de covizibilitate sau de similaritate. 'In cazul
+experimentului curent, metoda de propunere a perechilor nu este relevant'a, 'intruc\ia t costul
+computa'tional al modelului nu depinde de natura perechii propuse: costul este similar
+indiferent dac'a cele dou'a imagini provin din acea'si loca'tie sau nu. Prin urmare, pentru
+fiecare scen'a se extrag cel mult 1000 de perechi. Scenele care nu ating acest prag nu sunt
+luate 'in considerare 'in cadrul experimentului actual; o singur'a scen'a nu 'indepline'ste
+aceast'a condi'tie, astfel 'inc\ia t r'am\ia n 12 scene valide, ceea ce rezult'a 'intr-un total
+de 12000 de perechi propuse. Fiecare scen'a este procesat'a 'intr-un mod izolat, astfel 'inc\ia t
+modulele sunt executate de c\ia te 12 ori pentru fiecare tip de experiment: un experiment
+pentru modul de aplicare 'intr-un singur pas 'si un alt experiment pentru modul de aplicare
+'in doi pa'si.
 
 \subsection{Rezultate experimentale}
-
-Rezultatele experimentului de masurare a timpului de procesare se pot vedea 'in figurile
-\ref{fig:ch5:layer-timings-onw-step} 'si \ref{fig:ch5:layer-timings-two-step}. Timpii
-de computa'tie sunt prezenta'ti pe cele trei nivele al unui model de detec'tie 'si potrivire
-dens'a: nivelul de codificare, mivelul de decodificare 'si nivelul de extragere a
-punctelor potrivite. Dup'a cum se poate observa, ambele figuri prezint'a un grafic
-similar, diferent'a fiind data de tipul de codificare. 'In
-\figg{\ref{fig:ch5:layer-timings-onw-step}} se poate observa c'a timput de condificare
-cre'ste 'in func'tie de num'arul de perechi propuse, iar 'in
+Rezultatele experimentului de m'asurare a timpului de procesare pot fi observate 'in figurile
+\ref{fig:ch5:layer-timings-onw-step} 'si \ref{fig:ch5:layer-timings-two-step}. Timpii de
+computa'tie sunt prezenta'ti pe cele trei niveluri ale unui model de detec'tie 'si potrivire
+dens'a: nivelul de codificare, nivelul de decodificare 'si nivelul de extragere a punctelor
+potrivite. Dup'a cum se poate observa, ambele figuri prezint'a un grafic similar ca form'a,
+diferen'ta fiind dat'a de modul de aplicare a codificatorului. 'In
+\figg{\ref{fig:ch5:layer-timings-onw-step}} se poate observa c'a timpul de codificare cre'ste
+'in func'tie de num'arul de perechi propuse, 'in timp ce 'in
 \figg{\ref{fig:ch5:layer-timings-two-step}} se poate observa c'a timpul de codificare
-r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doare de num'arul imaginilor.
-
-Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor
-ajunge reprezint'a
-apromaximativ $30\%$ din timpul total de procesare, fiind redus la mai pu'tin de $10\%$,
-conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. Aceast'a reducere de $10\%$ se poate vedea
-doar 'in momentul 'in care num'arul perechilor este mai mare dec'at num'arul imaginilor,
-'in caz contrar, acest artifiuciu rezult\ia nd 'intr-un const computa'tional ridicat.
+r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doar de num'arul imaginilor.
 
 \begin{figure}[H]
   \centering
 
-  \resizebox{0.85\textwidth}{!}{%
+  \resizebox{0.8\textwidth}{!}{%
     \begin{tikzpicture}
       \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
 
@@ -127,11 +124,6 @@ doar 'in momentul 'in care num'arul perechilor este mai mare dec'at num'arul ima
   \label{fig:ch5:layer-timings-onw-step}
 \end{figure}
 
-De asemenea, 'in aceste figuri se poate observa 'si constul computa'tional al celorlalte
-dou'a nivele. 'In cazul modelului \tit{mast3r}, nivelul de decodificare 'si cel de
-extragere a punctelor potrivite prezint'a un procent comparabil, fiind pu'tin inclinat
-c'atre ultimul nivel, cel de extragere. 'In cazul \tit{mast3r}, ultimul pas depinde
-de rezolu'tia de sampling, fiind impactat costul computa'tional.
 \begin{figure}[H]
   \centering
 
@@ -177,4 +169,61 @@ de rezolu'tia de sampling, fiind impactat costul computa'tional.
   \label{fig:ch5:layer-timings-two-step}
 \end{figure}
 
+Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor ajunge
+s'a reprezinte aproximativ $30\%$ din timpul total de procesare, acest procent fiind redus la
+mai pu'tin de $10\%$ conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. De asemenea, se
+poate observa 'si faptul c'a costul codific'arii fiind constant pe tot
+parcursul execu'tiei, acest lucru 'insemn\ia nd c'a 'in cazul 'in care avem pu'tine perechi,
+codificatorul este executat 'si pentru imaginile ce nu vor fi folosite ulterior pentru
+decodificare, astfel irosind resurse computa'tionale 'in mod inutil. Bine'in'teles, 'in acest
+caz se poate opta pentru o strategie lene'sa de calculare a codific'arii, condificare
+fiind executat'a
+doar 'in cazul 'in care o anumit'a imagine este efectiv necesar'a pentru decodificare,
+fiind mai apoi salvat'a 'in memorie pentru a fi refolosit'a 'in cazul 'in care aceasta apare
+'intr-o alt'a pereche.
+Pe l\ia nga costul codificatorilor, 'in aceste figuri poate fi observat 'si costul
+computa'tional al celorlalte dou'a niveluri. 'In cazul modelului \tit{mast3r}, nivelul de
+decodificare 'si cel de extragere a punctelor potrivite prezint'a un procent comparabil
+din timpul total, fiind pu'tin 'inclinat c'atre acest din urm'a nivel, cel de extragere.
+'In cazul modelului \tit{mast3r}, acest ultim pas depinde de rezolu'tia de e'santionare
+(sampling), aceasta fiind cea care influen'teaz'a costul computa'tional.
+
 \section{Num'arul de perechi recuperate folosind transitivitatea}
+
+\begin{figure}[h]
+  \centering
+
+  \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}
+      \begin{axis}[
+          ybar,                                   % plain grouped bars, NOT ybar stacked
+          bar width=7pt,
+          width=\textwidth,
+          height=8cm,
+          xtick=data,
+          xticklabels from table={assets/ch5/merged-vs-matche-pairs.csv}{file},
+          x tick label style={rotate=45, anchor=east, font=\scriptsize},
+          ylabel={Count},
+          legend style={at={(0.5,1.18)}, anchor=north, legend columns=-1},
+          enlarge x limits=0.05,
+          ymin=0,
+        ]
+        % num_pairs: plain unstacked bar, shifted left
+        \addplot [fill=gray!40, bar shift=-6pt]
+        table [x expr=\coordindex, y=num_pairs] {assets/ch5/merged-vs-matche-pairs.csv};
+
+        % "Merged" drawn first as the taller background bar = Matched + Merged
+        \addplot [fill=red!60, bar shift=4.5pt]
+        table [x expr=\coordindex, y expr=\thisrow{Matched}+\thisrow{Merged}] {assets/ch5/merged-vs-matche-pairs.csv};
+
+        % Matched drawn on top, same position/width -> covers the bottom part,
+        % leaving only the "Merged" portion visible above it
+        \addplot [fill=blue!60, bar shift=4.5pt]
+        table [x expr=\coordindex, y=Matched] {assets/ch5/merged-vs-matche-pairs.csv};
+
+      \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
+      \end{axis}
+    \end{tikzpicture}
+  }
+  \caption{Matched vs Merged per file (stacked)}
+\end{figure}
