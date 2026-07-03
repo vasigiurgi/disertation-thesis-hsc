@@ -1,5 +1,99 @@
 
 \chapter{Rezultate teoretice și experimentale}
+Aceast'a lucrare prezint'a un sistem de reconstruc'tie baza pe mi'scare ce folose'ste detectarea
+'si potrivirea dens'a. Lucrarea este 'imp'ar'tit'a pe dou'a axe: (1) construirea unui
+sistem de reconstru'tie, (2) reducerea costului computa'tional 'in cazul folosirii unei potriviri
+dense 'intr-un context \tit{SfM}. Astfel, acest capitol va con'tine dou'a p'ar'ti,
+fiecare ax\ia ndu-se pe cele dou'a scopuri precizate anterior: (1) evaluarea acurate'tii
+reconstruc'tiilor, (2) prezentarea 'si compararea costurilor computa'tionale.
+
 \label{ch5:results}
 
+\section{Acurate'tea reconstruc'tiilor}
+
+\input{tables/ch5/scores.tex}
+\input{tables/ch5/reconstruction_timing.tex}
+
+\section{Experimente de compara'tie a costului computa'tional}
 \todo{Stress about the fact the decoder part is a havy procedure}
+\begin{figure}[H]
+  \centering
+
+  \resizebox{1\textwidth}{!}{%
+    \begin{tikzpicture}
+      \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
+
+      \begin{axis}[
+          width=13cm,
+          height=8cm,
+          xlabel={Num'arul de perechi},
+          ylabel={Timp (minute)},
+          xtick=data,
+          xticklabels from table={\datatable}{x},
+          ymin=0,
+          legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
+          legend cell align={left},
+          stack plots=y,
+          area style,
+        ]
+
+        \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+        \addlegendentry{Encoding}
+
+        \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+        \addlegendentry{Decoding}
+
+        \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+        \addlegendentry{Extract kpts}
+
+      \end{axis}
+    \end{tikzpicture}
+  }
+  \caption{Layer timing breakdown across samples.}
+  \label{fig:ch5:layer-timings-onw-step}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+
+  \resizebox{1\textwidth}{!}{%
+    \begin{tikzpicture}
+      \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
+
+      \begin{axis}[
+          width=13cm,
+          height=8cm,
+          xlabel={Num'arul de perechi},
+          ylabel={Timp (minute)},
+          xtick=data,
+          xticklabels from table={\datatable}{x},
+          ymin=0,
+          legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
+          legend cell align={left},
+          stack plots=y,
+          area style,
+        ]
+
+        \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+        \addlegendentry{Encoding}
+
+        \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+        \addlegendentry{Decoding}
+
+        \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+        \addlegendentry{Extract kpts}
+
+      \end{axis}
+    \end{tikzpicture}
+  }
+  \caption{Layer timing breakdown across samples.}
+  \label{fig:ch5:layer-timings-two-step}
+\end{figure}
+
+\section{Num'arul de perechi recuperate folosind transitivitatea}
