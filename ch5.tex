@@ -1,12 +1,30 @@
 
 \chapter{Rezultate teoretice și experimentale}
-Aceast'a lucrare prezint'a un sistem de reconstruc'tie baza pe mi'scare ce folose'ste detectarea
-'si potrivirea dens'a. Lucrarea este 'imp'ar'tit'a pe dou'a axe: (1) construirea unui
-sistem de reconstru'tie, (2) reducerea costului computa'tional 'in cazul folosirii unei potriviri
-dense 'intr-un context \tit{SfM}. Astfel, acest capitol va con'tine dou'a p'ar'ti,
-fiecare ax\ia ndu-se pe cele dou'a scopuri precizate anterior: (1) evaluarea acurate'tii
-reconstruc'tiilor, (2) prezentarea 'si compararea costurilor computa'tionale.
 
+Lucrarea de fa'ta 'i'si propune s'a prezinte  un sistem de reconstruc'tie
+tridimensional'a bazat pe mi'scare \tit{SfM}. Sistemul adopt'a arhitectura clasic'a
+\tit{SfM},  dar pune accentul pe varianta dens'a de detectare a punctelor proeminente 'si
+potrivirea dens'a a acestora. Avantajul acestei abord'ari fiind num'arul ridicat de
+puncte de interes, chiar 'si in cazul texturilo minimaliste, iar dejavantajul fiind costul
+computa'tional ridicat comparativ cu varinta rar'a de detc'tie 'si potrivire.
+'In cadrul acestei lucr'ari se exploreaz'a avantajele folosirii detectoarelor dense 'si
+costul computa'tional al acestora.
+
+A'sadar, din punct de vedere structural, lucrarea este organizat'a pe dou'a axe. Prima
+ax'a vizeaz'a construirea unui sistem de reconstruc'tie bazat pe modele de detec'tie dens'a.
+Cea de-a doua ax'a se concentreaz'a pe reducerea costului computa'tional asociat
+utiliz'arii unei metode de potrivire dens'a atunci c'and aceasta este integrat'a 'intr-un
+context specific de tip SfM.
+
+Av\ia nd 'in vedere aceste dou'a direc'tii de cercetare, capitolul de fa'ta este organizat
+'in dou'a p'ar'ti, fiecare dintre acestea fiind dedicat'a unuia dintre
+cele dou'a obiective men'tionate anterior.  Astfel, prima parte a capitolului se va
+concentra pe evaluarea acurate'tii reconstruc'tiilor ob'tinute. Cea de-a
+doua parte va fi dedicat'a prezent'arii 'si compar'arii costurilor computa'tionale
+implicate 'si gradul de reducere al acestora.
+
+Pe l\ia ng'a cele dou'a direc'tii specificate anterior, 'in acest capitol vor fi prezentate 'si
+alte statistici captate 'in decursul dezvolt'arii acestui sistem.
 \label{ch5:results}
 
 \section{Acurate'tea reconstruc'tiilor}
@@ -14,12 +32,59 @@ reconstruc'tiilor, (2) prezentarea 'si compararea costurilor computa'tionale.
 \input{tables/ch5/scores.tex}
 \input{tables/ch5/reconstruction_timing.tex}
 
-\section{Experimente de compara'tie a costului computa'tional}
-\todo{Stress about the fact the decoder part is a havy procedure}
+\section{Reducerea timpului de procesare prin folosirea memoiz'arii}
+Folosirea detectoarelor dense prezint'a un avantaj 'in materie de densitatea punctelor
+detectate 'si potrivite. Dezavantajul unei astfel de metode se resimte pe partea computa'tional'a,
+aceste tipuri de modele fiind mai costisitoare comparativ cu cele de dete'ctie rar'a. Pentru a
+atenua acest cost computa'tional, abordarea prezentat'a 'in aceast'a lucrare porne'ste de la un
+un model de detec'tie dens'a, care este aranjat astfel 'inc'at costul computa'tional a
+codificatorului s'a depind'a doar num'arul de imagini, nu si de num'arul de perechi, similar'a
+cu abordarea rar'a.
+
+A'sadar, pentru a demonstra c\ia 'stigul de performant'a rezultat 'in urma restructur'a'rii, 'in
+acest capitol se va prezena un experiment ce pune accentul pe diferen'ta de timp 'intre
+cele dou'a abord'ari.
+
+\subsection{Configura'tie experimental'a}
+Setul de date folosit pentru crearea acestui experiment este cel din cadrul competi'tiei
+\tit{Image Matching Challenge 2025
+Ongoing}\footurl{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}.
+Setul de date este alc'atuit din 13 scene, fiecare a\ia nd un num'ar diferit de imagini.
+Pentru fiecare scen'a se extrag perechi 'in mod exhaustiv, f'ar'a a
+se 'tine cont de covisibilitate 'si similaritate. 'In cazul experimentului curent, metoda de
+propunere a perechilor nu este important'a, deoarece costul computa'tional al modelului nu
+depinde natura perechii propuse, costul fiind similar indifirent dac'a imaginile provin
+din acea'si loca'tie sau nu. A'sadar, pentru fiecare scen'a se extrag cel mult 1000 de perechi.
+Scenele ce nu trec de acest prag nu sunt considerate 'in experimentul actual: doar o singur'a scen'a
+nu trece de acest prag, astfel r'am'an\ia nd 12 scene, asta rezult\ia nd 'in 12000 de
+perechi. Fiecare scen'a este procesat'a 'intr-un mod izolat, astfel modulele fiind exectutate
+de 12 pentru fiecare tip de experiment: un experiment pentru modul de aplicare 'intr-un singur psa,
+un alt experiment pentru modul de aplicare 'in doi pa'si.
+
+\subsection{Rezultate experimentale}
+
+Rezultatele experimentului de masurare a timpului de procesare se pot vedea 'in figurile
+\ref{fig:ch5:layer-timings-onw-step} 'si \ref{fig:ch5:layer-timings-two-step}. Timpii
+de computa'tie sunt prezenta'ti pe cele trei nivele al unui model de detec'tie 'si potrivire
+dens'a: nivelul de codificare, mivelul de decodificare 'si nivelul de extragere a
+punctelor potrivite. Dup'a cum se poate observa, ambele figuri prezint'a un grafic
+similar, diferent'a fiind data de tipul de codificare. 'In
+\figg{\ref{fig:ch5:layer-timings-onw-step}} se poate observa c'a timput de condificare
+cre'ste 'in func'tie de num'arul de perechi propuse, iar 'in
+\figg{\ref{fig:ch5:layer-timings-two-step}} se poate observa c'a timpul de codificare
+r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doare de num'arul imaginilor.
+
+Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor
+ajunge reprezint'a
+apromaximativ $30\%$ din timpul total de procesare, fiind redus la mai pu'tin de $10\%$,
+conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. Aceast'a reducere de $10\%$ se poate vedea
+doar 'in momentul 'in care num'arul perechilor este mai mare dec'at num'arul imaginilor,
+'in caz contrar, acest artifiuciu rezult\ia nd 'intr-un const computa'tional ridicat.
+
 \begin{figure}[H]
   \centering
 
-  \resizebox{1\textwidth}{!}{%
+  \resizebox{0.85\textwidth}{!}{%
     \begin{tikzpicture}
       \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
 
@@ -33,33 +98,44 @@ reconstruc'tiilor, (2) prezentarea 'si compararea costurilor computa'tionale.
           ymin=0,
           legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
           legend cell align={left},
+          x tick label style={rotate=45, anchor=east},
           stack plots=y,
           area style,
+          ytick distance=10,        % fixed spacing between major ticks
+          minor y tick num=1,       % adds 4 minor ticks between each major tick
+          % yminorgrids=true,         % show gridlines for minor ticks too
+          ymajorgrids=true,
+          % grid style={dashed, gray!30},
         ]
 
         \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
         table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
-        \addlegendentry{Encoding}
+        \addlegendentry{Codificare}
 
         \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
         table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
-        \addlegendentry{Decoding}
+        \addlegendentry{Decodificare}
 
         \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
         table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
-        \addlegendentry{Extract kpts}
+        \addlegendentry{Extragerea punctelor potrivite}
 
       \end{axis}
     \end{tikzpicture}
   }
-  \caption{Layer timing breakdown across samples.}
+  \caption{Timpul de computa'tie pentru un detector dens aplicat 'intr-un singur pas}
   \label{fig:ch5:layer-timings-onw-step}
 \end{figure}
 
+De asemenea, 'in aceste figuri se poate observa 'si constul computa'tional al celorlalte
+dou'a nivele. 'In cazul modelului \tit{mast3r}, nivelul de decodificare 'si cel de
+extragere a punctelor potrivite prezint'a un procent comparabil, fiind pu'tin inclinat
+c'atre ultimul nivel, cel de extragere. 'In cazul \tit{mast3r}, ultimul pas depinde
+de rezolu'tia de sampling, fiind impactat costul computa'tional.
 \begin{figure}[H]
   \centering
 
-  \resizebox{1\textwidth}{!}{%
+  \resizebox{0.8\textwidth}{!}{%
     \begin{tikzpicture}
       \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
 
@@ -73,26 +149,31 @@ reconstruc'tiilor, (2) prezentarea 'si compararea costurilor computa'tionale.
           ymin=0,
           legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
           legend cell align={left},
+          x tick label style={rotate=45, anchor=east},
           stack plots=y,
           area style,
+          ytick distance=10,        % fixed spacing between major ticks
+          minor y tick num=1,       % adds 4 minor ticks between each major tick
+          % yminorgrids=true,         % show gridlines for minor ticks too
+          ymajorgrids=true,
         ]
 
         \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
         table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
-        \addlegendentry{Encoding}
+        \addlegendentry{Codificarea}
 
         \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
         table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
-        \addlegendentry{Decoding}
+        \addlegendentry{Decodificarea}
 
         \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
         table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
-        \addlegendentry{Extract kpts}
+        \addlegendentry{Extragerea punctelor potrivite}
 
       \end{axis}
     \end{tikzpicture}
   }
-  \caption{Layer timing breakdown across samples.}
+  \caption{Timpul de computa'tie pentru un detector dens aplicat 'in doi pa'si}
   \label{fig:ch5:layer-timings-two-step}
 \end{figure}
 
