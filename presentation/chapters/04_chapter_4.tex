@@ -1,0 +1,59 @@
+
+\section{Chapter 4}
+
+\begin{frame}[fragile]
+\frametitle{\texorpdfstring{Evidential fusion of DNNs for multi-class segmentation}
+	{Evidential fusion of DNNs for multi-class segm.}}
+	\hspace{-0.2cm}
+	\centering
+	\scalebox{0.65}{
+	\begin{tikzpicture}[mindmap, concept color=lightgray, text=white]
+			\node[concept] (main) {\textbf{Evidential deep learning for AVs}}
+			[clockwise from=0]
+			child[concept color=level1, grow=right] {
+				node[concept]  {\textbf{\small Evidential fusion of DNNs}}
+				[clockwise from=90]
+				child [grow=30] {
+					node[concept, font=\small] {In-\\ference-based}
+					child {node[concept, font=\tiny] {PCR6$^+$}}
+					child {node[concept, font=\tiny] {Shannon entropy}}
+				}
+				child [grow=-60] {
+					node[concept, font=\small] {Dis-\\counted fusion}
+					child {node[concept, font=\tiny] {Dempster-Shafer}}
+					child {node[concept, font=\tiny] {Reliability}}
+				}
+			}
+			child[concept color=gray!40, grow=left, opacity=0.4] {
+				node[concept, opacity=0.4]  {\textbf{\small Evidential DNNs}}
+				[clockwise from=-90]
+				child [grow=-170, opacity=0.4] {
+					node[concept, font=\small, opacity=0.4] {Road detection}
+					child {node[concept, font=\tiny, opacity=0.4] {Distance to prototypes}}
+					child {node[concept, font=\tiny, opacity=0.4] {BBA fusion}}
+				}
+				child [grow=-120, opacity=0.4]{
+					node[concept, font=\small, opacity=0.4] {Conflict rectification}
+					child {node[concept, font=\tiny, opacity=0.4] {$\delta$-parameter}}
+					child {node[concept, font=\tiny, opacity=0.4] {Decision-making}}
+				}
+				child [grow=-60, opacity=0.4]{
+					node[concept, font=\small, opacity=0.4] {Multi-class\\segmen-tation}
+					child {node[concept, font=\tiny, opacity=0.4] {Decision-making}}
+					child {node[concept, font=\tiny, opacity=0.4] {Un-\\certainty}}
+				}
+			};
+		\end{tikzpicture}
+	}
+\vspace{-0.20cm}
+\hspace{-0.20cm}
+	\begin{center}
+		\begin{block}{\footnotesize{Second main research direction}}
+			\begin{itemize}
+				\setlength\itemsep{0.05cm}
+				\item \footnotesize \textbf{Inference-based late fusion: PCR6$^+$  and Shannon entropy weighting}
+				\item \footnotesize\textbf{Evidential late fusion: DS rule and SPOTIS (Stable Preference Ordering Towards Ideal Solution) $\rightarrow$ reliability discounting}
+			\end{itemize}
+		\end{block}
+	\end{center}
+\end{frame}

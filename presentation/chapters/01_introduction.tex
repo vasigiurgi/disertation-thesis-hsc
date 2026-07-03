@@ -1,0 +1,74 @@
+\section{Context}
+
+\begin{frame}
+	\frametitle{\hspace*{-0.1em}\makebox[11cm][l]{%
+			\raggedright
+			\only<1>{Reconstruction}%
+			% \only<2>{How autonomous vehicles see the world?}%
+	}}
+
+	\centering
+	\begin{overlayarea}{\linewidth}{0.95\textheight}
+		\only<1>{\includegraphics[width=0.95\linewidth,keepaspectratio]{images/00_introduction/test_img.png}}
+		% \only<2>{\includegraphics[width=0.95\textwidth,keepaspectratio]{images/00_introduction/driving_scene_02.png}}
+	\end{overlayarea}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Presentation outline}
+
+	\begin{figure}[ht!]
+		\centering
+		\scalebox{.85}{
+			\begin{tikzpicture}
+
+				\node[
+				draw, rectangle, rounded corners=2mm,
+				minimum width=9cm, minimum height=1.2cm,
+				text centered, font=\bfseries,
+				line width=0.7mm, draw=lightgray!80,
+				fill=level5, text=white
+				] (n1) at (0,1) {Evidential background};
+
+				\node[
+				draw, rectangle, rounded corners=2mm,
+				minimum width=9cm, minimum height=1.2cm,
+				text centered, font=\bfseries,
+				line width=0.7mm, draw=lightgray!60,
+				fill=level4, text=white
+				] (n2) at (2.5,-1) {Chapter 3};
+
+				\node[
+				draw, rectangle, rounded corners=2mm,
+				minimum width=9cm, minimum height=1.2cm,
+				text centered, font=\bfseries,
+				align=center,
+				line width=0.7mm, draw=lightgray!40,
+				fill=level3, text=white
+				] (n3) at (5,-3)
+				{Chapter 4};
+
+				\node[
+				draw, rectangle, rounded corners=2mm,
+				minimum width=9cm, minimum height=1.2cm,
+				text centered, font=\bfseries,
+				line width=0.7mm, draw=lightgray!20,
+				fill=level2, text=white
+				] (n4) at (7.5,-5) {Future challenges};
+
+				\tikzset{myarr/.style={->, line width=0.7mm, rounded corners=2mm}}
+
+				\draw[myarr, level4]
+				(n1.west) -- ++(-0.5,0) |- (n2.west);
+
+				\draw[myarr, level3]
+				(n2.west) -- ++(-0.5,0) |- (n3.west);
+
+				\draw[myarr, level2]
+				(n3.west) -- ++(-0.5,0) |- (n4.west);
+
+			\end{tikzpicture}
+		}
+	\end{figure}
+
+\end{frame}

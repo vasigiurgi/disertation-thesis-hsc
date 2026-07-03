@@ -1,0 +1,548 @@
+\section{Theoretical background}
+
+
+\begin{frame}
+	\frametitle{Existing literature: Evidential deep neural networks}
+	\scriptsize
+	\vspace{-0.2cm}
+	\centering
+
+	\scalebox{0.9}{%
+		\begin{tikzpicture}[
+			xscale=1.2,
+			yscale=1.2,
+			timeline/.style={line width=1.5pt, draw=level3},
+			year/.style={font=\small, level1},
+			point/.style={circle, draw, fill=level1, minimum size=7pt, inner sep=0pt},
+			arrow/.style={-{Latex}, line width=0.8pt, level3}
+			]
+
+			\draw[timeline] (0,0) -- (12.5,0);
+			\draw[arrow] (12.5,0) -- ++(0.1,0);
+
+			\node[year] at (0,   -0.5) {2000};
+			\node[year] at (1.75,-0.5) {2019};
+			\node[year] at (3.75,-0.5) {2020};
+			\node[year] at (4.75,-0.5) {2021};
+			\node[year] at (5.75,-0.5) {2022};
+			\node[year] at (7.75,-0.5) {2023};
+			\node[year] at (9.75,-0.5) {2024};
+			\node[year] at (11.75,-0.5) {2025};
+
+			\node[point] (p2000) at (0.5,0) {};
+			\node[point] (p2019) at (2,0) {};
+			\node[point] (p2020) at (4,0) {};
+			\node[point] (p2021) at (5,0) {};
+			\node[point] (p2022) at (6,0) {};
+			\node[point] (p2023) at (8,0) {};
+			\node[point] (p2024) at (10,0) {};
+			\node[point] (p2025) at (12,0) {};
+
+			\tikzset{dim/.style={opacity=0.25}}
+			\tikzset{full/.style={opacity=1.0}}
+
+			\only<1>{%
+				\begin{scope}[full]
+					\draw[arrow] (p2000) -- ++(0,-0.9);
+					\node at (1.2,-1.6) {%
+						\begin{tcolorbox}[cardbox,width=4cm]
+							\centering
+							{\textbf{\scriptsize\customcite{denoeux2000neural}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Introduced D2P with NNs\\[-1pt]
+							\pro\ Evidential classification\\[-1pt]
+							\ \ Theoretical\\[-1pt]
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+			\only<2->{%
+				\begin{scope}[dim]
+					\draw[arrow] (p2000) -- ++(0,-0.9);
+					\node at (1.2,-1.6) {%
+						\begin{tcolorbox}[cardbox,width=4cm]
+							\centering
+								{\textbf{\scriptsize\customcite{denoeux2000neural}}}\\[-0.5pt]
+								\hrule
+								\vspace{1.2mm}
+								\raggedright
+								\pro\ Introduced D2P with NNs\\[-1pt]
+								\pro\ Evidential classification\\[-1pt]
+
+								\ Theoretical\\[-1pt]
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+			\only<2>{%
+				\begin{scope}[full]
+					\draw[arrow] (2.3,0) -- ++(0,0.35);
+					\node at (2.1,1.1) {%
+						\begin{tcolorbox}[cardbox,width=4cm]
+							\centering
+							{\textbf{\scriptsize\customcite{capellier2019evidential}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Application in AVs\\[-1pt]
+							\pro\ Evidential LiDAR detection \\[-1pt]
+							\con\ Mono-sensor setup\\[-1pt]
+							\con\ Multi-layer perceptron
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+			\only<3->{%
+				\begin{scope}[dim]
+					\draw[arrow] (2.3,0) -- ++(0,0.35);
+					\node at (2.1,1.1) {%
+						\begin{tcolorbox}[cardbox,width=4cm]
+							\centering
+							{\textbf{\scriptsize\customcite{capellier2019evidential}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Application in AVs\\[-1pt]
+							\pro\ Evidential LiDAR detection \\[-1pt]
+							\con\ Mono-sensor setup\\[-1pt]
+							\con\ Multi-layer perceptron
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+			\only<3>{%
+				\begin{scope}[full]
+					\draw[arrow] (5.2,0) -- ++(0,-2.4);
+					\node at (5.2,-3.2) {%
+						\begin{tcolorbox}[cardbox,width=4.1cm]
+							\centering
+							{\textbf{\scriptsize\customcite{tong2021}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ D2P\\[-1pt]
+							\pro\ Evidential segmentation \\[-1pt]
+							\con\ Pet segmentation \\[-1pt]
+							\con\ Mono-sensor
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+			\only<4->{%
+				\begin{scope}[dim]
+					\draw[arrow] (5.2,0) -- ++(0,-2.4);
+					\node at (5.2,-3.2) {%
+						\begin{tcolorbox}[cardbox,width=4.1cm]
+							\centering
+							{\textbf{\scriptsize\customcite{tong2021}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+									\pro\ Fusion of BBAs\\[-1pt]
+									\pro\ Evidential segmentation \\[-1pt]
+									\con\ Application for pets \\[-1pt]
+									\con\ Mono-sensor
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+			\only<4>{%
+				\begin{scope}[full]
+					\draw[arrow] (6.3,0) -- ++(0,1.5);
+					\node at (6.3,2.3) {%
+						\begin{tcolorbox}[cardbox,width=4.1cm]
+							\centering
+							{\textbf{\scriptsize\customcite{huang2022lymphoma}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Evidential segmentation  \\[-1pt]
+							\pro\ D2P-based outputs\\[-1pt]
+							\con\ Medical imaging\\[-1pt]
+							\con\ Limited multi-sensor context
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+			\only<5->{%
+				\begin{scope}[dim]
+					\draw[arrow] (6.3,0) -- ++(0,1.5);
+					\node at (6.3,2.3) {%
+						\begin{tcolorbox}[cardbox,width=4.1cm]
+							\centering
+							{\textbf{\scriptsize\customcite{huang2022lymphoma}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Evidential segmentation  \\[-1pt]
+							\pro\ D2P-based outputs\\[-1pt]
+							\con\ Medical imaging\\[-1pt]
+							\con\ Limited multi-sensor context
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+			\only<5>{%
+				\begin{scope}[full]
+					\draw[arrow] (9.2,0) -- ++(0,-0.9);
+					\node at (9.2,-1.7) {%
+						\begin{tcolorbox}[cardbox,width=4.2cm]
+							\centering
+							{\textbf{\scriptsize\customcite{10026966}}}\\[-0.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Cross-fusion multi-sensor\\[-1pt]
+							\pro\ Road detection\\[-1pt]
+							\con\ Evidential reasoning\\[-1pt]
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+			\only<6->{%
+				\begin{scope}[dim]
+					\draw[arrow] (9.2,0) -- ++(0,-0.9);
+					\node at (9.2,-1.7) {%
+						\begin{tcolorbox}[cardbox,width=4.2cm]
+							\centering
+							{\textbf{\small\customcite{10026966}}}\\[-.5pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Cross-fusion multi-sensor\\[-1pt]
+							\pro\ Road detection\\[-1pt]
+							\con\ Evidential reasoning\\[-1pt]
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+			\only<6->{%
+				\begin{scope}[full]
+					\draw[arrow] (12.2,0) -- ++(0,0.45);
+					\node at (11,1.2) {%
+						\begin{tcolorbox}[cardbox,width=4.2cm]
+							\centering
+							{\textbf{\small\customcite{deregnaucourt_2025_WACV}}}\\[-1pt]
+							\hrule
+							\vspace{1.2mm}
+							\raggedright
+							\pro\ Evidential late fusion\\[-1pt]
+							\pro\ Focus in AVs\\[-1pt]
+							\con\ D2P\\[-1pt]
+						\end{tcolorbox}
+					};
+				\end{scope}
+			}%
+
+		\end{tikzpicture}%
+	} % scalebox
+\end{frame}
+
+\begin{frame}[noframenumbering]
+	\frametitle{Existing literature: Evidential deep neural networks}
+	\scriptsize
+	\vspace{-0.2cm}
+	\centering
+
+	\scalebox{0.9}{%
+		\begin{tikzpicture}[
+			xscale=1.2,
+			yscale=1.2,
+			timeline/.style={line width=1.5pt, draw=level3},
+			year/.style={font=\small, level1},
+			point/.style={circle, draw, fill=level1, minimum size=7pt, inner sep=0pt},
+			arrow/.style={-{Latex}, line width=0.8pt, level3}
+			]
+
+			\draw[timeline] (0,0) -- (12.5,0);
+			\draw[arrow] (12.5,0) -- ++(0.1,0);
+
+			\node[year] at (0,-0.5) {2000};
+			\node[year] at (1.75,-0.5) {2019};
+			\node[year] at (3.75,-0.5) {2020};
+			\node[year] at (4.75,-0.5) {2021};
+			\node[year] at (5.75,-0.5) {2022};
+			\node[year] at (7.75,-0.5) {2023};
+			\node[year] at (9.75,-0.5) {2024};
+			\node[year] at (11.75,-0.5) {2025};
+
+			\node[point] (p2000) at (0.5,0) {};
+			\node[point] (p2019) at (2,0) {};
+			\node[point] (p2020) at (4,0) {};
+			\node[point] (p2021) at (5,0) {};
+			\node[point] (p2022) at (6,0) {};
+			\node[point] (p2023) at (8,0) {};
+			\node[point] (p2024) at (10,0) {};
+			\node[point] (p2025) at (12,0) {};
+
+			\draw[arrow] (p2000) -- ++(0,-0.9);
+			\node at (1.2,-1.6) {
+				\begin{tcolorbox}[cardbox,width=4cm]
+					\centering
+					{\textbf{\scriptsize\customcite{denoeux2000neural}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ Introduced \textbf{D2P} with NNs\\[-1pt]
+					\pro\ \textbf{Evidential} classification\\[-1pt]
+					$\quad$ \textbf{Theoretical}
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (2.3,0) -- ++(0,0.35);
+			\node at (2.1,1.1) {
+				\begin{tcolorbox}[cardbox,width=4cm]
+					\centering
+					{\textbf{\scriptsize\customcite{capellier2019evidential}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ Application in \textbf{AVs}\\[-1pt]
+					\pro\ \textbf{Evidential LiDAR detection}\\[-1pt]
+					\con\ Mono-sensor setup\\[-1pt]
+					\con\ Multi-layer perceptron
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (5.2,0) -- ++(0,-2.4);
+			\node at (5.2,-3.2) {
+				\begin{tcolorbox}[cardbox,width=4.1cm]
+					\centering
+					{\textbf{\scriptsize\customcite{tong2021}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{D2P}\\[-1pt]
+					\pro\ \textbf{Evidential segmentation}\\[-1pt]
+					\con\ Pet segmentation\\[-1pt]
+					\con\ Mono-sensor
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (6.3,0) -- ++(0,1.5);
+			\node at (6.3,2.3) {
+				\begin{tcolorbox}[cardbox,width=4.1cm]
+					\centering
+					{\textbf{\scriptsize\customcite{huang2022lymphoma}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Evidential segmentation}\\[-1pt]
+					\pro\ \textbf{D2P}-based outputs\\[-1pt]
+					\con\ Medical imaging\\[-1pt]
+					\con\ Limited multi-sensor context
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (9.2,0) -- ++(0,-0.9);
+			\node at (9.2,-1.7) {
+				\begin{tcolorbox}[cardbox,width=4.2cm]
+					\centering
+					{\textbf{\scriptsize\customcite{10026966}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Cross-fusion} multi-sensor\\[-1pt]
+					\pro\ \textbf{Road detection}\\[-1pt]
+					\con\ Evidential reasoning
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (12.2,0) -- ++(0,0.45);
+			\node at (11,1.2) {
+				\begin{tcolorbox}[cardbox,width=4.2cm]
+					\centering
+					{\textbf{\scriptsize\customcite{deregnaucourt_2025_WACV}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Evidential late fusion}\\[-1pt]
+					\pro\ Focus in \textbf{AVs}\\[-1pt]
+					\con\ D2P
+				\end{tcolorbox}
+			};
+
+		\end{tikzpicture}%
+	}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Existing literature: Evidential deep neural networks}
+	\scriptsize
+	\vspace{-0.2cm}
+	\centering
+
+	\scalebox{0.9}{%
+		\begin{tikzpicture}[
+			xscale=1.2,
+			yscale=1.2,
+			timeline/.style={line width=1.5pt, draw=level3},
+			year/.style={font=\small, level1},
+			point/.style={circle, draw, fill=level1, minimum size=7pt, inner sep=0pt},
+			arrow/.style={-{Latex}, line width=0.8pt, level3}
+			]
+
+			\draw[timeline] (0,0) -- (12.5,0);
+			\draw[arrow] (12.5,0) -- ++(0.1,0);
+
+			\node[year] at (0,-0.5) {2000};
+			\node[year] at (1.75,-0.5) {2019};
+			\node[year] at (3.75,-0.5) {2020};
+			\node[year] at (4.75,-0.5) {2021};
+			\node[year] at (5.75,-0.5) {2022};
+			\node[year] at (7.75,-0.5) {2023};
+			\node[year] at (9.75,-0.5) {2024};
+			\node[year] at (11.75,-0.5) {2025};
+
+			\node[point] (p2000) at (0.5,0) {};
+			\node[point] (p2019) at (2,0) {};
+			\node[point] (p2020) at (4,0) {};
+			\node[point] (p2021) at (5,0) {};
+			\node[point] (p2022) at (6,0) {};
+			\node[point] (p2023) at (8,0) {};
+			\node[point] (p2024) at (10,0) {};
+			\node[point] (p2025) at (12,0) {};
+
+			\draw[arrow] (p2000) -- ++(0,-0.9);
+			\node at (1.2,-1.6) {
+				\begin{tcolorbox}[cardbox,width=4cm]
+					\centering
+					{\textbf{\scriptsize\customcite{denoeux2000neural}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ Introduced \textbf{D2P} with NNs\\[-1pt]
+					\pro\ \textbf{Evidential} classification\\[-1pt]
+					$\quad$ \textbf{Theoretical}
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (2.3,0) -- ++(0,0.35);
+			\node at (2.1,1.1) {
+				\begin{tcolorbox}[cardbox,width=4cm]
+					\centering
+					{\textbf{\scriptsize\customcite{capellier2019evidential}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ Application in \textbf{AVs}\\[-1pt]
+					\pro\ \textbf{Evidential LiDAR detection}\\[-1pt]
+					\con\ Mono-sensor setup\\[-1pt]
+					\con\ Multi-layer perceptron
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (5.2,0) -- ++(0,-2.4);
+			\node at (5.2,-3.2) {
+				\begin{tcolorbox}[cardbox,width=4.1cm]
+					\centering
+					{\textbf{\scriptsize\customcite{tong2021}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{D2P}\\[-1pt]
+					\pro\ \textbf{Evidential segmentation}\\[-1pt]
+					\con\ Pet segmentation\\[-1pt]
+					\con\ Mono-sensor
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (6.3,0) -- ++(0,1.5);
+			\node at (6.3,2.3) {
+				\begin{tcolorbox}[cardbox,width=4.1cm]
+					\centering
+					{\textbf{\scriptsize\customcite{huang2022lymphoma}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Evidential segmentation}\\[-1pt]
+					\pro\ \textbf{D2P}-based outputs\\[-1pt]
+					\con\ Medical imaging\\[-1pt]
+					\con\ Limited multi-sensor context
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (9.2,0) -- ++(0,-0.9);
+			\node at (9.2,-1.7) {
+				\begin{tcolorbox}[cardbox,width=4.2cm]
+					\centering
+					{\textbf{\scriptsize\customcite{10026966}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Cross-fusion} multi-sensor\\[-1pt]
+					\pro\ \textbf{Road detection}\\[-1pt]
+					\con\ Evidential reasoning
+				\end{tcolorbox}
+			};
+
+			\draw[arrow] (12.2,0) -- ++(0,0.45);
+			\node at (11,1.2) {
+				\begin{tcolorbox}[cardbox,width=4.2cm]
+					\centering
+					{\textbf{\scriptsize\customcite{deregnaucourt_2025_WACV}}}\\[-0.5pt]
+					\hrule\vspace{1.2mm}
+					\raggedright
+					\pro\ \textbf{Evidential late fusion}\\[-1pt]
+					\pro\ Focus in \textbf{AVs}\\[-1pt]
+					\con\ D2P
+				\end{tcolorbox}
+			};
+
+		\end{tikzpicture}%
+	}
+\end{frame}
+
+\begin{frame}[fragile]
+	\frametitle{Thesis main research directions}
+	\hspace{-0.2cm}
+	\centering
+	\scalebox{0.65}{
+		\begin{tikzpicture}[mindmap, concept color=lightgray, text=black, text=white]
+			\node[concept] (main) {\textbf{Evidential deep learning for AVs}}
+			[clockwise from=0]
+			child[concept color=level1] {
+				node[concept]  {\textbf{Evidential fusion of DNNs}}
+				[clockwise from=90]
+				child [grow=30] {
+					node[concept, font=\small, opacity=0.9] {}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+				}
+				child [grow=-60] {
+					node[concept, font=\small, opacity=0.9] {}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+				}
+			}
+			child[concept color=level5, grow=left] {
+				node[concept]  {\textbf{Evidential DNNs}}
+				[clockwise from=-120] % <--- shift starting angle a bit
+				child [grow=-170] {
+					node[concept, font=\small, opacity=0.9] {}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+				}
+				child [grow=-120]{
+					node[concept, font=\small, opacity=0.9] {}
+					child {node[concept, font=\tiny, opacity=0.8] 		{}}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+				}
+				child [grow=-60]{
+					node[concept, font=\small, opacity=0.9] {}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+					child {node[concept, font=\tiny, opacity=0.8] {}}
+				}
+			};
+		\end{tikzpicture}
+	}
+	\vspace{-0.20cm}
+	\hspace{-0.20cm}
+	\begin{center}
+		\begin{block}{\footnotesize{\textbf{Two research directions}}}
+			\begin{itemize}
+				\setlength\itemsep{0.05cm}
+				\item \footnotesize  \textbf{Evidential deep neural networks for autonomous vehicles}
+				\item \footnotesize  \textbf{Evidential fusion of deep neural networks for multi-class segmentation}
+				\item \footnotesize \textcolor{level1!10}{o}
+			\end{itemize}
+		\end{block}
+	\end{center}
+\end{frame}
+

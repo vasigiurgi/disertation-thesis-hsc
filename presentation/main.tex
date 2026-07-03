@@ -1,0 +1,474 @@
+\documentclass[aspectratio=1610,9pt]{beamer}
+\usetheme{Frankfurt}
+
+\makeatletter
+\providecommand\IfPDFManagementActiveTF[2]{#2} % default: "false" branch
+\providecommand\IfPDFManagementActiveT[1]{}    % do nothing
+\providecommand\IfPDFManagementActiveF[1]{#1}  % execute argument
+\makeatother
+
+% ============================================================
+%  THEME PALETTE  --  edit these to re-brand the whole deck
+% ============================================================
+% Five-step brand ramp, lightest (1) to darkest (5). level5 is
+% the primary colour (title bars, frame titles, block titles);
+% level1 is the lightest tint (block backgrounds, footline).
+\definecolor{level1}{RGB}{230,140,132}
+\definecolor{level2}{RGB}{216,95,88}
+\definecolor{level3}{RGB}{201,60,52}
+\definecolor{level4}{RGB}{183,28,22}
+\definecolor{level5}{RGB}{163,1,0}
+
+% Accent for highlights, citations and alert blocks.
+\definecolor{accent}{RGB}{218,55,0}
+
+% Near-white page background (also used as text on the dark headline).
+\definecolor{pageBg}{RGB}{250,250,250}
+
+\makeatletter
+
+\setbeamersize{mini frame size=.2cm, mini frame offset=-0.05cm}
+
+\defbeamertemplate{mini frame}{squares}{%
+	\faSquare
+}
+
+\defbeamertemplate{mini frame in current subsection}{squares}{%
+	\faSquare[regular]
+}
+
+\defbeamertemplate{mini frame in other subsection}{squares}{%
+	\faSquare[regular]
+}
+
+\defbeamertemplate{mini frame in current section}{squares}{%
+	\faSquare[regular]
+}
+
+\defbeamertemplate{mini frame in other section}{squares}{%
+	\faSquare[regular]
+}
+
+\setbeamertemplate{mini frame}[squares]
+\setbeamertemplate{mini frame in current subsection}[squares]
+\setbeamertemplate{mini frame in other subsection}[squares]
+\setbeamertemplate{mini frame in current section}[squares]
+\setbeamertemplate{mini frame in other section}[squares]
+
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{montserrat}
+
+\usepackage[
+style=authoryear,
+backend=biber,
+backref=true,
+backrefstyle=three,
+doi=true,
+url=false,
+sorting=none,
+hyperref=true,
+maxnames=2,     % show at most 2 authors
+minnames=1      % then use “et al.” after that
+]{biblatex}
+\addbibresource{ref.bib}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{csquotes}          % required by biblatex
+\usepackage[parfill]{parskip}
+\usepackage{graphicx}
+\usepackage{fontawesome5}      % \faSquare, \faBook, ... icons
+
+\usepackage{tikz}
+\usetikzlibrary{
+	positioning,
+	arrows.meta,
+	fit,
+	calc,
+	mindmap
+}
+
+% Background wrapper used to tint grouped columns in diagrams.
+\tikzset{
+	groupBG/.style={draw=none, rounded corners=4pt, fill opacity=0.08},
+}
+
+\usepackage[many]{tcolorbox}
+\usepackage{eso-pic}
+
+\newtcolorbox{bbox}{
+	colback=level1!10,
+	colframe=level5,
+	boxrule=0.5pt,
+	fontupper=\small,
+	left=0.7mm,
+	right=0.7mm,
+	top=0.2mm,
+	bottom=0.2mm,
+	arc=2pt,
+	outer arc=2pt
+}
+
+% Green plus / red minus markers for pro-con lists.
+\newcommand{\pro}{\textcolor{green!60!black}{\textbf{+}}}
+\newcommand{\con}{\textcolor{red!70!black}{\textbf{--}}}
+
+% Light rounded info card used on the timeline slides.
+\tcbset{
+	cardbox/.style={
+		enhanced,
+		boxrule=0.6pt,
+		arc=2.5pt,
+		left=2mm,right=2mm,top=1.2mm,bottom=1.2mm,
+		colback=level3!10,
+		colframe=level3!60,
+	}
+}
+
+% Inline author-year citation marker, e.g. \customcite{key} -> [Author, year].
+\newcommand{\customcite}[1]{%
+	{\scriptsize\textcolor{accent}{[\citeauthor*{#1}, \citeyear{#1}]}}%
+}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{caption}[numbered]
+\renewcommand{\figurename}{Fig.}
+
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{footnote}{size=\tiny}
+
+\setbeamertemplate{frametitle}{
+	\vskip-0.3ex
+	\begin{beamercolorbox}[
+		wd=\paperwidth,
+		ht=2.5ex,
+		dp=1.5ex,
+		shadow=false
+		]{frametitle}
+		\hspace*{1ex}\insertframetitle
+	\end{beamercolorbox}
+}
+
+\setbeamertemplate{headline}{
+	\begin{beamercolorbox}[
+		wd=\paperwidth,
+		ht=3.2ex,
+		dp=3.4ex,
+		shadow=false
+		]{section in head/foot}
+		\bfseries\insertnavigation{\paperwidth}
+	\end{beamercolorbox}
+}
+
+\setbeamertemplate{enumerate item}{\arabic{enumi}.}
+\setbeamertemplate{enumerate subitem}{\alph{enumii}.}
+\setbeamertemplate{enumerate subsubitem}{\roman{enumiii}.}
+
+\setbeamertemplate{itemize item}{\tiny\raise0.5pt\hbox{$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\tiny\raise0.3pt\hbox{$\triangleright$}}
+\setbeamertemplate{itemize subsubitem}{\tiny\raise0.2pt\hbox{$\bullet$}}
+
+\setlength{\itemsep}{0.8pt}
+\setlength{\parskip}{1pt}
+\setlength{\parsep}{0pt}
+
+\setlength{\leftmargini}{10pt}
+\setlength{\leftmarginii}{8pt}
+\setlength{\leftmarginiii}{6pt}
+
+\makeatletter
+
+\setbeamercolor{block title alerted}{%
+	parent=normal text,
+	bg=accent,
+	fg=white,
+}
+\setbeamercolor{block body alerted}{%
+	parent=normal text,
+	bg=level1!10,
+	fg=black,
+}
+
+\setbeamercolor{block title example}{%
+	parent=normal text,
+	bg=level2,
+	fg=white,
+}
+\setbeamercolor{block body example}{%
+	parent=normal text,
+	bg=level1!10,
+	fg=black,
+}
+
+\setbeamercolor{block title}{%
+	parent=normal text,
+	bg=level5,
+	fg=white,
+}
+\setbeamercolor{block body}{%
+	parent=normal text,
+	bg=level1!10,
+	fg=black,
+}
+
+\setbeamertemplate{block begin}{%
+	\par\vskip\smallskipamount%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex
+		]{block title}%
+		\usebeamerfont*{block title}\insertblocktitle%
+	\end{beamercolorbox}%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex,
+		vmode
+		]{block body}%
+		\usebeamerfont{block body}%
+	}
+
+	\setbeamertemplate{block end}{%
+	\end{beamercolorbox}%
+	\vskip\smallskipamount%
+}
+
+\setbeamertemplate{block alerted begin}{%
+	\par\vskip\smallskipamount%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex
+		]{block title alerted}%
+		\usebeamerfont*{block title alerted}\insertblocktitle%
+	\end{beamercolorbox}%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex,
+		vmode
+		]{block body alerted}%
+		\usebeamerfont{block body alerted}%
+	}
+
+	\setbeamertemplate{block alerted end}{%
+	\end{beamercolorbox}%
+	\vskip\smallskipamount%
+}
+
+\setbeamertemplate{block example begin}{%
+	\par\vskip\smallskipamount%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex
+		]{block title example}%
+		\usebeamerfont*{block title example}\insertblocktitle%
+	\end{beamercolorbox}%
+	\begin{beamercolorbox}[
+		rounded=false,
+		shadow=false,
+		colsep*=.75ex,
+		vmode
+		]{block body example}%
+		\usebeamerfont{block body example}%
+	}
+
+	\setbeamertemplate{block example end}{%
+	\end{beamercolorbox}%
+	\vskip\smallskipamount%
+}
+
+\makeatother
+
+\setbeamercolor{section in head/foot}{bg=black, fg=pageBg}
+\setbeamercolor{subsection in head/foot}{bg=black, fg=pageBg}
+
+\setbeamercolor{frametitle}{bg=level5, fg=white}
+
+% Drive beamer's default "structure" colour (mini-frame squares, title rule,
+% ...) from the brand red so no residual theme blue is left.
+\setbeamercolor{structure}{fg=level5}
+
+\setbeamercolor{background canvas}{bg=pageBg}
+\setbeamercolor{normal text}{fg=black}
+
+\setbeamercolor{footlinecolor}{bg=level1!20, fg=black}
+
+\setbeamertemplate{footline}{%
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.45\paperwidth,ht=2.5ex,dp=1ex,center]{footlinecolor}%
+			PhD Defence - EDNN for Autonomous Vehicles
+		\end{beamercolorbox}%
+		{\color{white}\vrule width 1pt height 2.5ex}%
+		\begin{beamercolorbox}[wd=.45\paperwidth,ht=2.5ex,dp=1ex,center]{footlinecolor}%
+			\c{S}tefan Cristian HAN\c{T}IG, UTCN -- AC
+		\end{beamercolorbox}%
+		{\color{white}\vrule width 1pt height 2.5ex}%
+		\begin{beamercolorbox}[wd=.1\paperwidth,ht=2.5ex,dp=1ex,center]{footlinecolor}%
+\insertframenumber/\inserttotalframenumber
+		\end{beamercolorbox}%
+	}%
+	\vskip0pt%
+}
+
+\setbeamertemplate{section in toc}{%
+	\vspace{0.15cm}
+	{\bfseries\textcolor{level5}{\inserttocsection}}
+	\par
+}
+
+\setbeamertemplate{subsection in toc}{%
+	\hspace{1.2cm}
+	{\small\textcolor{level5!70}{\inserttocsubsection}}
+	\par
+}
+
+\DeclareFieldFormat{doi}{%
+	\textcolor{level1}{\href{https://doi.org/#1}{doi: #1}}%
+}
+
+\DeclareFieldFormat{pageref}{%
+	\textcolor{level1}{#1}%
+}
+
+\AtBeginBibliography{%
+	\tiny
+	\color{accent}
+}
+
+\renewbibmacro*{labelname}{%
+	\printnames[color=accent]{labelname}%
+}
+
+\DefineBibliographyStrings{english}{
+	backrefpage  = {pg.},
+	backrefpages = {pgs.}
+}
+
+\hypersetup{
+	linkcolor=level5,
+	citecolor=accent,
+	urlcolor=level1,
+	backref=true
+}
+
+\setbeamercolor{title}{fg=white,bg=level5}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{date}{fg=white}
+
+\title{\textbf{Evidential deep neural networks:\\application in semantic analysis for autonomous vehicles}}
+\subtitle{MsC Defence, July 13, 2026}
+\author{\footnotesize{Presented by}\\\large{\textbf{ \c{S}tefan Cristian HAN\c{T}IG }}}
+\date{}
+
+\newcommand\AtPagemyUpperLeft[1]{\AtPageLowerLeft{%
+		\put(\LenToUnit{0.95\paperwidth},\LenToUnit{0.88\paperheight}){#1}}}
+\AddToShipoutPictureFG{
+	\AtPagemyUpperLeft{{\includegraphics[width=.5cm,keepaspectratio]{images/logos/utcn-logo.png}}}
+}%
+
+\addtobeamertemplate{title page}{}{%
+	\pgftext[at=\pgfpoint{.16\paperwidth}{-.69\paperheight},left,base]{%
+		\tiny \textit{Jury Committee:}%
+	}
+
+	\pgftext[at=\pgfpoint{.16\paperwidth}{-.725\paperheight},left,base]{%
+		\scriptsize Reviewers: \textbf{FirstName LASTNAME}%
+	}
+
+	\pgftext[at=\pgfpoint{.16\paperwidth}{-.775\paperheight},left,base]{%
+		\scriptsize Examiners: \textbf{FirstName LASTNAME}%
+	}
+
+	\pgftext[at=\pgfpoint{.16\paperwidth}{-.825\paperheight},left,base]{%
+		\scriptsize Special Invitee: \textbf{FirstName LASTNAME}%
+	}
+
+	\pgftext[at=\pgfpoint{.16\paperwidth}{-.885\paperheight},left,base]{%
+		\scriptsize Supervisors: \textbf{FirstName LASTNAME}%
+	}
+}
+
+\begin{document}
+
+	\begin{frame}[plain, noframenumbering]
+
+			{\usebeamerfont{title}\LARGE\inserttitle\par}
+			\vspace{0.4cm}
+			{\usebeamerfont{subtitle}\large\insertsubtitle\par}
+
+			\vspace{0.4cm}
+			{\color{structure.fg}\rule{\linewidth}{3pt}}
+			\vspace{0.2cm}
+
+			{\usebeamerfont{author}\insertauthor\par}
+			\vspace{0.2cm}
+			{\usebeamerfont{institute}\insertinstitute\par}
+			\vspace{0.4cm}
+			{\usebeamerfont{date}\insertdate\par}
+
+			\vspace{0.2cm}
+			\begin{flushleft}
+				\textcolor{black}{\tiny Jury Committee:}\\
+				\textcolor{black}{\scriptsize Reviewers: \textbf{FirstName LASTNAME}}\\
+				\textcolor{black}{\scriptsize Examiners: \textbf{FirstName LASTNAME}}\\
+				\textcolor{black}{\scriptsize Special Invitee: \textbf{FirstName LASTNAME}}\\
+				\textcolor{black}{\scriptsize Supervisors: \textbf{Florin ONIGA}}\\
+				\textcolor{black}{\scriptsize Thesis director: \textbf{FirstName LASTNAME}}
+			\end{flushleft}
+
+			\vfill
+			\begin{center}
+				\includegraphics[width=2.2cm,keepaspectratio]{images/logos/utcn.png}
+			\end{center}
+		\end{frame}
+
+	\setcounter{framenumber}{1}
+
+	\input{chapters/01_introduction}
+	\input{chapters/02_background}
+	\input{chapters/03_chapter_3}
+	\input{chapters/04_chapter_4}
+	\input{chapters/05_conclusions}
+
+\begin{frame}[plain]
+
+	\begin{center}
+		\Large {THANK YOU FOR YOUR ATTENTION!}
+		\end{center}
+	\vspace{1cm}
+	{\usebeamerfont{title}\LARGE\inserttitle\par}
+	\vspace{0.4cm}
+	{\usebeamerfont{subtitle}\large\insertsubtitle\par}
+
+	\vspace{0.4cm}
+	{\color{structure.fg}\rule{\linewidth}{3pt}}
+	\vspace{0.2cm}
+
+	{\usebeamerfont{author}\insertauthor\par}
+	\vspace{0.2cm}
+	{\usebeamerfont{institute}\insertinstitute\par}
+	\vspace{0.4cm}
+	{\usebeamerfont{date}\insertdate\par}
+
+	\textbf{Assessements}\\[0.8em]
+
+	 \textbf{\textcolor{accent}{\faBook}} \ \textbf{1} Kaggle Competition \\[0.6em]
+	%  \textbf{\textcolor{accent}{\faBookOpen}} \textbf{1} book chapter contribution (DSmT Book Vol. 5, 2023) \\[0.6em]
+	%  \textbf{\textcolor{accent}{\faMicrophone}} \ \textbf{8} conferences (\textbf{5} international, \textbf{3} national) \\[0.6em]
+
+	\vfill
+	\centering
+\end{frame}
+
+\end{document}

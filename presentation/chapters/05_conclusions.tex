@@ -1,0 +1,116 @@
+\section{Future challenges}
+
+\begin{frame}[fragile]
+	\frametitle{General conclusions}
+	\hspace{-0.2cm}
+	\centering
+	\scalebox{0.65}{
+
+			\begin{tikzpicture}[mindmap, concept color=lightgray, text=white]
+			\node[concept] (main) {\textbf{Evidential deep learning for AVs}}
+			[clockwise from=0]
+			child[concept color=level1, grow=right] {
+				node[concept]  {\textbf{\small Evidential fusion of DNNs}}
+				[clockwise from=90]
+				child [grow=30] {
+					node[concept, font=\small] {In-\\ference-based}
+					child {node[concept, font=\tiny] {PCR6$^+$}}
+					child {node[concept, font=\tiny] {Shannon entropy}}
+				}
+				child [grow=-60] {
+					node[concept, font=\small] {Dis-\\counted fusion}
+					child {node[concept, font=\tiny] {Dempster-Shafer}}
+					child {node[concept, font=\tiny] {Reliability}}
+				}
+			}
+			child[concept color=level5, grow=left, opacity=0.95] {
+				node[concept, opacity=0.95]  {\textbf{\small Evidential DNNs}}
+				[clockwise from=-90]
+				child [grow=-170, opacity=0.95] {
+					node[concept, font=\small, opacity=0.95] {Road detection}
+					child {node[concept, font=\tiny, opacity=0.95] {Distance to prototypes}}
+					child {node[concept, font=\tiny, opacity=0.95] {BBA fusion}}
+				}
+				child [grow=-120, opacity=0.95]{
+					node[concept, font=\small, opacity=0.95] {Conflict rectification}
+					child {node[concept, font=\tiny, opacity=0.95] {$\delta$-parameter}}
+					child {node[concept, font=\tiny, opacity=0.95] {Decision-making}}
+				}
+				child [grow=-60, opacity=0.95]{
+					node[concept, font=\small, opacity=0.95] {Multi-class\\segmen-tation}
+					child {node[concept, font=\tiny, opacity=0.95] {Decision-making}}
+					child {node[concept, font=\tiny, opacity=0.95] {Un-\\certainty}}
+				}
+			};
+		\end{tikzpicture}
+	}
+	\vspace{-0.20cm}
+	\hspace{-0.20cm}
+	\begin{center}
+		\begin{block}{\footnotesize{\textbf{Research directions and their contributions}}}
+			\begin{itemize}
+				\setlength\itemsep{0.05cm}
+				\item \footnotesize  \textbf{Evidential deep neural networks for autonomous vehicles}
+				\item \footnotesize  \textbf{Evidential fusion of deep neural networks for multi-class segmentation}
+				\item \footnotesize \textcolor{level1!10}{o}
+			\end{itemize}
+		\end{block}
+	\end{center}
+\end{frame}
+
+\begin{frame}[fragile]
+	\frametitle{Future challenges}
+	\hspace{-0.2cm}
+	\centering
+	\scalebox{0.65}{
+		\begin{tikzpicture}[mindmap, concept color=lightgray, text=white]
+			\node[concept] (main) {\textbf{Future perspectives}}
+			[clockwise from=0]
+			child[concept color=accent!50, text=white] {
+				node[concept]  {\textbf{Validation real-world}}
+				[clockwise from=90]
+				child [grow=30] {
+					node[concept, font=\small, opacity=0.9] {Computation}
+					child {node[concept, font=\tiny, opacity=0.8] {EDNN in RT}}
+					child {node[concept, font=\tiny, opacity=0.8] {ROS}}
+				}
+				child [grow=-60] {
+					node[concept, font=\small, opacity=0.9] {Robustness}
+					child {node[concept, font=\tiny, opacity=0.8] {Datasets}}
+					child {node[concept, font=\tiny, opacity=0.8] {Env.\\conditions}}
+				}
+			}
+			  child[concept color=accent, grow=left] {
+				node[concept, text=white] {\textbf{Fusion \& \\ EDNN}}
+				[clockwise from=-120]
+				child[grow=-170] {
+					node[concept, font=\small, opacity=0.9] {Mass combination}
+					child { node[concept, font=\tiny, opacity=0.8] {Consistency} }
+					child { node[concept, font=\tiny, opacity=0.8] {Conflict-aware} }
+				}
+				child[grow=-120] {
+					node[concept, font=\small, opacity=0.9] {Fusion}
+					child { node[concept, font=\tiny, opacity=0.8] {Adaptive} }
+					child { node[concept, font=\tiny, opacity=0.8] {Hybrid} }
+				}
+				child[grow=-60] {
+					node[concept, font=\small, opacity=0.9] {Multi}
+					child { node[concept, font=\tiny, opacity=0.8] {Class} }
+					child { node[concept, font=\tiny, opacity=0.8] {Sensors} }
+				}
+			};
+		\end{tikzpicture}
+	}
+	\vspace{-0.20cm}
+	\hspace{-0.20cm}
+	\begin{center}
+		\begin{alertblock}{\footnotesize{\textbf{Perspectives}}}
+			\begin{itemize}
+				\setlength\itemsep{0.05cm}
+				\item \footnotesize \textbf{EDNN:} BBA (consistency, conflict-aware), fusion (hybrid, adaptive), multi-sensors (radar) or multi-class
+				\item \footnotesize\textbf{Real-time world:} computation (EDNN in RT, ROS), robustness (datasets, environmental conditions)
+				\item \footnotesize \textcolor{level1!10}{o}
+			\end{itemize}
+		\end{alertblock}
+	\end{center}
+\end{frame}

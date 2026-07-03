@@ -1,0 +1,181 @@
+\section{Chapter 3}
+
+\begin{frame}[fragile]
+	\frametitle{Evidential deep neural networks for autonomous vehicles}
+	\hspace{-0.2cm}
+	\centering
+	\scalebox{0.65}{
+		\begin{tikzpicture}[mindmap, concept color=lightgray, text=black, text=white]
+			\node[concept] (main) {\textbf{Evidential deep learning for AVs}}
+			[clockwise from=0]
+			child[concept color=gray!40, grow=right, opacity=0.4] {
+				node[concept, opacity=0.4]  {\textbf{\small Evidential fusion of DNNs}}
+				[clockwise from=90]
+				child [grow=30] {
+					node[concept, font=\small] {In-\\ference-based}
+					child {node[concept, font=\tiny, opacity=0.4] {PCR6$^+$}}
+					child {node[concept, font=\tiny, opacity=0.4] {Shannon entropy}}
+				}
+				child [grow=-60] {
+					node[concept, font=\small, opacity=0.4] {Dis-\\counted fusion}
+					child {node[concept, font=\tiny, opacity=0.4] {Dempster-Shafer}}
+					child {node[concept, font=\tiny, opacity=0.4] {Reliability}}
+				}
+			}
+			child[concept color=level5, grow=left] {
+				node[concept]  {\textbf{\small Evidential DNNs}}
+				[clockwise from=-120] % <--- shift starting angle a bit
+				child [grow=-170] {
+					node[concept, font=\small] {Evidential formulation}
+					child {node[concept, font=\tiny] {Distance to prototypes}}
+					child {node[concept, font=\tiny] {BBA fusion}}
+				}
+				child [grow=-120]{
+					node[concept, font=\small] {Conflict rectification}
+					child {node[concept, font=\tiny] 		{$\delta$ rectification}}
+					child {node[concept, font=\tiny] {Decision-making}}
+				}
+				child [grow=-60]{
+					node[concept, font=\small] {Multi-class\\segmen-tation}
+					child {node[concept, font=\tiny] {Decision-making}}
+					child {node[concept, font=\tiny] {Un-\\certainty}}
+				}
+				};
+				\end{tikzpicture}
+	}
+	\vspace{-0.20cm}
+	\hspace{-0.20cm}
+	\begin{center}
+		\begin{block}{\footnotesize{\textbf{First research directions}}}
+			\begin{itemize}
+				\setlength\itemsep{0.05cm}
+
+				\item \footnotesize \textbf{LiDAR-camera fusion based on evidential formalism}
+				\item \footnotesize \textbf{Conflict management in distance to prototypes and decision-making}
+				\item \footnotesize \textbf{Extension to multi-class segmentation: uncertainty and quality indicators}
+			\end{itemize}
+		\end{block}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{EDNN: where is fusion happening?}
+	\scriptsize
+	\begin{figure}[t]
+		\centering
+		\begin{tikzpicture}[
+			font=\small,
+			arrow/.style={-Latex, thick=0.9pt},  % thinner arrows
+			block/.style={draw, rectangle, minimum height=7mm, align=center},
+			small/.style={block, minimum width=1.5cm},
+			arch/.style={block, minimum width=3.5cm},
+			fuse/.style={draw, rectangle, rounded corners=1.5pt, inner sep=2pt, align=center},
+			group/.style={draw, rounded corners=4pt, inner sep=5pt}
+			]
+			\pgfmathsetmacro{\layeropacity}{0.9}
+
+			\node[small] (inA) at (-5mm, 0) {Input A};
+
+			\node[arch, right=10mm of inA] (archA) {};
+			\node at (archA.center) {
+				\begin{tikzpicture}[scale=0.4]
+					\draw[fill=level5, opacity=\layeropacity] (0,0)   rectangle (0.4,1.5);
+					\draw[fill=gray!50, opacity=\layeropacity] (0.6,0) rectangle (1,1.5);
+					\draw[fill=level5, opacity=\layeropacity] (1.2,0) rectangle (1.6,1.2);
+					\draw[fill=gray!50, opacity=\layeropacity] (1.8,0) rectangle (2.2,1.2);
+					\draw[fill=level3, opacity=\layeropacity] (2.8,0) rectangle (3.2,0.8);
+					\draw[fill=level3, opacity=\layeropacity] (3.4,0) rectangle (3.8,0.8);
+					\draw[fill=level5, opacity=\layeropacity] (4.4,0) rectangle (4.8,1.2);
+					\draw[fill=gray!50, opacity=\layeropacity] (5,0)   rectangle (5.4,1.2);
+					\draw[fill=level5, opacity=\layeropacity] (5.6,0) rectangle (6,1.5);
+					\draw[fill=gray!50, opacity=\layeropacity] (6.2,0) rectangle (6.6,1.5);
+				\end{tikzpicture}
+			};
+			\node[small, right=10mm of archA] (outA) {Output A};
+
+			\draw[arrow] (inA) -- (archA);
+			\draw[arrow] (archA) -- (outA);
+
+			\node[small, below=30mm of inA] (inB) {Input B};
+
+			\node[arch, right=10mm of inB] (archB) {};
+			\node at (archB.center) {
+				\begin{tikzpicture}[scale=0.4]
+					\draw[fill=level5, opacity=\layeropacity] (0,0)   rectangle (0.4,1.5);
+					\draw[fill=gray!50, opacity=\layeropacity] (0.6,0) rectangle (1,1.5);
+					\draw[fill=level5, opacity=\layeropacity] (1.2,0) rectangle (1.6,1.2);
+					\draw[fill=gray!50, opacity=\layeropacity] (1.8,0) rectangle (2.2,1.2);
+					\draw[fill=level3, opacity=\layeropacity] (2.8,0) rectangle (3.2,0.8);
+					\draw[fill=level3, opacity=\layeropacity] (3.4,0) rectangle (3.8,0.8);
+					\draw[fill=level5, opacity=\layeropacity] (4.4,0) rectangle (4.8,1.2);
+					\draw[fill=gray!50, opacity=\layeropacity] (5,0)   rectangle (5.4,1.2);
+					\draw[fill=level5, opacity=\layeropacity] (5.6,0) rectangle (6,1.5);
+					\draw[fill=gray!50, opacity=\layeropacity] (6.2,0) rectangle (6.6,1.5);
+				\end{tikzpicture}
+			};
+
+			\node[small, right=10mm of archB] (outB) {Output B};
+
+			\draw[arrow] (inB) -- (archB);
+			\draw[arrow] (archB) -- (outB);
+
+			\node[fuse] (early) at ($(inA)!0.5!(inB) + (0, 0)$) {Early\\\scriptsize Fusion};
+			\draw[arrow] (inA.south) -- (early.north);
+			\draw[arrow] (inB.north) -- (early.south);
+
+			\node[fuse, font=\footnotesize\bfseries, draw=accent, text=white, very thick, fill=accent!80]
+			(cross) at ($(archA)!0.5!(archB)$)
+			{Cross\\\scriptsize Fusion};
+			\draw[arrow] (archA.south) -- (cross.north);
+			\draw[arrow] (archB.north) -- (cross.south);
+
+			\node[fuse, font=\footnotesize\bfseries, draw=accent, text=white, very thick, fill=accent!80]
+			(dec) at ($(outA)!0.5!(outB)$)
+			{Evidential\\\scriptsize Fusion (D2P)};
+			\draw[arrow] (outA.south) -- (dec.north);
+			\draw[arrow] (outB.north) -- (dec.south);
+
+			\node[font=\scriptsize, text=accent, align=center]
+			at ($(cross)!0.5!(dec) + (0,0)$)
+			{\textbf{UniDecoder}\\[0.2pt]\textbf{prototype}\\[0.2pt]\textbf{fusion}};
+
+			\node[fuse, right=5mm of dec, minimum width=2.2cm] (late) {Late\\\scriptsize Fusion};
+
+			\node[small, right=5mm of late] (task) {}; % keep node geometry
+			\node[anchor=south, font=\scriptsize\bfseries] at (task.north) {Road detection};
+
+			\node at (task.center) {\textcolor{level5}{\scalebox{2.2}{\faCarSide}}};
+
+			\draw[arrow] (outA.east) -| (late.north);
+			\draw[arrow] (outB.east) -| (late.south);
+			\draw[arrow] (late.east) -- (task.west);
+
+			\node[group, fit=(inA)(archA)(outA), label={[anchor=north west, font=\tiny]north west:}] {};
+			\node[group, fit=(early)(cross)(dec) (late), label={[anchor=north west, font=\tiny]north west:}] {};
+			\node[group, fit=(inB)(archB)(outB), label={[anchor=north west, font=\tiny]north west:}] {};
+
+			\node[groupBG, fill=level5,
+			fit=(inA)(archA)(outA)] (gTop) {};
+			\node[groupBG, fill=accent,
+			fit=(early)(cross)(dec)(late)] (gMid) {};
+			\node[groupBG, fill=level5,
+			fit=(inB)(archB)(outB)] (gBot) {};
+
+			\node[anchor=east, font=\scriptsize\bfseries, text=level5]
+			at ([xshift=-2mm]gTop.west) {Source\(\ _1\)};
+			\node[anchor=east, font=\scriptsize\bfseries, text=accent]
+			at ([xshift=-6mm]gMid.west) {Fusion};
+			\node[anchor=east, font=\scriptsize\bfseries, text=level5]
+			at ([xshift=-2mm]gBot.west) {Source\(\ _2\)};
+
+		\end{tikzpicture}
+	\end{figure}
+
+	\vspace{1cm}
+
+	\begin{bbox}
+		\textcolor{level5}{\textbf{Road detection} $\rightarrow$ KITTI road dataset, 2 classes: \textbf{Road:}  $R$,
+				\textbf{Not-Road:}  $(\bar{R})$}
+	\end{bbox}
+
+\end{frame}
