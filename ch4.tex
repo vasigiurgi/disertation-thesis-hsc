@@ -568,7 +568,11 @@ este construit (folosind perechile rezultate 'in urma verific'arii geometrice), 
 setul de date exist'a mai multe scene, topografia acestuia va prezenta mai multe \tit{clustere}.
 Aceast'a separare pe clustere a setului de date este dat'a de faptul c'a verificarea geometric'a
 'intre dou'a imagini ce nu apar'tin aceleia'si scene nu va fi una stabil'a, nefiind sus'tinut'a
-de num'arul necesar de \tit{inliers} (deoarece se folose'ste metoda \tit{RANSAC}). Acest procedeu
+de num'arul necesar de \tit{inliers} (deoarece se folose'ste metoda
+  \tit{RANSAC}\footnote{RANSAC((RANdom SAmple Consensus) ) este un algoritm iterativ care estimează un model dintr-un
+    set de date cu valori aberante, alegând aleatoriu subseturi mici de puncte, ajustând un
+    model pe fiecare subset și păstrându-l pe cel cu cel mai mare număr de puncte
+compatibile}). Acest procedeu
 de separare 'in clustere poate s'a fie ob'tinut prin mai multe mijloace; aceste detalii
 vor fi prezentate 'in
 capitolul \ref{ch5}.
@@ -602,7 +606,8 @@ dens'a fiind omis'a.
 
 Av\ia nd un punct din prima imagine $I^{i}_{x_i, y_i}$ potrivit cu un punct
 din a doua imagine $I^{j}_{x_j, y_j}$. Acela'si punct din a doua imagine $I^{j}_{x_j, y_j}$
-fiind potrivit cu un punct din a treia imagine $I^{k}_{x_k, y_k}$. Av\ia nd aceste potriviri, folosind
+fiind potrivit cu un punct din a treia imagine $I^{k}_{x_k, y_k}$. Av\ia nd aceste
+potriviri, folosind
 tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{x_i, y_i}$ se poate
 potrivi cu punctul din a treia imagine $I^{k}_{x_k, y_k}$.
 
@@ -676,7 +681,6 @@ nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a
   \caption{Transitivitate pe pereche de imagini cu textur'a minimalist'a}
   \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
 \end{figure}
-
 
 \begin{figure}[H]
   \centering

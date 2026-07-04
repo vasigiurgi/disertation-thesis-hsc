@@ -28,9 +28,16 @@ alte statistici captate 'in decursul dezvolt'arii acestui sistem.
 \label{ch5:results}
 
 \section{Acurate'tea reconstruc'tiilor}
+\subsection{Acurate'tea pe un set de date de test ascuns}
+\todo{Un graf rulat pe setul de test}
 
+\subsection{Acurate'tea pe fiecare subset de date de train}
+\todo{Un graf rulat pe setul de traind, discut\ia nd rezultatele aferente}
 \input{tables/ch5/scores.tex}
 \input{tables/ch5/reconstruction_timing.tex}
+
+\section{Compararea timpilor de procesare}
+\todo{Un graf pentru cazul rul'arii normale, tranzitivitate, two-step, tranzitivitate+two-step}
 
 \section{Reducerea timpului de procesare prin folosirea memoiz'arii}
 Folosirea detectoarelor dense prezint'a un avantaj important 'in ceea ce prive'ste densitatea
@@ -51,7 +58,8 @@ cea propus'a (aplicat'a 'intr-un singur pas).
 \subsection{Configura'tie experimental'a}
 Setul de date folosit pentru realizarea acestui experiment este cel din cadrul competi'tiei
 \tit{Image Matching Challenge 2025
-Ongoing}\footurl{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}.
+  Ongoing
+(IMC2025-ongoing)}\footurl{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}.
 Acest set de date este alc'atuit din 13 scene, fiecare dintre acestea av\ia nd un num'ar diferit
 de imagini. Pentru fiecare scen'a 'in parte, perechile de imagini sunt extrase 'in mod
 exhaustiv, f'ar'a a se 'tine cont de covizibilitate sau de similaritate. 'In cazul
@@ -189,11 +197,38 @@ din timpul total, fiind pu'tin 'inclinat c'atre acest din urm'a nivel, cel de ex
 (sampling), aceasta fiind cea care influen'teaz'a costul computa'tional.
 
 \section{Num'arul de perechi recuperate folosind transitivitatea}
+Un al doilea prodeceu de reducere a costului computa'tional este aplicarea tranzitivit'a'tii,
+astfel potrivirile pentru o anumit'a pereche fiind reciclate, potrivirea dens'a fiind
+omis'a, acest lucru aduc\ia nd un c\ia 'stig computa'tional. Deoarece potrivirile nefiind
+personalizate pentru o anumit'a pereche, acurate'tea punctelor este 'si la r\ia ndul el
+afectat'a, astfel impact\ia nd recostruc'tia final'a. 'In urm'atoarele subcapitole vor prezentate fi
+experimentele f'acute pentru a ilustra avantajele 'si dez avantajele folosirii pripriet'a'tii
+de tranzitivitate.
 
-\begin{figure}[h]
+\subsubsection{Configurare experiment}
+
+Setul de date folosit pentru realizarea acestui experiment este \tit{IMC2025-ongoing}: compus
+din 13 sub seturi de date.  Num'arul imaginilor ce altc'atuiesc difer'a de la un subset de date
+la altul. Acest artificiu de calculare a potrivirilor este aplicat la nivelul perechilor de imagini,
+as'adar acest experiment este executat pentru fiecare subset de date configurat s'a propune cel mult
+\todo{schimba s'a fie rulat pentru un set mai mare de perechi}\tbf{1000} de perechi. Scopul acestui
+experiment este oferi o prezentarea 'in cea ce prive'ste num'arul de potriviri reciclate
+'si impactul acestora 'in ceea ce prive'ste performa'tna 'si timpul de procesare. 'In
+\figg{\ref{fig:ch5:merged-vs-matched-stacked}} este prezentat'a 'intr-o manier'a vizual'a
+rezultatul experimentului. 
+
+'In \figg{\ref{fig:ch5:merged-vs-matched-stacked}} se pot observa diferen'te considerale 'intre 
+num'arul de perechi tranzitive 'si num'arul de perechi potrivite de la un set de date la
+altul. Se poate observa c'a anumite subseturi de date prezint'a similarit'a'ti c\ia nd vine vorba de
+diferent'a 'intre num'arul potrivirilor tranzitive 'si a celor potrivite:
+\begin{itemize}
+  \item 
+\end{itemize}
+
+\begin{figure}[H]
   \centering
 
-  \resizebox{0.95\textwidth}{!}{%
+  \resizebox{0.9\textwidth}{!}{%
     \begin{tikzpicture}
       \begin{axis}[
           ybar,                                   % plain grouped bars, NOT ybar stacked
@@ -214,14 +249,55 @@ din timpul total, fiind pu'tin 'inclinat c'atre acest din urm'a nivel, cel de ex
 
         % "Merged" drawn first as the taller background bar = Matched + Merged
         \addplot [fill=red!60, bar shift=4.5pt]
-        table [x expr=\coordindex, y expr=\thisrow{Matched}+\thisrow{Merged}] {assets/ch5/merged-vs-matche-pairs.csv};
+        table [x expr=\coordindex, y expr=\thisrow{Matched}+\thisrow{Merged}]
+        {assets/ch5/merged-vs-matche-pairs.csv};
 
         % Matched drawn on top, same position/width -> covers the bottom part,
         % leaving only the "Merged" portion visible above it
         \addplot [fill=blue!60, bar shift=4.5pt]
         table [x expr=\coordindex, y=Matched] {assets/ch5/merged-vs-matche-pairs.csv};
 
-      \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
+        \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
+      \end{axis}
+    \end{tikzpicture}
+  }
+  \caption{Perechi tranzitive versus perechi potrivit }
+  \label{fig:ch5:merged-vs-matched-stacked}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+
+  \resizebox{0.9\textwidth}{!}{%
+    \begin{tikzpicture}
+      \begin{axis}[
+          ybar,                                   % plain grouped bars, NOT ybar stacked
+          bar width=7pt,
+          width=\textwidth,
+          height=8cm,
+          xtick=data,
+          xticklabels from table={assets/ch5/merged-vs-matche-pairs.csv}{file},
+          x tick label style={rotate=45, anchor=east, font=\scriptsize},
+          ylabel={Count},
+          legend style={at={(0.5,1.18)}, anchor=north, legend columns=-1},
+          enlarge x limits=0.05,
+          ymin=0,
+        ]
+        % num_pairs: plain unstacked bar, shifted left
+        \addplot [fill=gray!40, bar shift=-6pt]
+        table [x expr=\coordindex, y=num_pairs] {assets/ch5/merged-vs-matche-pairs.csv};
+
+        % "Merged" drawn first as the taller background bar = Matched + Merged
+        \addplot [fill=red!60, bar shift=4.5pt]
+        table [x expr=\coordindex, y expr=\thisrow{Matched}+\thisrow{Merged}]
+        {assets/ch5/merged-vs-matche-pairs.csv};
+
+        % Matched drawn on top, same position/width -> covers the bottom part,
+        % leaving only the "Merged" portion visible above it
+        \addplot [fill=blue!60, bar shift=4.5pt]
+        table [x expr=\coordindex, y=Matched] {assets/ch5/merged-vs-matche-pairs.csv};
+
+        \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
       \end{axis}
     \end{tikzpicture}
   }
