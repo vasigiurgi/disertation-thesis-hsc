@@ -570,7 +570,8 @@ setul de date exist'a mai multe scene, topografia acestuia va prezenta mai multe
 Aceast'a separare pe clustere a setului de date este dat'a de faptul c'a verificarea geometric'a
 'intre dou'a imagini ce nu apar'tin aceleia'si scene nu va fi una stabil'a, nefiind sus'tinut'a
 de num'arul necesar de \tit{inliers} (deoarece se folose'ste metoda
-  \tit{RANSAC}\footnote{RANSAC((RANdom SAmple Consensus) ) este un algoritm iterativ care estimează un model dintr-un
+  \tit{RANSAC}\footnote{RANSAC((RANdom SAmple Consensus) ) este un algoritm iterativ care
+    estimează un model dintr-un
     set de date cu valori aberante, alegând aleatoriu subseturi mici de puncte, ajustând un
     model pe fiecare subset și păstrându-l pe cel cu cel mai mare număr de puncte
 compatibile}). Acest procedeu
@@ -598,28 +599,45 @@ modalit'a'ti de reducere a costului computa'tional.
 
 \subsection{Exploatarea tranzitivit'a'tii punctelor potrivite}
 
-Scopul modulelor de detectare este de a g'asi punctele saliente 'in fiecare imagine. Ambele tipuri
-de abord'ari fac acest lucru. Diferen'ta dintre aceste dou'a abord'ari este cantitatea de
-puncte detectate. Folosind detectarea 'in doi pa'si, num'arul de puncte g'asite este mai mic
-fa't'a de varianta dens'a. Av\ia nd un num'ar mai mare de puncte detectate ne permite s'a ne
-folosim de o rela'tie de tranzitivitate pentru a recicla punctele deja detectate, astfel detectarea
-dens'a fiind omis'a.
+Scopul modulelor de detectare ra'ra este de a g'asi punctele pronun'tate 'in fiecare
+imagine. C\ia nd vine vorba un module de detectare dens'a, punctele detectate nu sunt doare
+cele pronun'ta'te, ci toate punctele ce se pot reg'asi 'in covisibilitatea perechii de imaginii.
+Diferen'ta dintre aceste dou'a abord'ari este cantitatea de puncte detectate. Folosind
+detectarea 'in doi pa'si, num'arul de puncte g'asite este mai mic
+fa't'a de varianta dens'a. Constul detectoarelor dense este mai ridicat fa't'a de detectoarele
+rare, acest lucru 'ingreun\ia nd aplicarea acestor module 'in contexte de reconstruc'tie
+\tit{SfM}. A'sadar, pentru a reduce din constul computa'tional, natura dens'a al acestui detector
+se poate exploata pentru a refolosi punctele potrivite deja calculate, neffind nevoie de o nou'a
+execu'tie a modulului, Av\ia nd un num'ar mai mare de puncte detectate ne permite s'a ne
+folosim de o rela'tie de tranzitivitate pentru a recicla punctele deja detectate. De men'tionat
+faptul c'a aceast'a reciclare se poate folosi 'si 'in cazul detec'tiei punctelor rare, 'ins'a
+datorit'a faptului c'a num'arul de puncte detectate este mic, recuperarea prin
+tranzivitate poate s'a nu rezulte 'intr-un num'ar necesar pentru pentru verificarea
+geometriei epipolare. 'In continuare va fi prezentat procedeu de refolosirea a punctelor prin
+tranzivitate.
 
-Av\ia nd un punct din prima imagine $I^{i}_{x_i, y_i}$ potrivit cu un punct
-din a doua imagine $I^{j}_{x_j, y_j}$. Acela'si punct din a doua imagine $I^{j}_{x_j, y_j}$
-fiind potrivit cu un punct din a treia imagine $I^{k}_{x_k, y_k}$. Av\ia nd aceste
-potriviri, folosind
-tranzitivitate se poate spune c'a 'si punctul din prima imagine $I^{i}_{x_i, y_i}$ se poate
-potrivi cu punctul din a treia imagine $I^{k}_{x_k, y_k}$.
+Num'arul minim de imagini necesare pentru recuprarea punctelor tranzitive este de trei imagini.
+Av\ia nd urm'atoarele imagini $I^{i}, I^{j}$ 'si $I^{k}$:
 
-La fel ca 'si 'in cazul pasului de propunere de perechi, aceste puncte unite prin tranzitivitate
-vor fi supuse verific'arii geometrice, astfel minimiz\ia nd num'arul de \tit{false positive}.
+\begin{itemize}
+  \item Ca 'si intrare avem nevoie de potriviri 'intre dou'a perechi de imagini. Acest
+    lucru este dat de potrivirile 'intre punctele $ I^{i}_{x_i, y_i} $ 'si $ I^{j}_{x_j,
+    y_j} $, 'si 'intre
+    punctele $I^{j}_{x_j, y_j}$
+    'si $I^{k}_{x_k, y_k}$.
+  \item Dup'a cum se poate vedea, cele dou'a potriviri 'imp'art'a'sesc un punct comun, 'si anume
+    $I^{j}_{x_j, y_j}$
+  \item Odat'a g'asit'a o astfel de rela'tie, se poate spune c'a 'si punctele $
+    I^{i}_{x_i, y_i} $ 'si $I^{k}_{x_k, y_k}$ pot fi potrivite.
+  \item desigur, 'in realitate densitatea de puncte trebuie s'a fie semnificativ de mare
+    astfel 'inc'at
+    potrivirile validate s'a treac'a de un prag impus
+  \item O extensie al acestui procedeu poate consta 'in relaxarea regiunii: punctele de tranzi'tie
+    s'a nu fie nevoite s'a s'a potriveasc'a perfect, ci s'a cad'a 'in aceea'si regiune.
+  \item De men'tionat faptul c'a aceast'a tranzitivitate poate s'a fie extins'a 'si la
+    mai multe imagini
 
-Tranzitivitatea a fost prezentat'a pe un num'ar de trei imagini, 'ins'a aceast'a caracteristic'a
-se poate extinde pe mai multe imagini. Prin folosirea unei tranzitivit'a'ti extinse, costul
-de performan't'a ar putea fi redus, 'ins'a acest lucru ar induce o pierdere a acurate'tii.
-'In urm'atorul capitol, vor fi prezentate experimente 'si rezultatele acestora, evalu\ia
-nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a.
+\end{itemize}
 
 \begin{figure}[h]
   \centering
@@ -671,14 +689,14 @@ nd astfel aceast'a modificare adus'a modulului de detec'tie 'si potrivire dens'a
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.65\linewidth]{assets/ch4/transivity/three-way-transivity.png}
+  \includegraphics[width=0.45\linewidth]{assets/ch4/transivity/three-way-transivity.png}
   \caption{Transitivitate pe pereche de imagini cu textur'a complex'a}
   \label{fig:ch4:dense-maching-changes/transitivity-complex-texture}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.65\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
+  \includegraphics[width=0.55\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
   \caption{Transitivitate pe pereche de imagini cu textur'a minimalist'a}
   \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
 \end{figure}

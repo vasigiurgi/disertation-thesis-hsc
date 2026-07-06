@@ -107,26 +107,130 @@ lan'tului de puncte (\tit{tarck}) rezultat 'in urma construirii grafului de scen
 
 \subsection{Acurate'tea pe fiecare subset de date de train}
 
-'In faza de evaluare a
+'In faza de evaluarea sistemului pe setul de testare nu avem acces la subseturile
+constituente. A'sadar, 'in acest capitol va fi prezentat'a o privire de ansamblu asupra
+execut'arii sistemului pe setul de antrenare, 'in acest mod fiind posibil'a prezentarea
+diferentelor de scor 'intre diferite subseturi constituente. 'In tabelul
+\ref{tab:ch5:train-set-score} se pot observa rezultatele execu'tiei sistemului pe setul
+de antrenare. Cel mai bun scor este ob'tinut pe subsetul \tit{imc2023\_haiper}, diferen'ta
+fiind considerabil'a fa't'a de celelalte subseturi. Acest subset este constituit din scene
+exterioare (\tit{outdoor}), iar camerele fiind orientate c'atre object 'intr-o manier'a de
+semisfer'a: acest lucru fiind important deoarece toate camerele fiind aplasate la o distan't'a,
+asta 'insem\ia nd o covizibilitate ridicat'a 'intre imaginile constituente, rezult\ia nd.
+Un alt lucru 'important 'in cazul acestor scene este tipul de imagini constituente:
+imaginile constituente prezint'a texturi complexe, rezult\ia nd 'intr-un num'ar mai ridicat de
+puncte potrivite, ceea ce prezint'a un avantaj 'in cazul reconstruc'tiei. La fel de
+important'a este 'si scala scenei, aceasta fiind de c'a'tiva metri, evaluarea acestei
+scene nefiind a'sa strict'a ca 'si 'in cazul unor scene de scal'a mai mic'a. De men'tionat este
+'si faptul c'a subsetul de date con'tine 54 (conform tabelului
+\ref{tab:ch5:dataset-statistics}) de imagini, astfel 'influent\ia nd algoritmul de 'inregistrare
+a imaginilor, eroarea acumulativ'a nefiind propagat'a 'in acea'si m'asura ca 'si 'in cazul altor
+seturi de date mai mari. Desigur, si separabilitatea scenelor (3 conform tabelului
+\ref{tab:ch5:dataset-statistics}) constituent ajut'a la ob'tinerea unui scor mai ridicat, subsetul
+actual prezent\ia nd astfel de scene.
 
 \begin{table}[H]
+
   \centering
-  \resizebox{0.9\textwidth}{!}{%
-
-    \csvautotabular{assets/ch5/train-score.csv}
-  }
-  \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching Challenge 2025
-  Ongoing}}
-
+  \caption{Scorurile rezultate pe setul de antrenare}
   \label{tab:ch5:train-set-score}
+  \resizebox{0.75\textwidth}{!}{%
+    \begin{tabular}{l S[table-format=2.2]}
+      \toprule
+      {Nume subset de date} & {scor} \\
+      \midrule
+      \csvreader[
+        head to column names,
+        late after line=\\\hline
+      ]{assets/ch5/train-score.csv}{}
+      {\csvcoli & \csvcolii}
+    \end{tabular}
+  }
 \end{table}
-% \input{tables/ch5/scores.tex}
-% \input{tables/ch5/reconstruction_timing.tex}
+
+O alt'a categorie de subseturi este format din \tit{amy\_gardens} 'si \tit{fbk_vineyard}. Dup'a cum
+se poate vedea 'si 'in tabel, acest dou'a scene prezint'a un scor similar. Aceste dou'a subseturi
+prezint'a scene similare: embele scene sunt constituite din imagini cu texturi
+repetabile, iar mi'scare camerei este 'in preponderent'a o transla'tie orizontal'a.
+O posibil'a explica'tie pentru diferent'a de scor fa't'a de \tit{imc2023\_haiper} poate s'a
+fie dat'a de faptul c'a aceste imagini prezint'a texturi similare, astfel potrivirea punctelor fiind
+'ingreunat'a. Subsetul \tit{stairs} prezint'a anumite particularit'a'ti similare cu seturile
+descrise anterior: imaginile constituente neav\ia nd texturi complexe, cele dou'a
+scene reprezent\ia nd o scar'a. Datorit'a faptului c'a imaginile fiind similare, separarea scenelor
+devine provocare, rezult\ia nd 'in 'intrep'antruderea 'in aceste scene, imaginile fiind
+'inregistrate 'in reconstrc'tii gre'site.
+
+'In cazul seturilor de date unde se rag'asesc monumente, metricile rezultate prezint'a diferen'te
+'intre ele. Un lucru ce ar putea explica acest fenom poate s'a fie dat de scala ridicat'a
+al acestor scene, ceea ce face ca o 'inregistrare gre'si al unei imagini s'a impacteze
+punctele reconstruite 'intr-o m'asur'a ridicat'a. Subsetul \tit{ETs} este diferit'a fa't'a
+de cele prezentate. Acest set de date este unul de o scal'a sc\ia nzut'a, astfel reconstruc'tia
+fiind sanc'tionat'a 'in cazul 'in care apar erori, evaluarea acestei scene folosind praguri mai
+stricte pentru calcularea metricii de scor.
+
+Dup'a cum se poate vedea, ce mai bun'a metric'a ob'tinut'a este 'in cazul unui set de date
+cur'a'tat, celelalte seturi de date fiind de o complexitate mai ridicat'a. 'In urma
+descrierii evalu'arii trecute se poate observa c'a sistemul curent de reconstruc'tie prezint'a
+limit'a vizibile 'in cazul 'in care acesta este aplicat 'intr-un context mai complex.
 
 \section{Compararea timpilor de procesare}
-\todo{Un graf pentru cazul rul'arii normale, tranzitivitate, two-step, tranzitivitate+two-step}
+O alt'a direc'tie de experimentare 'si cerecetarea a fost cea a performan'tiei computa'tionale.
+'In cadrul acestei lucr'ari au fost prezentate dou'a modalit'a'ti de reducere a costului
+computa'tional:
+\begin{enumerate}
+  \item Rearanjarea unei arhitecturi de detec'tie 'si potrivire dens'a
+  \item Folosirea caracteristicii de tranzitivitate pentru a refolosi punctele detectate
+    'si potrivite.
+\end{enumerate}
 
-\input{tables/ch5/reconstruction_timing.tex}
+\input{tables/ch5/full-half.tex}
+
+A'sa dar 'in acest capitol va fi prezentat'a o compara'tie 'intre patru tipuri de configur'ari
+\begin{enumerate}
+  \item Detec'tia 'si potrivirea executat'a 'intr-un singur pas folosind modelul
+    \tit{mast3r} - prima coloan'a din tabelul \ref{tab:data}
+  \item Detec'tia 'si potrivirea executat'a 'intr-un singur pas folosind modelul \tit{mast3r} plus
+    folosirea tranzitivit'a'tii - a doua coloan'a din tabelul \ref{tab:data}
+  \item Detec'tia 'si potrivirea executat'a 'in doi pa'si folosind modelul \tit{mast3r} -
+    a treia coloan'a
+  \item Detec'tia 'si potrivirea executat'a 'in doi pa'si folosind modelul \tit{mast3r}
+    plus folosirea
+    tranzitivit'a'tii - a patra coloan'a
+\end{enumerate}
+
+Deoarece timpul de procesare al configura'tiei ce foloses'ste modelul de detec'tie
+'intr-un singur pas este unul ridicat, 'in set'arile experimentului au fost impuse cel
+mult 500 de perechi propuse, astfel fiind posibil'a executarea experimentului pentru
+detec'tia 'intr-un sigur pas. Pentru celelalte cazuri set'arile sunt identice, diferent'a
+const\ia nd doar 'in modulul folosit pentru crearea grafului de scen'a.
+
+Dup'a cum se poate vedea 'si 'in tabelul \ref{tab:data}, cel mai mare timp de procesare este
+dat de configurarea ce folose'ste doar modulul de detec'tie 'intr-un singur pas.
+Prin ad'augarea modulului de tranzitivitatea, constul computa'tional prezint'a o reducere
+de aproape 10\%. Desigur, aceast'a reducere a costul computa'tional aduce 'si un impact asupra
+acurate'tei reconstruc'tiei, unde se observ'a o sc'adere de c'ateva zecimi.
+
+Pentru cea de a treia consfigura'tie se poate vedea o reducere semnificativ'a a costului
+computa'tional, 'in
+unele cazuri, acesta ajung\ia nd la reduceri de 40\%, cea mai mare fiind de aproape 70\% 'in cazul
+setului de date \tit{imc2023\_heritage}. Un mare procent al acestui cost computa'tional este dat
+de timpul de 'inc'arcare a imaginilor 'in memorie. Setul de date \tit{imc2023\_heritage} con'tine
+imagini cu rezolu'tie ridicat'a, comparativ cu restul subseturilor de date. Desigur, 'si 'in
+cazul alto seturi de date, un procent mare vin din cazuza 'inc'ar'carii. Dup'a cum se va
+vedea 'in 'urm'urm'atoare sec'tiune, codificarea prezint'a doar 30\% din timpul de
+procesare. 'In materie
+de acurate'te, acest'a configura'tie este similar'a cu prima configura'tie, 'ins'a 'si aici
+apar anumite diferen'te. Acest tip de rearanjare se a'steapt'a s'a fie nedetructiv'a,
+neiflune't\ia nd
+rezultatul final. Desigur aceste diferen'te pot proveni 'si din cauza unor greseli de configurare
+a valorii aleatoare ini'tiale - aceasta se folose'ste 'in diferite stagii ale
+pipeline-ului: de exemplu, verificarea
+pe baz'a de \tit{RANSAC}.
+
+Ultimul de configurare folose'ste ambele modalit'a'ti  de reducere a costlului. Dup'a cum
+se poate observa, aceas'ta prezint'a cel mai mic timp de procesare. Comparativ cu cazul configura'tiei 'in
+doi pa'si, sc'derea timpul de procesare fiind de oridnul zecilor de secunde. Se poate observa c'a
+aceast'a c\ia 'stigul de performan't'a este prezent 'in cazul fiec'arui set de date.
 
 \section{Reducerea timpului de procesare prin folosirea memoiz'arii}
 
