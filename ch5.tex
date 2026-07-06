@@ -28,18 +28,108 @@ alte statistici captate 'in decursul dezvolt'arii acestui sistem.
 \label{ch5:results}
 
 \section{Acurate'tea reconstruc'tiilor}
+Scopul prinicpal enumerat 'in capitolul 2 este construirea unui sistem de recostruc'tie
+bazat pe mi'scare \tit{SfM} folosind un modul de detec'tie 'si potrivire dens'a. As'adar, 'in
+acest capitol o s'a fie prezentat cel mai bun rezultat ob'tinut 'in cadrul competi'tiei \imco.
+Metrica folosit'a pentru evaluarea unei reconstruc'tii este o combina'tie printr-o medie armonic'a
+'intre \tit{mAA} 'si o metric'a de clustering. Prezentarea evalu'arii va fi 'imp'ar'tit'a 'in dou'a
+sec'tiuni: pe un set de date ascuns, la care nu avem acces, 'si pe un set de date de
+visibil(de antrenare), unde se pot aunui rezultat vizualiza rezultatele pe fiecare set de
+date 'in parte.
+
 \subsection{Acurate'tea pe un set de date de test ascuns}
-\todo{Un graf rulat pe setul de test}
+Evaluarea unei solu'tii 'in contextul acestei competi'ti se face prin 'inc'arcarea unui
+fi'sier de tipul \tit{ipynb} 'in platforma competi'tiei, unde acest fi'sier va fi executat, iar
+rezultatul fiind comparat cu un etalon. Din aceast'a cauz'a, 'in aceast'a sec'tiuni vor fi
+prezentate doar rezultele finale, cele la nivel de subset fiind prezentate 'in sec'tiunea
+urm'atoare.
+
+'In momentul de fa't'a, cel mai mare scor ob'tinut 'in cadrul aceste competi'tii este cel
+subliniat 'in tabelul \ref{fig:ch5:tabl:test-eval}. Dup'a cum se poate vedea 'si 'in tabel, toate
+solu'tiile folosec un model de tipul \tit{mast3r} pentru a detecta 'si potrivi punctele
+'intre dou'a imagini. Modelul \tit{mast3r} folosit pentru aceste configura'tii este 'in
+cel reorganizat s'a ruleze 'in doi pa'si.
+
+Construirea solu'tiei pleac'a de la un sistem \tit{mast3r} 'in doi pa'si, dup'a care anumite
+componente sunt configurate 'intr-un mod diferit. Dup'a cum se poate vedeze 'in primul r\ia nd din
+table, configura'tia se folose'ste de un embedder \tit{NetVlad} pentru a propune
+perechile ini'tiale: sortarea imaginilor 'in func'tie de similaritate.
+Modulul 'incepe cu o configura'tie ce limiteaz'a num'arul maxim de perechi posibile.
+Folosind acest'a configura'tie s-a ob'tinut un scor de $17.783$. Bine'inteles, limitarea
+agresiv'a 'in ceea ce prive'ste num'arul de perechi poate rezulta 'in conectivitate sc'azut'a
+'in graful de scen'a. Prin cre'sterea num'arului maxim de perechi la 1000, se poate observa
+o cre'stere de 10 procente. Acest lucru este 'si de astptat deoarece u num'ar mai mare de
+perechi posibile cre'ste contectivitatea grafuluil de scen'a, acesta lucru fiind benefic 'in
+momentul 'in care se face 'inregistrarea imaginilor 'in scen'a. O itera'tie urm'atoare
+presupune folosirea func'tionalit'a'tii de reducere a grafului scenei. Ad'augarea acestui modul
+rezul'ta 'intr-o 'imbun'at'a'tire de aproape $0.6$, fiind astfel 'si ce mai bun scor
+ob'tinut. Desigur,
+'si alte configura'tii o fost supuse evlu'arii. O alt'a direc'tie urm'arit'a a fost folosirea
+tr'as'aturii de tranzitivitate ce poate s'a fie exploata'ta 'in cazul detectoarelor dense.
+Dup'a cum se poate observa, variantele cu tranzitivitate aduc un scor mai sc'azut, dar totu'si
+comparabil cu varinat'a ce nu se foloses'te de aceast'a caracteristic'a. Chiar 'si 'in
+cazul folosirii
+modulului de tranzitivitate, modulul de reducere a grafului aduce un c'a'stig de aproape un procent.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|l|c|}
+    \hline
+    Nume configura'tie & scor \\
+    \hline
+    NetVlad(250)+Mast3r+two-step & 17.78318 \\ % config1
+    NetVlad(1000)+Mast3r+two-step & 28.39831 \\ % config4
+    \textbf{NetVlad(1000)+Mast3r+two-step+prune} &  \textbf{28.99887} \\ % config5
+    NetVlad(1000)+Mast3r+two-step+transitivity & 28.30019 \\ % config2
+    NetVlad(1000)+Mast3r+two-step+transitivity+prune & 28.90798 \\ % config3
+    MegaLoc(1000)+Mast3r+two-step &  22.51688 \\ % config6
+    \hline
+  \end{tabular}
+  \caption{Evaluarea pe setul de test}
+  \label{fig:ch5:tabl:test-eval}
+\end{table}
+
+Un alt tip de configura'tie a sistemului de reconstruc'tie se refer'a la modificarea modulului
+de reprezentare global'a (\tit{embedder}). Dup'a cum se poate vedea 'si 'in tabel, folosirea
+unu model \tit{MegaLoc} duce la o reducere de c'ateva procente 'in ceea ce prive'ste
+scorul. Bine'inteles, toate modelele de reprezentare global'a sunt folosite sub aceea'si
+configura'tie.
+
+'In compara'tie cu alte solu'tii trimise c'atre aceast'a compet'tie, solu'tia curent'a
+este cu 20 de procente mai mic'a dec\ia t cea mai bun'a solu'tie prezentat'a 'in cadrul
+competi'tiei. Acele solu'tii ce ajung la un astfel de scor folosesc o combina'tie 'intre
+detec'tie ra'ra 'si detec'tie dens'a. 'In cazul detec'tiilor dense, un dezavantaj este
+dat de densitatea punctelor. Dac'a aceste puncte nu sunt de o acurate'te ridicat'a, datorit'a
+modului de verificare a geometriei epipolare, se poate ca modelul (pozi'tia 'si orientarea
+relativ'a 'intre dou'a imagini) rezultat s'a fie acaparat de aceste potriviri eronate. A'sadar,
+dup'a cum a fost prezentat 'si 'in \cite{he2024dfsfm}, unde se aplic'a o rafinare a
+lan'tului de puncte (\tit{tarck}) rezultat 'in urma construirii grafului de scen'a.
 
 \subsection{Acurate'tea pe fiecare subset de date de train}
-\todo{Un graf rulat pe setul de traind, discut\ia nd rezultatele aferente}
-\input{tables/ch5/scores.tex}
-\input{tables/ch5/reconstruction_timing.tex}
+
+'In faza de evaluare a
+
+\begin{table}[H]
+  \centering
+  \resizebox{0.9\textwidth}{!}{%
+
+    \csvautotabular{assets/ch5/train-score.csv}
+  }
+  \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching Challenge 2025
+  Ongoing}}
+
+  \label{tab:ch5:train-set-score}
+\end{table}
+% \input{tables/ch5/scores.tex}
+% \input{tables/ch5/reconstruction_timing.tex}
 
 \section{Compararea timpilor de procesare}
 \todo{Un graf pentru cazul rul'arii normale, tranzitivitate, two-step, tranzitivitate+two-step}
 
+\input{tables/ch5/reconstruction_timing.tex}
+
 \section{Reducerea timpului de procesare prin folosirea memoiz'arii}
+
 Folosirea detectoarelor dense prezint'a un avantaj important 'in ceea ce prive'ste densitatea
 punctelor detectate 'si potrivite, oferind astfel o acoperire mai mare a imaginii.
 Dezavantajul unei astfel de metode se resimte pe partea computa'tional'a, aceste tipuri
@@ -215,15 +305,41 @@ as'adar acest experiment este executat pentru fiecare subset de date configurat 
 experiment este oferi o prezentarea 'in cea ce prive'ste num'arul de potriviri reciclate
 'si impactul acestora 'in ceea ce prive'ste performa'tna 'si timpul de procesare. 'In
 \figg{\ref{fig:ch5:merged-vs-matched-stacked}} este prezentat'a 'intr-o manier'a vizual'a
-rezultatul experimentului. 
+rezultatul experimentului.
 
-'In \figg{\ref{fig:ch5:merged-vs-matched-stacked}} se pot observa diferen'te considerale 'intre 
+'In \figg{\ref{fig:ch5:merged-vs-matched-stacked}} se pot observa diferen'te considerale 'intre
 num'arul de perechi tranzitive 'si num'arul de perechi potrivite de la un set de date la
 altul. Se poate observa c'a anumite subseturi de date prezint'a similarit'a'ti c\ia nd vine vorba de
-diferent'a 'intre num'arul potrivirilor tranzitive 'si a celor potrivite:
-\begin{itemize}
-  \item 
-\end{itemize}
+diferent'a 'intre num'arul potrivirilor tranzitive 'si a celor potrivite. O posibil'a explica'tie
+al acestui fenomem poate s'a fie explicat'a prin natura scenelor 'si a direc'tie de observare.
+Se poate observa un trend similar 'in cazul \tit{pt\_stpeters\_ stpauls},
+\tit{pt_brandenburg_british_buckingham},
+\tit{pt\_piazzasanmarco\_grandplace}, 'si \tit{pt\_sacrecoeur\_trevi\_tajmahal}. O
+posibil'a explica'tie 'in acest caz poate s'a fie natura scenei: aceste scene sunt de
+o scal'a mai ridicat'a, fiecare con'ti\ia nd monumente, asta 'insemn\ia nd c'a
+scenele sunt concentrate asupra unui obiect. Chiar dac'a pozi'tiile camerelor sunt
+diferite, acestea sunt concentrate asupra acelui'asi obiect. Un alt aspect important
+este dat de scala scenei. Chiar dac'a camerele prezint'a transla'tii considerabile, obiectul
+princiupal al scenei fiind vizibil, lucru ce duce la verificarea geometriei
+geometrice. Un alt aspect este orientarea camerelor fa't'a de
+scen'a; 'in cazul seturilor enumerate, camerele sunt orientat'a 'in aceea'si
+direc'tie, monumentele fiind fotografiate doar din partea frontal'a, asta cresc\ia n
+sansa ca dou'a imagini s'a prezinte un nivel ridicat de covisibilitate.
+
+O alt'a categorie de subseturi de date este formata din \tit{imc2024 lizard pond},
+\tit{mc2024\_dioscuri\_baalshamin}, \tit{imc2023\_heritage},
+\tit{mc2023\_theather\_imc2024\_church},
+\tit{mc2023\_haiper}; acest'a categorie este format'a din camere ce privesc obiectul
+scenei din mai multe direc'tie, nu
+doar din cea frotal'a, astfel reciclarea nereu'si s'a recicleze a'sa de multe puncte,
+comparativ cu cazul anterior.
+
+Prezent\ia nd un procent similar cu cazul anterion, imginile din subseturile
+\tit{bk\_vineyard}, \tit{stairs}, \tit{amy\_gardens} prezint'a texturi minimaliste
+sau repetitive, fiind mai dificil de potrivit din cauza posibilelor ambiguit'a'ti.
+
+Setul de date \tit{ETs} este o anomalie 'in cazul actual deoarece acesta este format doar
+din 22 de imagini, dup'a cum se paote vedea 'si 'in \ref{tab:ch5:dataset-statistics}
 
 \begin{figure}[H]
   \centering
@@ -261,45 +377,14 @@ diferent'a 'intre num'arul potrivirilor tranzitive 'si a celor potrivite:
       \end{axis}
     \end{tikzpicture}
   }
-  \caption{Perechi tranzitive versus perechi potrivit }
+  \caption{Perechi tranzitive versus perechi potrivite}
   \label{fig:ch5:merged-vs-matched-stacked}
 \end{figure}
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-
-  \resizebox{0.9\textwidth}{!}{%
-    \begin{tikzpicture}
-      \begin{axis}[
-          ybar,                                   % plain grouped bars, NOT ybar stacked
-          bar width=7pt,
-          width=\textwidth,
-          height=8cm,
-          xtick=data,
-          xticklabels from table={assets/ch5/merged-vs-matche-pairs.csv}{file},
-          x tick label style={rotate=45, anchor=east, font=\scriptsize},
-          ylabel={Count},
-          legend style={at={(0.5,1.18)}, anchor=north, legend columns=-1},
-          enlarge x limits=0.05,
-          ymin=0,
-        ]
-        % num_pairs: plain unstacked bar, shifted left
-        \addplot [fill=gray!40, bar shift=-6pt]
-        table [x expr=\coordindex, y=num_pairs] {assets/ch5/merged-vs-matche-pairs.csv};
-
-        % "Merged" drawn first as the taller background bar = Matched + Merged
-        \addplot [fill=red!60, bar shift=4.5pt]
-        table [x expr=\coordindex, y expr=\thisrow{Matched}+\thisrow{Merged}]
-        {assets/ch5/merged-vs-matche-pairs.csv};
-
-        % Matched drawn on top, same position/width -> covers the bottom part,
-        % leaving only the "Merged" portion visible above it
-        \addplot [fill=blue!60, bar shift=4.5pt]
-        table [x expr=\coordindex, y=Matched] {assets/ch5/merged-vs-matche-pairs.csv};
-
-        \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
-      \end{axis}
-    \end{tikzpicture}
-  }
-  \caption{Matched vs Merged per file (stacked)}
-\end{figure}
+  \csvautotabular{assets/ch5/dataset-statistics.csv}
+  \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching Challenge 2025
+  Ongoing}}
+  \label{tab:ch5:dataset-statistics}
+\end{table}
