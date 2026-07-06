@@ -485,10 +485,112 @@ din 22 de imagini, dup'a cum se paote vedea 'si 'in \ref{tab:ch5:dataset-statist
   \label{fig:ch5:merged-vs-matched-stacked}
 \end{figure}
 
-\begin{table}[H]
-  \centering
-  \csvautotabular{assets/ch5/dataset-statistics.csv}
-  \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching Challenge 2025
-  Ongoing}}
-  \label{tab:ch5:dataset-statistics}
-\end{table}
+\section{Setul de date 'si modul de evaluare}
+
+\subsection{Prezentarea setului de date}
+
+Setul de date folosit pentru crearea 'si validarea sistemului de reconstruc'tie este cel din cadrul
+compenti'tiei \imcofootnote. Scopul acestui set este de a emula c'at mai bine problema
+reconstruc'tiei 'intr-un context real (\tit{in the wild}), unde seturile de date con'tin
+mai multe scene, pot s'a provin'a dintr-un mediu exterior (\tit{outdoor}) sau
+interior(\tit{indoor}), s'a con'tin'a scene de scal'a mai sc\ia zut'a sau mai ridicat'a,
+imginile componente s'a prezinte texturi complexe sau minimaliste.  Toate aceste grade de libertate
+'ingreun\ia nd reconstruc'tia 3D. 'In cazul acestui set de date, scenele 'si imaginile
+componente prenzit'a
+provc'arile enumerate mai sus. A'sadar, setul de date con'tine 13 subseturi, care la r\ia
+ndul s'au con'tin
+scene - o statisc'a a acestui set de date se poate observa 'in \ref{tab:ch5:dataset-statistics}.
+
+Fiecare din aceste subseturi sunt folositoare pentru a evalua diferite scenarii ce pot
+ap'area 'in cazul reconstruc'tiei
+
+\begin{itemize}
+  \item \tit{stairs} - prezint'a 2 scene dintr-un mediu interior, mai exact 'in casa
+    sc'arii. imaginile din acest
+    item subset prezint'a texturi minmaliste.
+  \item \tit{fbk\_vineyard} 'si \tit{amy_gardens} - dou'a seturi de date similare,
+    dintr-un mediu exterios, ce prezint'a
+    texturi repetitive, astfel 'ingreun\ia nd potrivirea.
+
+    \begin{table}[H]
+
+      \centering
+      \csvautotabular{assets/ch5/dataset-statistics.csv}
+      \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching
+          Challenge 2025
+      Ongoing}}
+      \label{tab:ch5:dataset-statistics}
+    \end{table}
+  \item \tit{ETs} - prezint'a o scen'a la scal'a de centimetrii, pragurile 'in cazul
+    evalu'arii fiind agresiv comparativ cu celelalte subseturi
+  \item \tit{brandenburg\_british\_buckingham}, \tit{pt\_piazzasanmarco\_grandplace},
+    \tit{pt sacrecoeur\_trevi\_tajmahal}, \tit{pt\_stpeters\_stpauls} - scene de scal'a
+    mai ridicat'a, formate din monumente. 'In prponderen'ta, orientarea camerelor
+    este un frontal'a, prezent\ia nd covisibilitate ridicat'a.
+  \item \tit{imc2023\_heritage}, \tit{imc2023\_theather\_imc2024\_church},
+    \tit{imc2024\_dioscuri\_baalshamin}
+    \tit{imc2024\_lizard\_pond} - subset similar cu cel prezentat anterior, scenele
+    provenind dintr-un context exterior - punctul principal fiind monumentele, diferent'a
+    fiind pozi'tia 'si orientarea camerelor: pozi'tionarea camerelor fiind mai divers'a,
+    nefiin preponderent una frontal'a fa't'a de monument, cum este 'in cazul anterior.
+  \item \tit{imc2023\_haiper} - este un set de date de o dificultate sc\ia zut'a, scenele
+    fiind compuse din camere organizate 'intr-o manier'a concentric'a, camerele fiind pozi'tionate
+    la o distant'a similar'a fa't'a de objectul principal al scenei.
+
+\end{itemize}
+
+Anumite scene prezint'a 'si imagini anomalii. Rolul acestor imagini este de a evalua sistemele
+de reconstruc'tie pentru scenariile 'in care apar imagini ce nu apar'tin scenei, sistemul
+de rovonstruc'tie fiind nevoit s'a le omit'a.
+
+Setul de date prezentat este cel folosit pentru contextul de antrenare. Pentru a evalua
+algoritmul de reconstruc'tie, se folose'ste un set de date ascuns. Setul de date de evaluare
+nu este f'acut public. Desigur, statistica prezentat'a 'in tabelul
+\ref{tab:ch5:dataset-statistics} poate s'a nu fie valabil'a pentru cazul setului de evaluare.
+
+\subsection{Criteriul de evaluare}
+
+Reconstruc'tia presupune calcularea unor puncte tridimensionale ce corespund scenei 'si
+calcularea paremetrilor extrinseci 'si intrinseci. 'In cadrul competi'tiei \imco , scopul
+se pune pe calcularea parametrilor extrinseci \tit{3D poses} 'si a unui score de separare
+(\tit{clusterness}). A doua parte a criteriului de evaluare este necesar'a deoarece seturile
+de date con'tine mai multe scene constituente, ce prezint'a similarit'a'ti. A'sadar,
+evaluarea acurate'tei de calculare a pozi'tiilor camerelor se face prin folosirea metricii
+\tit{mean average accuracy (mAA)} 'si un cost de \tit{clustering}.
+
+\subsubsection{mean Average Accuracy - mAA}
+
+Aceast'a metric'a este calculat'a pentru fiecare centru al camerei $C = -R^{T}T$, unde $R$ este
+matricea de rota'tie (orientarea camerei), iar $T$ fiind vecotrul de rota'tie. Av\ia nd un set
+de camere prezise 'si un set de camere date ca etalon, ambele seturi fiind parametrizate prin
+rota'tie 'si transla'tie. Pentru a aduce la acela'si sistem de coordonate, se calculeaz'a
+o trasformare $\mathcal{T}$ (rota'tie, transla'tie 'si scalare) 'intre rezultale prezise
+'si cele etalon. Pentru calcularea celei mai bune transform'arii, se folose'ste metoda \tit{Horn}:
+fiind aplicat'a pe triplete de de vectori 3D pentru a calcula o aliniere 'intre ace'stia. Av\ia 'in
+vede c'a 'dintr-un set de $N$ imagini se pot face $\binom{N}{3}$ triplete posibile. C'autarea
+se face exhaustiv pe toate triplete, cel mai bun model rezultat $\mathcal{T}^\prime$
+fiind folosit pentru potrivirea
+scenei 'si mai apoi pentru evaluarea acesteia. Transformarea $\mathcal{T}^\prime$ este
+mai apoi rafinat'a 'in $\mathcal{T}^{\prime\prime}$ prin folosirea perechilor validate
+plus triplete ini'tiale, ce mai bun'a transformare fiind folosit'a pentru evaluare. O pereche este
+validat'a dac'a $\|\mathbf{C}_g - \mathcal{T}(\mathbf{C})\| < t$, unde $\mathbf{C}_g$ fiind centrul
+camerei etalon, iar $\mathcal{T}(\mathbf{C})$ find centrul camerei recuperat prin reconstrc'tie 'si
+adus 'in sistemul de coordanate etalon. Av\ia nd centrele camerelor aliniate, metrica final'a
+este dat'a media procentelor alinierilor calculate la diferite praguri $t$.
+
+\subsubsection{metrica de clustering}
+
+Din cauza c'a seturile de date sunt constituite din mai multe scene, calcularea $mAA$ se
+face la nivel de cluster. Pentru fiecare cluster prezit se calculeaz'a un scor de
+\tit{clustering}: $\frac{|S \cap C|}{|C|}$ - procentul de imagini dintr-un cluster prezis $C$
+reg'asite 'intr-o scen'a etalon $S$. Asocierea dintre clustere rezultate 'si scenele
+etalon se face folosind o metod'a \tit{greedy}, maximiz\ia nd $mAA$. Dac'a dou'a clustere prezint'a
+$mAA$ identice, se folose'ste clusterul cu scorul de clustering mai mare. A'sadar, asocierea
+dintre un cluster $j$ 'si o scen'a $i$ se face prin notarea $j_i$. La final se aplic'a un
+pas de agregare asupra metricilor de \tit{clustering} $\frac{\sum_i |\mathbf{S}_{ki} \cap
+\mathbf{C}_{kj_i}|}{\sum_i |\mathbf{C}_{kj_i}|}$, un $S_{ki}$ o scen'a $i$ apar'tin\ia nd unui
+subset $k$.
+
+Pentru a calcula scorul pentru o scen'a $S_k$, metrica de clustering 'si $mAA$ sunt
+agregate folosind media armonic'a. La final toate aceste metrici sunt agregate prin
+folosirea mediei aritmetice.

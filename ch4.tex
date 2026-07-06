@@ -844,7 +844,7 @@ folosind reprezent'arile celei de a doua imagini, rezult\ia nd 'intro reprezenta
 pentru un pas de potrivire. 'In cazul modelelor explicate 'in aceast'a lucrare, modulul
 de decodificare folose'ste mecanismul de aten'tie\cite{attentionisallyouneed} 'intr-o manier'a
 \tit{cross-attention}\footnote{\tit{Parametrii} de query vin din prima imagine, iar
-  parmetrii de \tit{key} 'si \tit{value} vin din a doua imagine, astfel reprezent'arile
+  parametrii de \tit{key} 'si \tit{value} vin din a doua imagine, astfel reprezent'arile
 primei imagini fiind 'imbog'a'tite folosind reprezent'arile din imagine.}.
 Reprezent'arile calculate 'in urma modulului de codificare sunt supuse unui pas
 potrivire, astfel rezult\ia nd o potrivire 'intre dou'a imagini.
@@ -1107,6 +1107,8 @@ imagini, reprezent\ia nd covisibilitatea.
         minimum width=17mm, minimum height=8mm, line width=0.6pt},
         endbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
         minimum width=10mm, minimum height=8mm, line width=0.6pt, font=\tiny},
+        incbox/.style={rectangle, rounded corners=3pt, draw=gray!70, fill=yellow!25,
+        minimum width=15mm, minimum height=12mm, line width=0.6pt},
         descbox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=blue!8,
         minimum width=15mm, minimum height=6mm, line width=0.5pt, font=\tiny},
         imagebox/.style={rectangle, rounded corners=2pt, draw=blue!45, fill=green!8,
@@ -1214,6 +1216,11 @@ imagini, reprezent\ia nd covisibilitatea.
       fit=(n1)(n2)(n3)(n4)(n5)(n6)] (scene-graph) {};
       \node[fill=white, font=\small, anchor=north, rounded corners=3pt] at
       ($(scene-graph.north)+(1.3,0.6)$) {Graf de scen'a};
+
+
+      \node[incbox]  (incremental-recon) at ($(scene-graph.south)+(0, -2)$) {reconstruc'tie incremental'a};
+      \draw[gray!70, ->, line width=0.5pt]
+      (scene-graph.south) -- (incremental-recon.north);
 
       \draw[gray!70, ->, line width=0.5pt]
       (dec-loop.south) -- (scene-graph.north);

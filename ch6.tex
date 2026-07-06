@@ -1,16 +1,49 @@
 \chapter{Concluzii}
 
-\section{Conținut}
+Dup'a cum a fost specificat 'si 'in capitolul \ref{ch2}, principalul obiectiv al
+acestei lucr'ari a fost construirea unui sistem de reconstruc'tie baza pe mi'scare camerei,
+aplicabil 'in scenarii ce se pot reg'asi 'in contexte reale. O particularitate al acestui
+obiectiv este accentul pus pe folosirea unui modul ce prezice potrivire 'intre dou'a imagini
+'intr-o manier'a dens'a. Contextul de evaluare folosit pentru sistemul construit a fost dat
+de competi'tia \imco. Din rezultatele prezentate 'in capitolul anterior se poate observa c'a
+contruirea unui astfel de sistem a fost dus'a la cap'at, el fiind evaluat pe seturile de antrenare
+'si testare ale competi'tiei. Din evaluarea rezulta'ta se poate observa c'a sistemul actual
+nu generalizeaz'a uniform pentru toate tipurile de scene. Comparativ cu solu'tiile prezentate
+'in cadrul compe'tiei, sistemul dezvoltat 'in aceast'a lucrarea prenzint'a o diferent'a de 20\%
+fa't'a de cea mai bun'a solu'tie. 'In starea actual'a, sistemul are nevoie de 'imbun'at'a'tiri
+pentru a atinge performan'tele \tit{state-of-the-art} pe setul de date abordat.
 
-\begin{itemize}
-  \item un rezumat al contribuțiilor aduse
-  \item a analiză critică a rezultatelor obținute: avantaje,
-    dezavantaje, limitări
-  \item o descriere a posibilelor dezvoltări și îmbunătățiri ulterioare
-\end{itemize}
+O a dou'a direc'tie de cercetare a fost cea de reducere a timpului de procesare 'in cazul folosirii
+algoritmulor de potrivire dens'a. 'In cadrul lucr'arii au fost prezentate dou'a modalit'a'ti
+de reducere a timpului de procesare.
 
-\section{Detalii tehnice}
+Prima abordare de reducere a timpului de procesare a fost
+folosirea modelului $mast3r$ 'intr-o manier'a similar'a cu detectoarele de puncte
+proeminente, diferen'ta const\ia nd doar 'in tipul de descriptori rezulta'ti 'in urma extragerii.
+Dup'a cum a fost prezentat 'si 'in capitolul precedent, prin folosirea acestei 'imp'ar'tiri, costul
+computa'tional poate s'a fie redus cu aproape 30\%. Se presupune c'a aceast'a organizare
+structural'a este una nedestructiv'a, potrivirile rezultate nefiind afectate. Totoodat'a,
+'in capitolul \ref{ch3}  este prezentat'a o generalizare a modelelor de detec'tie 'si
+potrivire dens'a, arhitectur'a ce este adoptat'a 'in cazul mai multor astfel de modele de potrivire.
+Aceste modele de potrivire dens'a sunt construite pentru 'in care avem dou'a imagini,
+'ins'a aplicarea lor 'intr-un context \tit{SfM} necesit'a o reorganizare a rolurilor ce
+trebuie presstate de componentele constituente. Datorit'a faptului c'a arhitectura arhitecturile
+detectoarelor dense 'imb'art'a'sesc forma celei prezentate 'in
+\ref{ch4:encodig-caching-as-two-steps}, acestea pot fi adaptate folosind tehnica
+prezentat'a 'in aceast'a lucrare. Aceast'a tehnic'a aduce 'imbun'at'a'tiri doar 'in cazul
+codificatorului, celelate dou'a nivele nefiind afectate.
 
-\subsection{Dimensiune}
+A dou'a modalitate de reducere a timpul se refer'a la folosirea trazitivit'a'tii pentru a omite
+executarea modulului de potrivire, astfel reduc\ia nd costul computa'tional. Spre
+deosebire de prima variant'a, aceasta este una destructiv'a, acurate'tea reconstruc'tiei fiind
+afectat'a de aceasta. S-a mai ar'atat c'a aceast'a metod'a are un randament mai ridicat doar 'in
+cazul anumitor scene, 'si anume cele ce prezint'a covisibilitate ridicat'a pentru un procent
+mare de perechi.
 
-Cca 3--5\% din total.
+'In concluzie, detectoarele dense pot s'a fie privite din perspectiva celor rare, diferent'a fiind
+dat'a doar de forma descriptorilor. Datorit'a faptului c'a arhitecturile dense seam'an'a 'intre ele,
+adaptarea acestora 'intr-un mod eficient la un sistem \tit{SfM} se poate face prin separarea
+modelelor 'in dou'a submodule. Timpul de procesare poate s'a fie redus prin folosirea ambelor modalit'a'ti,
+'insta cea de tranzitivitate poate s'a prezinte pierderi de acurate'te.
+
+\section{Posibile 'imbun'at'a'tiri viitoare}

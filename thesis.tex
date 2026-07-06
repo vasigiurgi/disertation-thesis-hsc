@@ -38,7 +38,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \pgfplotsset{table/col sep=comma}
- 
+
 \usepackage{color}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,backgrounds, fit}
@@ -49,7 +49,7 @@
 \usetikzlibrary{fillbetween}
 \pgfplotsset{compat=1.18}
 \usepackage{tabularx}
-\usepackage{booktabs} 
+\usepackage{booktabs}
 \usepackage{hyperref}
 
 \usepackage[english,romanian]{babel}
@@ -132,15 +132,15 @@
   \node[tdot=#3] at (0,#1){};
   \draw[spinecolor!60,line width=0.4pt](-0.10,#1)--(-0.40,#1);
   \node[tnode={#2}{#3},anchor=east] at (-0.46,#1){%
-    \textcolor{#4}{\scriptsize #6}};
-  \node[font=\tiny\bfseries,text=yearclr,anchor=west] at (0.12,#1){#5};}
+  \textcolor{#4}{\scriptsize #6}};
+\node[font=\tiny\bfseries,text=yearclr,anchor=west] at (0.12,#1){#5};}
 
 \newcommand{\tlright}[6]{%
   \node[tdot=#3] at (0,#1){};
   \draw[spinecolor!60,line width=0.4pt](0.10,#1)--(0.40,#1);
   \node[tnode={#2}{#3},anchor=west] at (0.46,#1){%
-    \textcolor{#4}{\scriptsize #6}};
-  \node[font=\tiny\bfseries,text=yearclr,anchor=east] at (-0.12,#1){#5};}
+  \textcolor{#4}{\scriptsize #6}};
+\node[font=\tiny\bfseries,text=yearclr,anchor=east] at (-0.12,#1){#5};}
 
 \newcommand{\ia}[0]{\^{a}}
 \newcommand{\footurl}[1]{\footnote{\url{#1}}}
@@ -194,7 +194,10 @@
 %\renewcommand{\thesisdedication}{P'arin'tilor mei}
 
 \begin{document}
-\newcommand{\imco}[0]{\textit{Image Matching Challenge 2025 Ongoing}\footnote{\url{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}} }
+\newcommand{\imcofootnote}[0]{\textit{Image Matching Challenge 2025
+Ongoing}\footnote{\url{https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing}} }
+\newcommand{\imco}[0]{\textit{Image Matching Challenge 2025 Ongoing}}
+
 \begin{titlepage}
   \vspace*{-3cm}
   %\noindent \includegraphics*[width=6.04in, height=0.98in,

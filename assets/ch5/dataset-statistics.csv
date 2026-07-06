@@ -1,14 +1,14 @@
-Nume subset,Num'ar scene,Num'ar imagini
-imc2023_haiper,3,54
-imc2023_heritage,4,209
-imc2023_theather_imc2024_church,2,76
-imc2024_dioscuri_baalshamin,3,138
-imc2024_lizard_pond,3,214
-pt_brandenburg_british_buckingham,3,225
-pt_piazzasanmarco_grandplace,2,168
-pt_sacrecoeur_trevi_tajmahal,3,225
-pt_stpeters_stpauls,2,200
-amy_gardens,1,200
-fbk_vineyard,3,163
-ETs,3,22
-stairs,2,51
+Nume subset,Num'ar scene,Num'ar imagini,num'ar anomalii
+imc2023_haiper,3,54,0
+imc2023_heritage,4,209,61
+imc2023_theather_imc2024_church,2,76,0
+imc2024_dioscuri_baalshamin,3,138,24
+imc2024_lizard_pond,3,214,34
+pt_brandenburg_british_buckingham,3,225,0
+pt_piazzasanmarco_grandplace,2,168,0
+pt_sacrecoeur_trevi_tajmahal,3,225,0
+pt_stpeters_stpauls,2,200,0
+amy_gardens,1,200,0
+fbk_vineyard,3,163,0
+ETs,3,22,3
+stairs,2,51,0
