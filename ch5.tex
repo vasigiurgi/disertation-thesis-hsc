@@ -1,75 +1,91 @@
 
 \chapter{Rezultate teoretice și experimentale}
 
-Lucrarea de fa'ta 'i'si propune s'a prezinte  un sistem de reconstruc'tie
-tridimensional'a bazat pe mi'scare \tit{SfM}. Sistemul adopt'a arhitectura clasic'a
-\tit{SfM},  dar pune accentul pe varianta dens'a de detectare a punctelor proeminente 'si
-potrivirea dens'a a acestora. Avantajul acestei abord'ari fiind num'arul ridicat de
-puncte de interes, chiar 'si in cazul texturilo minimaliste, iar dejavantajul fiind costul
-computa'tional ridicat comparativ cu varinta rar'a de detc'tie 'si potrivire.
-'In cadrul acestei lucr'ari se exploreaz'a avantajele folosirii detectoarelor dense 'si
-costul computa'tional al acestora.
+Lucrarea de fa't'a 'i'si propune s'a prezinte un sistem de reconstruc'tie
+tridimensional'a bazat pe mi'scare (\tit{SfM}). Sistemul adopt'a arhitectura clasic'a de
+tip \tit{SfM}, 'ins'a pune accentul, 'in mod deosebit, pe varianta dens'a de detectare a
+punctelor proeminente 'si pe potrivirea dens'a a acestora. Avantajul acestei abord'ari
+const'a 'in num'arul ridicat de puncte de interes ob'tinute, chiar 'si 'in cazul
+texturilor minimaliste, 'in timp ce dezavantajul principal este dat
+de costul computa'tional ridicat, comparativ cu varianta rar'a de detec'tie 'si
+potrivire. 'In cadrul acestei lucr'ari se exploreaz'a, a'sadar, at'at avantajele aduse de
+folosirea detectoarelor dense, c'at 'si costul computa'tional asociat acestora.
+Din punct de vedere structural, lucrarea este organizat'a pe dou'a axe
+principale. Prima ax'a vizeaz'a construirea unui sistem de reconstruc'tie bazat pe modele
+de detec'tie dens'a. Cea de-a doua ax'a se concentreaz'a pe reducerea costului
+computa'tional asociat utiliz'arii unei metode de potrivire dens'a, atunci c'and aceasta
+este integrat'a 'intr-un context specific de tip \tit{SfM}.
 
-A'sadar, din punct de vedere structural, lucrarea este organizat'a pe dou'a axe. Prima
-ax'a vizeaz'a construirea unui sistem de reconstruc'tie bazat pe modele de detec'tie dens'a.
-Cea de-a doua ax'a se concentreaz'a pe reducerea costului computa'tional asociat
-utiliz'arii unei metode de potrivire dens'a atunci c'and aceasta este integrat'a 'intr-un
-context specific de tip SfM.
-
-Av\ia nd 'in vedere aceste dou'a direc'tii de cercetare, capitolul de fa'ta este organizat
-'in dou'a p'ar'ti, fiecare dintre acestea fiind dedicat'a unuia dintre
-cele dou'a obiective men'tionate anterior.  Astfel, prima parte a capitolului se va
-concentra pe evaluarea acurate'tii reconstruc'tiilor ob'tinute. Cea de-a
-doua parte va fi dedicat'a prezent'arii 'si compar'arii costurilor computa'tionale
-implicate 'si gradul de reducere al acestora.
-
-Pe l\ia ng'a cele dou'a direc'tii specificate anterior, 'in acest capitol vor fi prezentate 'si
-alte statistici captate 'in decursul dezvolt'arii acestui sistem.
-\label{ch5:results}
+Av'and 'in vedere aceste dou'a direc'tii de cercetare, capitolul de fa't'a este organizat
+'in dou'a p'ar'ti distincte, fiecare dintre acestea fiind dedicat'a unuia dintre cele
+dou'a obiective men'tionate anterior. Astfel, prima parte a capitolului se va concentra
+pe evaluarea acurate'tii reconstruc'tiilor ob'tinute prin intermediul sistemului propus.
+Cea de-a doua parte va fi dedicat'a prezent'arii 'si compar'arii costurilor
+computa'tionale implicate, precum 'si gradului de reducere al acestora ca urmare a
+optimiz'arilor introduse.
+Pe l'ang'a cele dou'a direc'tii specificate anterior, 'in acest capitol va fi prezentat
+setul de date folosit pentru evaluare 'si  moddalitatea de evaluare.
 
 \section{Acurate'tea reconstruc'tiilor}
-Scopul prinicpal enumerat 'in capitolul 2 este construirea unui sistem de recostruc'tie
-bazat pe mi'scare \tit{SfM} folosind un modul de detec'tie 'si potrivire dens'a. As'adar, 'in
-acest capitol o s'a fie prezentat cel mai bun rezultat ob'tinut 'in cadrul competi'tiei \imco.
-Metrica folosit'a pentru evaluarea unei reconstruc'tii este o combina'tie printr-o medie armonic'a
-'intre \tit{mAA} 'si o metric'a de clustering. Prezentarea evalu'arii va fi 'imp'ar'tit'a 'in dou'a
-sec'tiuni: pe un set de date ascuns, la care nu avem acces, 'si pe un set de date de
-visibil(de antrenare), unde se pot aunui rezultat vizualiza rezultatele pe fiecare set de
-date 'in parte.
+
+Scopul principal enun'tat 'in capitolul 2 este construirea unui sistem de reconstruc'tie
+bazat pe mi'scare (\tit{SfM}) folosind un modul de detec'tie 'si potrivire dens'a.
+A'sadar, 'in acest capitol vor fi prezentate cele mai bune rezultate ob'tinute 'in cadrul
+competi'tiei \imcofootnote
+
+Metrica folosit'a pentru evaluarea reconstruc'tiilor este prezenta'ta 'in sec'tiunea
+\ref{section:criterion}.  Prezentarea evalu'arii va fi 'imp'ar'tit'a 'in dou'a sec'tiuni
+distincte: o prim'a sec'tiune dedicat'a rezultatelor ob'tinute pe un set de date ascuns,
+la care nu avem acces direct, 'si o a doua sec'tiune dedicat'a rezultatelor ob'tinute pe
+un set de date vizibil (de antrenare), unde pot fi vizualizate rezultatele obtinute
+pentru fiecare set de date 'in parte.
 
 \subsection{Acurate'tea pe un set de date de test ascuns}
-Evaluarea unei solu'tii 'in contextul acestei competi'ti se face prin 'inc'arcarea unui
-fi'sier de tipul \tit{ipynb} 'in platforma competi'tiei, unde acest fi'sier va fi executat, iar
-rezultatul fiind comparat cu un etalon. Din aceast'a cauz'a, 'in aceast'a sec'tiuni vor fi
-prezentate doar rezultele finale, cele la nivel de subset fiind prezentate 'in sec'tiunea
-urm'atoare.
+Evaluarea unei solu'tii 'in contextul acestei competi'tii se realizeaz'a prin
+'inc'arcarea unui fi'sier de tipul \tit{ipynb} pe platforma competi'tiei, unde acest
+fi'sier este executat automat, iar rezultatul ob'tinut este comparat cu un etalon de
+referin't'a predefinit. Din aceast'a cauz'a, 'in aceast'a sec'tiune vor fi prezentate
+exclusiv rezultatele finale, 'in timp ce rezultatele detaliate la nivel de subset vor fi
+discutate 'in sec'tiunea urm'atoare.
 
-'In momentul de fa't'a, cel mai mare scor ob'tinut 'in cadrul aceste competi'tii este cel
-subliniat 'in tabelul \ref{fig:ch5:tabl:test-eval}. Dup'a cum se poate vedea 'si 'in tabel, toate
-solu'tiile folosec un model de tipul \tit{mast3r} pentru a detecta 'si potrivi punctele
-'intre dou'a imagini. Modelul \tit{mast3r} folosit pentru aceste configura'tii este 'in
-cel reorganizat s'a ruleze 'in doi pa'si.
+'In momentul de fa't'a, cel mai mare scor ob'tinut 'in cadrul acestei competi'tii este
+cel subliniat 'in tabelul \ref{fig:ch5:tabl:test-eval}. Dup'a cum se poate observa 'si
+'in tabel, toate solu'tiile propuse folosesc un model de tipul \tit{mast3r} pentru a
+detecta 'si a potrivi punctele de interes 'intre dou'a imagini. Modelul \tit{mast3r}
+utilizat pentru aceste configura'tii este, de fapt, o variant'a reorganizat'a astfel
+'inc'at s'a ruleze 'in doi pa'si: detec'tia descriptorilor dens'si 'si potrivirea
+acestora (prezentat 'in sec'tiunea \ref{ch4:section:dense-sfm})
 
-Construirea solu'tiei pleac'a de la un sistem \tit{mast3r} 'in doi pa'si, dup'a care anumite
-componente sunt configurate 'intr-un mod diferit. Dup'a cum se poate vedeze 'in primul r\ia nd din
-table, configura'tia se folose'ste de un embedder \tit{NetVlad} pentru a propune
-perechile ini'tiale: sortarea imaginilor 'in func'tie de similaritate.
-Modulul 'incepe cu o configura'tie ce limiteaz'a num'arul maxim de perechi posibile.
-Folosind acest'a configura'tie s-a ob'tinut un scor de $17.783$. Bine'inteles, limitarea
-agresiv'a 'in ceea ce prive'ste num'arul de perechi poate rezulta 'in conectivitate sc'azut'a
-'in graful de scen'a. Prin cre'sterea num'arului maxim de perechi la 1000, se poate observa
-o cre'stere de 10 procente. Acest lucru este 'si de astptat deoarece u num'ar mai mare de
-perechi posibile cre'ste contectivitatea grafuluil de scen'a, acesta lucru fiind benefic 'in
-momentul 'in care se face 'inregistrarea imaginilor 'in scen'a. O itera'tie urm'atoare
-presupune folosirea func'tionalit'a'tii de reducere a grafului scenei. Ad'augarea acestui modul
-rezul'ta 'intr-o 'imbun'at'a'tire de aproape $0.6$, fiind astfel 'si ce mai bun scor
-ob'tinut. Desigur,
-'si alte configura'tii o fost supuse evlu'arii. O alt'a direc'tie urm'arit'a a fost folosirea
-tr'as'aturii de tranzitivitate ce poate s'a fie exploata'ta 'in cazul detectoarelor dense.
-Dup'a cum se poate observa, variantele cu tranzitivitate aduc un scor mai sc'azut, dar totu'si
-comparabil cu varinat'a ce nu se foloses'te de aceast'a caracteristic'a. Chiar 'si 'in
-cazul folosirii
-modulului de tranzitivitate, modulul de reducere a grafului aduce un c'a'stig de aproape un procent.
+Construc'tia solu'tiei pleac'a, a'sadar, de la un sistem \tit{SfM} bazat pe un
+model \tit{mast3r} structurat 'in doi pa'si, dup'a care anumite componente ale sistemului
+\tit{sfm}  sunt configurate 'intr-un mod diferit.
+Dup'a cum se poate observa 'in primul r'and din tabel,
+aceast'a configura'tie ini'tial'a folose'ste un embedder de tip \tit{NetVlad} pentru a
+propune perechile ini'tiale de imagini, prin sortarea acestora 'in func'tie de gradul de
+similaritate.
+
+Modulul porne'ste de la o configura'tie care limiteaz'a, 'in mod deliberat, num'arul
+maxim de perechi posibile ce pot fi generate. Folosind aceast'a configura'tie
+restrictiv'a s-a ob'tinut un scor de $17.783$. Bine'in'teles, o limitare prea agresiv'a
+'in privin'ta num'arului de perechi poate conduce la \tit{recall} sc'azut, astfel
+rezult\ia nd intr-o conectivitate limitat'a 'in cadrul
+grafului de scen'a, ceea ce afecteaz'a negativ calitatea reconstruc'tiei. Prin cre'sterea
+num'arului maxim de perechi permise la 1000, se poate observa o 'imbun'at'a'tire
+semnificativ'a, de aproximativ 10 procente. Acest rezultat este de altfel 'si de
+a'steptat, 'intruc'at un num'ar mai mare de perechi posibile cre'ste gradul de
+conectivitate al grafului de scen'a, lucru care se dovede'ste benefic 'in momentul
+'inregistr'arii imaginilor 'in cadrul scenei.
+
+O itera'tie ulterioar'a a presupus utilizarea func'tionalit'a'tii de reducere a grafului
+scenei. Ad'augarea acestui modul suplimentar aduce o 'imbun'at'a'tire de aproape $0.6$.
+
+Desigur, au fost supuse evalu'arii 'si alte configura'tii posibile. O alt'a direc'tie
+urm'arit'a a fost exploatarea propriet'a'tii de tranzitivitate, caracteristic'a ce poate
+fi valorificat'a 'in special 'in cazul detectoarelor de tip dens. Dup'a cum se poate
+observa, variantele care folosesc tranzitivitatea ob'tin un scor u'sor mai sc'azut,
+'ins'a totu'si comparabil cu cel al variantei care nu se bazeaz'a pe aceast'a
+caracteristic'a. Chiar 'si 'in cazul utiliz'arii modulului de tranzitivitate, modulul de
+reducere a grafului aduce, 'in continuare, un c'a'stig de aproape un procent.
 
 \begin{table}[H]
   \centering
@@ -79,32 +95,55 @@ modulului de tranzitivitate, modulul de reducere a grafului aduce un c'a'stig de
     \hline
     NetVlad(250)+Mast3r+two-step & 17.78318 \\ % config1
     NetVlad(1000)+Mast3r+two-step & 28.39831 \\ % config4
-    \textbf{NetVlad(1000)+Mast3r+two-step+prune} &  \textbf{28.99887} \\ % config5
+    NetVlad(1000)+Mast3r+two-step+prune & 28.99887 \\ % config5
     NetVlad(1000)+Mast3r+two-step+transitivity & 28.30019 \\ % config2
     NetVlad(1000)+Mast3r+two-step+transitivity+prune & 28.90798 \\ % config3
     MegaLoc(1000)+Mast3r+two-step &  22.51688 \\ % config6
+    MegaLoc(1000)+Mast3r+two-step+pruning &  21.94799 \\ % config7
+    MegaLoc(1000)+Mast3r+two-step+transitivity &  23.20356 \\ % config8
+    \textbf{Mast3rParer+Mast3r+two-step+transitivity} &  \textbf{35.36106} \\ % config9
+    Mast3rParer+Mast3r+two-step &  35.04757 \\ % config9
+    Mast3rParer+Mast3r+two-step+transitivity+prunning &  30.44589 \\ % config10
     \hline
   \end{tabular}
   \caption{Evaluarea pe setul de test}
   \label{fig:ch5:tabl:test-eval}
 \end{table}
 
-Un alt tip de configura'tie a sistemului de reconstruc'tie se refer'a la modificarea modulului
-de reprezentare global'a (\tit{embedder}). Dup'a cum se poate vedea 'si 'in tabel, folosirea
-unu model \tit{MegaLoc} duce la o reducere de c'ateva procente 'in ceea ce prive'ste
-scorul. Bine'inteles, toate modelele de reprezentare global'a sunt folosite sub aceea'si
-configura'tie.
+Un alt tip de configura'tie a sistemului de reconstruc'tie se refer'a la modificarea
+modulului de reprezentare global'a (\tit{embedder}). Dup'a cum se poate observa 'si 'in
+tabel, folosirea unui model \tit{MegaLoc} duce la o reducere de c'ateva procente 'in ceea
+ce prive'ste scorul ob'tinut, compara'tiv cu configura'tia de baz'a. Bine'in'teles,
+pentru a p'astra o compara'tie corect'a, toate modelele de reprezentare global'a testate
+sunt folosite sub aceea'si configura'tie a restului sistemului. La fel ca 'si 'in cazul
+modelului \tit{NetVlad}, descriptorul global \tit{MegaLoc} este supus acelora'si opera'tii
+de tranzitivitate 'si de reducere a grafului. Rezultatele sunt comparabile cu cele ale
+configura'tiei de baz'a, 'ins'a prezint'a o abatere fa'ta de rezultatele ob'tinute 'in cazul
+descriptorului global \tit{NetVlad}, unde aplicarea tranzitivit'a'tii avea un efect negativ
+asupra scorului, iar reducerea muchiilor grafului av'and un efect pozitiv. 'In cazul actual
+se 'int'ampl'a exact invers, tranzitivitatea av'and un efect pozitiv, iar reducerea un
+efect negativ. Cel mai bun scor ob'tinut p'an'a 'in momentul de fa'ta este dat de configura'tia
+ce folose'ste un modul de propunere a perechilor bazat pe modelul \tit{mast3r}
+\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}. De men'tionat faptul c'a
+acest model de propunere a perechilor nu impune o limitare a num'arului de perechi
+ini'tiale. Dup'a cum se poate observa, reducerea grafului are un impact negativ asupra
+performan'tei ob'tinute de noua configura'tie.
 
-'In compara'tie cu alte solu'tii trimise c'atre aceast'a compet'tie, solu'tia curent'a
-este cu 20 de procente mai mic'a dec\ia t cea mai bun'a solu'tie prezentat'a 'in cadrul
-competi'tiei. Acele solu'tii ce ajung la un astfel de scor folosesc o combina'tie 'intre
-detec'tie ra'ra 'si detec'tie dens'a. 'In cazul detec'tiilor dense, un dezavantaj este
-dat de densitatea punctelor. Dac'a aceste puncte nu sunt de o acurate'te ridicat'a, datorit'a
-modului de verificare a geometriei epipolare, se poate ca modelul (pozi'tia 'si orientarea
-relativ'a 'intre dou'a imagini) rezultat s'a fie acaparat de aceste potriviri eronate. A'sadar,
-dup'a cum a fost prezentat 'si 'in \cite{he2024dfsfm}, unde se aplic'a o rafinare a
-lan'tului de puncte (\tit{tarck}) rezultat 'in urma construirii grafului de scen'a.
+'In compara'tie cu alte solu'tii trimise c'atre aceast'a competi'tie, solu'tia curent'a
+este cu aproximativ 20 de procente mai mic'a dec'at cea mai bun'a solu'tie prezentat'a
+'in cadrul competi'tiei. Acele solu'tii care ajung la un astfel de scor folosesc, de
+regul'a, o combina'tie 'intre detec'tie rar'a (\tit{sparse}) 'si detec'tie dens'a
+(\tit{dense}). 'In cazul detec'tiilor dense 'ins'a, un dezavantaj semnificativ este dat
+tocmai de densitatea ridicat'a a punctelor rezultate. Dac'a aceste puncte nu au o
+acurate'te suficient de ridicat'a, datorit'a modului 'in care este verificat'a (folosind
+RANSAC) geometria epipolar'a, exist'a riscul ca modelul rezultat (adic'a pozi'tia 'si
+orientarea relativ'a dintre dou'a imagini) s'a fie acaparat 'si influen'tat negativ de
+aceste poriviri eronate.
 
+A'sadar, pentru a contracara acest efect, dup'a cum a fost prezentat 'si 'in
+\cite{he2024dfsfm}, se poate aplica o rafinare suplimentar'a a lan'tului de puncte
+(\tit{track}) rezultat 'in urma construirii grafului de scen'a, 'imbun'at'a'tind astfel
+calitatea final'a a reconstruc'tiei.
 \subsection{Acurate'tea pe fiecare subset de date de train}
 
 'In faza de evaluarea sistemului pe setul de testare nu avem acces la subseturile
@@ -117,24 +156,13 @@ fiind considerabil'a fa't'a de celelalte subseturi. Acest subset este constituit
 exterioare (\tit{outdoor}), iar camerele fiind orientate c'atre object 'intr-o manier'a de
 semisfer'a: acest lucru fiind important deoarece toate camerele fiind aplasate la o distan't'a,
 asta 'insem\ia nd o covizibilitate ridicat'a 'intre imaginile constituente, rezult\ia nd.
-Un alt lucru 'important 'in cazul acestor scene este tipul de imagini constituente:
-imaginile constituente prezint'a texturi complexe, rezult\ia nd 'intr-un num'ar mai ridicat de
-puncte potrivite, ceea ce prezint'a un avantaj 'in cazul reconstruc'tiei. La fel de
-important'a este 'si scala scenei, aceasta fiind de c'a'tiva metri, evaluarea acestei
-scene nefiind a'sa strict'a ca 'si 'in cazul unor scene de scal'a mai mic'a. De men'tionat este
-'si faptul c'a subsetul de date con'tine 54 (conform tabelului
-\ref{tab:ch5:dataset-statistics}) de imagini, astfel 'influent\ia nd algoritmul de 'inregistrare
-a imaginilor, eroarea acumulativ'a nefiind propagat'a 'in acea'si m'asura ca 'si 'in cazul altor
-seturi de date mai mari. Desigur, si separabilitatea scenelor (3 conform tabelului
-\ref{tab:ch5:dataset-statistics}) constituent ajut'a la ob'tinerea unui scor mai ridicat, subsetul
-actual prezent\ia nd astfel de scene.
 
 \begin{table}[H]
 
   \centering
   \caption{Scorurile rezultate pe setul de antrenare}
   \label{tab:ch5:train-set-score}
-  \resizebox{0.75\textwidth}{!}{%
+  \resizebox{0.65\textwidth}{!}{%
     \begin{tabular}{l S[table-format=2.2]}
       \toprule
       {Nume subset de date} & {scor} \\
@@ -147,6 +175,18 @@ actual prezent\ia nd astfel de scene.
     \end{tabular}
   }
 \end{table}
+
+Un alt lucru 'important 'in cazul acestor scene este tipul de imagini constituente:
+imaginile constituente prezint'a texturi complexe, rezult\ia nd 'intr-un num'ar mai ridicat de
+puncte potrivite, ceea ce prezint'a un avantaj 'in cazul reconstruc'tiei. La fel de
+important'a este 'si scala scenei, aceasta fiind de c'a'tiva metri, evaluarea acestei
+scene nefiind a'sa strict'a ca 'si 'in cazul unor scene de scal'a mai mic'a. De men'tionat este
+'si faptul c'a subsetul de date con'tine 54 (conform tabelului
+\ref{tab:ch5:dataset-statistics}) de imagini, astfel 'influent\ia nd algoritmul de 'inregistrare
+a imaginilor, eroarea acumulativ'a nefiind propagat'a 'in acea'si m'asura ca 'si 'in cazul altor
+seturi de date mai mari. Desigur, si separabilitatea scenelor (3 conform tabelului
+\ref{tab:ch5:dataset-statistics}) constituent ajut'a la ob'tinerea unui scor mai ridicat, subsetul
+actual prezent\ia nd astfel de scene.
 
 O alt'a categorie de subseturi este format din \tit{amy\_gardens} 'si \tit{fbk_vineyard}. Dup'a cum
 se poate vedea 'si 'in tabel, acest dou'a scene prezint'a un scor similar. Aceste dou'a subseturi
@@ -174,63 +214,82 @@ descrierii evalu'arii trecute se poate observa c'a sistemul curent de reconstruc
 limit'a vizibile 'in cazul 'in care acesta este aplicat 'intr-un context mai complex.
 
 \section{Compararea timpilor de procesare}
-O alt'a direc'tie de experimentare 'si cerecetarea a fost cea a performan'tiei computa'tionale.
-'In cadrul acestei lucr'ari au fost prezentate dou'a modalit'a'ti de reducere a costului
-computa'tional:
+O alt'a direc'tie de experimentare 'si cercetare a fost cea a performan'tiei
+computa'tionale. 'In cadrul acestei lucr'ari au fost prezentate 'si analizate
+dou'a modalit'a'ti distincte prin care poate fi redus costul computa'tional al
+procesului de reconstruc'tie:
 \begin{enumerate}
-  \item Rearanjarea unei arhitecturi de detec'tie 'si potrivire dens'a
-  \item Folosirea caracteristicii de tranzitivitate pentru a refolosi punctele detectate
-    'si potrivite.
+  \item Rearanjarea, respectiv restructurarea, unei arhitecturi de detec'tie
+    'si potrivire dens'a, astfel 'inc\ia t opera'tiile costisitoare s'a fie
+    efectuate o singur'a dat'a 'si reutilizate ulterior.
+  \item Folosirea caracteristicii de tranzitivitate pentru a refolosi punctele
+    deja detectate 'si potrivite, evit\ia nd astfel recalcularea acestora 'in
+    etapele ulterioare ale pipeline-ului.
 \end{enumerate}
-
 \input{tables/ch5/full-half.tex}
-
-A'sa dar 'in acest capitol va fi prezentat'a o compara'tie 'intre patru tipuri de configur'ari
+A'sadar, 'in acest capitol va fi prezentat'a o compara'tie 'intre
+patru tipuri de configur'ari experimentale, fiecare dintre acestea combin\ia nd
+'in mod diferit cele dou'a modalit'a'ti de optimizare men'tionate anterior:
 \begin{enumerate}
-  \item Detec'tia 'si potrivirea executat'a 'intr-un singur pas folosind modelul
-    \tit{mast3r} - prima coloan'a din tabelul \ref{tab:data}
-  \item Detec'tia 'si potrivirea executat'a 'intr-un singur pas folosind modelul \tit{mast3r} plus
-    folosirea tranzitivit'a'tii - a doua coloan'a din tabelul \ref{tab:data}
-  \item Detec'tia 'si potrivirea executat'a 'in doi pa'si folosind modelul \tit{mast3r} -
-    a treia coloan'a
-  \item Detec'tia 'si potrivirea executat'a 'in doi pa'si folosind modelul \tit{mast3r}
-    plus folosirea
-    tranzitivit'a'tii - a patra coloan'a
+  \item Detec'tia 'si potrivirea executate 'intr-un singur pas, folosind
+    modelul \tit{mast3r} — corespunz'atoare primei coloane din tabelul
+    \ref{tab:data}.
+  \item Detec'tia 'si potrivirea executate 'intr-un singur pas, folosind
+    modelul \tit{mast3r}, la care se adaug'a folosirea propriet'a'tii de
+    tranzitivitate — corespunz'atoare celei de-a doua coloane din tabelul
+    \ref{tab:data}.
+  \item Detec'tia 'si potrivirea executate 'in doi pa'si, folosind modelul
+    \tit{mast3r} — corespunz'atoare celei de-a treia coloane din tabelul
+    \ref{tab:data}.
+  \item Detec'tia 'si potrivirea executate 'in doi pa'si, folosind modelul
+    \tit{mast3r}, la care se adaug'a folosirea propriet'a'tii de
+    tranzitivitate — corespunz'atoare celei de-a patra coloane din tabelul
+    \ref{tab:data}.
 \end{enumerate}
-
-Deoarece timpul de procesare al configura'tiei ce foloses'ste modelul de detec'tie
-'intr-un singur pas este unul ridicat, 'in set'arile experimentului au fost impuse cel
-mult 500 de perechi propuse, astfel fiind posibil'a executarea experimentului pentru
-detec'tia 'intr-un sigur pas. Pentru celelalte cazuri set'arile sunt identice, diferent'a
-const\ia nd doar 'in modulul folosit pentru crearea grafului de scen'a.
-
-Dup'a cum se poate vedea 'si 'in tabelul \ref{tab:data}, cel mai mare timp de procesare este
-dat de configurarea ce folose'ste doar modulul de detec'tie 'intr-un singur pas.
-Prin ad'augarea modulului de tranzitivitatea, constul computa'tional prezint'a o reducere
-de aproape 10\%. Desigur, aceast'a reducere a costul computa'tional aduce 'si un impact asupra
-acurate'tei reconstruc'tiei, unde se observ'a o sc'adere de c'ateva zecimi.
-
-Pentru cea de a treia consfigura'tie se poate vedea o reducere semnificativ'a a costului
-computa'tional, 'in
-unele cazuri, acesta ajung\ia nd la reduceri de 40\%, cea mai mare fiind de aproape 70\% 'in cazul
-setului de date \tit{imc2023\_heritage}. Un mare procent al acestui cost computa'tional este dat
-de timpul de 'inc'arcare a imaginilor 'in memorie. Setul de date \tit{imc2023\_heritage} con'tine
-imagini cu rezolu'tie ridicat'a, comparativ cu restul subseturilor de date. Desigur, 'si 'in
-cazul alto seturi de date, un procent mare vin din cazuza 'inc'ar'carii. Dup'a cum se va
-vedea 'in 'urm'urm'atoare sec'tiune, codificarea prezint'a doar 30\% din timpul de
-procesare. 'In materie
-de acurate'te, acest'a configura'tie este similar'a cu prima configura'tie, 'ins'a 'si aici
-apar anumite diferen'te. Acest tip de rearanjare se a'steapt'a s'a fie nedetructiv'a,
-neiflune't\ia nd
-rezultatul final. Desigur aceste diferen'te pot proveni 'si din cauza unor greseli de configurare
-a valorii aleatoare ini'tiale - aceasta se folose'ste 'in diferite stagii ale
-pipeline-ului: de exemplu, verificarea
-pe baz'a de \tit{RANSAC}.
-
-Ultimul de configurare folose'ste ambele modalit'a'ti  de reducere a costlului. Dup'a cum
-se poate observa, aceas'ta prezint'a cel mai mic timp de procesare. Comparativ cu cazul configura'tiei 'in
-doi pa'si, sc'derea timpul de procesare fiind de oridnul zecilor de secunde. Se poate observa c'a
-aceast'a c\ia 'stigul de performan't'a este prezent 'in cazul fiec'arui set de date.
+Deoarece timpul de procesare al configur'arii care folose'ste modelul de
+detec'tie 'intr-un singur pas este considerabil mai ridicat dec\ia t 'in
+celelalte cazuri, 'in set'arile experimentului a fost impus'a o limit'a de cel
+mult 500 de perechi propuse, astfel 'inc\ia t s'a fie posibil'a finalizarea,
+'intr-un timp rezonabil, a experimentului corespunz'ator detec'tiei 'intr-un
+singur pas. Pentru celelalte trei configur'ari, set'arile experimentale au
+fost p'astrate identice, singura diferen'ta const\ia nd 'in modulul folosit
+pentru crearea grafului de scen'a.
+Dup'a cum se poate observa 'si 'in tabelul \ref{tab:data}, cel mai mare timp de
+procesare este generat de configurarea care folose'ste exclusiv modulul de
+detec'tie 'intr-un singur pas, f'ar'a nicio alt'a optimizare suplimentar'a.
+Prin ad'augarea modulului de tranzitivitate peste aceast'a configurare de
+baz'a, costul computa'tional prezint'a o reducere de aproape 10\%. Desigur,
+aceast'a reducere a costului computa'tional aduce, totodat'a, 'si un impact
+negativ asupra acurate'tei reconstruc'tiei, unde se observ'a o sc'adere de
+c\ia teva zecimi.
+Pentru cea de-a treia configurare se poate observa o reducere semnificativ'a
+a costului computa'tional, ajung\ia nd, 'in unele cazuri, la reduceri de
+aproximativ 40\%, cea mai mare reducere 'inregistrat'a fiind de aproape 70\%
+'in cazul setului de date \tit{imc2023\_heritage}. Un procent important din
+acest cost computa'tional este reprezentat de timpul necesar 'inc'arc'arii
+imaginilor 'in memorie. Setul de date \tit{imc2023\_heritage} con'tine imagini
+cu o rezolu'tie considerabil mai ridicat'a 'in compara'tie cu restul
+subseturilor de date folosite 'in experimente, ceea ce explic'a reducerea mai
+pronun'tat'a observat'a 'in acest caz. Desigur, 'si 'in cazul celorlalte
+seturi de date, o propor'tie important'a din timpul total provine tot din
+procesul de 'inc'arcare a imaginilor. Dup'a cum se va ar'ata 'in sec'tiunea
+urm'atoare, etapa de codificare reprezint'a doar aproximativ 30\% din timpul
+total de procesare. 'In ceea ce prive'ste acurate'tea, aceast'a configurare
+este similar'a cu prima configurare prezentat'a, 'ins'a 'si aici apar anumite
+diferen'te minore. Acest tip de rearanjare a arhitecturii se a'steapt'a s'a
+fie nedistructiv, adic'a s'a nu influen'teze rezultatul final al
+reconstruc'tiei. Desigur, aceste diferen'te minore pot proveni 'si din cauza
+unor eventuale inconsecven'te 'in configurarea valorii aleatoare ini'tiale
+(\textit{seed}) — aceasta fiind folosit'a 'in diferite etape ale
+pipeline-ului, cum ar fi, de exemplu, verificarea geometric'a bazat'a de \tit{RANSAC}.
+Ultima configurare folose'ste ambele modalit'a'ti de reducere a costului
+computa'tional prezentate anterior. Dup'a cum se poate observa, aceasta
+prezint'a cel mai mic timp de procesare dintre toate cele patru configur'ari
+analizate. Comparativ cu configurarea executat'a 'in doi pa'si f'ar'a
+folosirea tranzitivit'a'tii, sc'aderea timpului de procesare este de ordinul
+zecilor de secunde. Se poate observa, de asemenea, c'a acest c\ia 'stig de
+performan't'a este consecvent, fiind prezent 'in cazul fiec'arui set de date
+analizat.
 
 \section{Reducerea timpului de procesare prin folosirea memoiz'arii}
 
@@ -283,7 +342,7 @@ r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doar de num'arul 
 \begin{figure}[H]
   \centering
 
-  \resizebox{0.8\textwidth}{!}{%
+  \resizebox{0.9\textwidth}{0.55\textwidth}{%
     \begin{tikzpicture}
       \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
 
@@ -326,10 +385,32 @@ r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doar de num'arul 
   \label{fig:ch5:layer-timings-onw-step}
 \end{figure}
 
+Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor ajunge
+s'a reprezinte aproximativ 30\%
+30% din timpul total de procesare, acest procent reduc'andu-se
+la mai pu'tin de 10\%
+conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. De asemenea, se
+poate observa 'si faptul c'a costul codific'arii este constant pe tot
+parcursul execu'tiei, acest lucru 'insemn'and c'a 'in cazul 'in care avem pu'tine perechi,
+codificatorul este executat 'si pentru imaginile ce nu vor fi folosite ulterior pentru
+decodificare, astfel irosind resurse computa'tionale 'in mod inutil.
+Bine'in'teles, 'in acest
+caz se poate opta pentru o strategie lene'sa de calculare a codific'arii, codificarea
+fiind executat'a
+doar 'in cazul 'in care o anumit'a imagine este efectiv necesar'a pentru decodificare,
+fiind mai apoi salvat'a 'in memorie pentru a fi refolosit'a 'in cazul 'in care aceasta apare
+'intr-o alt'a pereche.
+Pe l'ang'a costul codificatorilor, 'in aceste figuri poate fi observat 'si costul
+computa'tional al celorlalte dou'a niveluri. 'In cazul modelului \tit{mast3r}, nivelul de
+decodificare 'si cel de extragere a punctelor potrivite prezint'a un procent comparabil
+din timpul total, fiind u'sor 'inclinat c'atre acesta din urm'a, nivelul de extragere.
+Acest ultim pas depinde de rezolu'tia de e'santionare
+(sampling), aceasta fiind cea care influen'teaz'a costul computa'tional.
+
 \begin{figure}[H]
   \centering
 
-  \resizebox{0.8\textwidth}{!}{%
+  \resizebox{0.9\textwidth}{0.55\textwidth}{%
     \begin{tikzpicture}
       \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
 
@@ -371,79 +452,60 @@ r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doar de num'arul 
   \label{fig:ch5:layer-timings-two-step}
 \end{figure}
 
-Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor ajunge
-s'a reprezinte aproximativ $30\%$ din timpul total de procesare, acest procent fiind redus la
-mai pu'tin de $10\%$ conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. De asemenea, se
-poate observa 'si faptul c'a costul codific'arii fiind constant pe tot
-parcursul execu'tiei, acest lucru 'insemn\ia nd c'a 'in cazul 'in care avem pu'tine perechi,
-codificatorul este executat 'si pentru imaginile ce nu vor fi folosite ulterior pentru
-decodificare, astfel irosind resurse computa'tionale 'in mod inutil. Bine'in'teles, 'in acest
-caz se poate opta pentru o strategie lene'sa de calculare a codific'arii, condificare
-fiind executat'a
-doar 'in cazul 'in care o anumit'a imagine este efectiv necesar'a pentru decodificare,
-fiind mai apoi salvat'a 'in memorie pentru a fi refolosit'a 'in cazul 'in care aceasta apare
-'intr-o alt'a pereche.
-Pe l\ia nga costul codificatorilor, 'in aceste figuri poate fi observat 'si costul
-computa'tional al celorlalte dou'a niveluri. 'In cazul modelului \tit{mast3r}, nivelul de
-decodificare 'si cel de extragere a punctelor potrivite prezint'a un procent comparabil
-din timpul total, fiind pu'tin 'inclinat c'atre acest din urm'a nivel, cel de extragere.
-'In cazul modelului \tit{mast3r}, acest ultim pas depinde de rezolu'tia de e'santionare
-(sampling), aceasta fiind cea care influen'teaz'a costul computa'tional.
-
 \section{Num'arul de perechi recuperate folosind transitivitatea}
-Un al doilea prodeceu de reducere a costului computa'tional este aplicarea tranzitivit'a'tii,
-astfel potrivirile pentru o anumit'a pereche fiind reciclate, potrivirea dens'a fiind
-omis'a, acest lucru aduc\ia nd un c\ia 'stig computa'tional. Deoarece potrivirile nefiind
-personalizate pentru o anumit'a pereche, acurate'tea punctelor este 'si la r\ia ndul el
-afectat'a, astfel impact\ia nd recostruc'tia final'a. 'In urm'atoarele subcapitole vor prezentate fi
-experimentele f'acute pentru a ilustra avantajele 'si dez avantajele folosirii pripriet'a'tii
-de tranzitivitate.
 
+Un al doilea procedeu de reducere a costului computa'tional este aplicarea
+tranzitivit'a'tii, prin intermediul c'areia potrivirile pentru o anumit'a pereche de
+imagini sunt reciclate, iar etapa de potrivire dens'a este omis'a, acest lucru aduc'and
+un c'a'stig computa'tional. 'Ins'a, 'intruc'at potrivirile ob'tinute astfel
+nu sunt personalizate 'in mod specific pentru fiecare pereche 'in parte, acurate'tea
+punctelor rezultate este, la r'andul ei, afectat'a, aspect ce influen'teaz'a, 'in cele
+din urm'a, calitatea reconstruc'tiei finale. 'In subcapitolul urm'ator va fi prezentat'a
+'intr-o manier'a de compara'tie procentul perechilor recuperate prin folosirea tranzitivit'a'tii.
 \subsubsection{Configurare experiment}
 
-Setul de date folosit pentru realizarea acestui experiment este \tit{IMC2025-ongoing}: compus
-din 13 sub seturi de date.  Num'arul imaginilor ce altc'atuiesc difer'a de la un subset de date
-la altul. Acest artificiu de calculare a potrivirilor este aplicat la nivelul perechilor de imagini,
-as'adar acest experiment este executat pentru fiecare subset de date configurat s'a propune cel mult
-\todo{schimba s'a fie rulat pentru un set mai mare de perechi}\tbf{1000} de perechi. Scopul acestui
-experiment este oferi o prezentarea 'in cea ce prive'ste num'arul de potriviri reciclate
-'si impactul acestora 'in ceea ce prive'ste performa'tna 'si timpul de procesare. 'In
-\figg{\ref{fig:ch5:merged-vs-matched-stacked}} este prezentat'a 'intr-o manier'a vizual'a
-rezultatul experimentului.
+Setul de date folosit pentru realizarea acestui experiment este cel din cadrul
+competi'tiei \imco(o prezentare a acestuia se afl'a 'insec'tiunea \ref{tab:ch5:dataset-statistics})
+Procedeul de calculare a potrivirilor prin tranzivitate este aplicat la nivelul
+perechilor de imagini, a'sadar acest experiment este executat pentru fiecare subset de
+date, configurat astfel 'inc'at s'a propun'a cel mult  1000 de perechi. Scopul
+acestui experiment este de a oferi o prezentare cu privire la num'arul de potriviri
+reciclate comparativ cu cele potrivite dens. 'In
+\figg{\ref{fig:ch5:merged-vs-matched-stacked}} este prezentat'a, 'intr-o manier'a
+vizual'a, rezultatul acestui experiment.
 
-'In \figg{\ref{fig:ch5:merged-vs-matched-stacked}} se pot observa diferen'te considerale 'intre
-num'arul de perechi tranzitive 'si num'arul de perechi potrivite de la un set de date la
-altul. Se poate observa c'a anumite subseturi de date prezint'a similarit'a'ti c\ia nd vine vorba de
-diferent'a 'intre num'arul potrivirilor tranzitive 'si a celor potrivite. O posibil'a explica'tie
-al acestui fenomem poate s'a fie explicat'a prin natura scenelor 'si a direc'tie de observare.
-Se poate observa un trend similar 'in cazul \tit{pt\_stpeters\_ stpauls},
-\tit{pt_brandenburg_british_buckingham},
-\tit{pt\_piazzasanmarco\_grandplace}, 'si \tit{pt\_sacrecoeur\_trevi\_tajmahal}. O
-posibil'a explica'tie 'in acest caz poate s'a fie natura scenei: aceste scene sunt de
-o scal'a mai ridicat'a, fiecare con'ti\ia nd monumente, asta 'insemn\ia nd c'a
-scenele sunt concentrate asupra unui obiect. Chiar dac'a pozi'tiile camerelor sunt
-diferite, acestea sunt concentrate asupra acelui'asi obiect. Un alt aspect important
-este dat de scala scenei. Chiar dac'a camerele prezint'a transla'tii considerabile, obiectul
-princiupal al scenei fiind vizibil, lucru ce duce la verificarea geometriei
-geometrice. Un alt aspect este orientarea camerelor fa't'a de
-scen'a; 'in cazul seturilor enumerate, camerele sunt orientat'a 'in aceea'si
-direc'tie, monumentele fiind fotografiate doar din partea frontal'a, asta cresc\ia n
-sansa ca dou'a imagini s'a prezinte un nivel ridicat de covisibilitate.
+'In \figg{\ref{fig:ch5:merged-vs-matched-stacked}} se pot observa diferen'te
+considerabile 'intre num'arul de perechi tranzitive 'si num'arul de perechi potrivite, de
+la un set de date la altul. Se poate observa c'a anumite subseturi de date prezint'a
+similarit'a'ti 'in ceea ce prive'ste diferen'ta dintre num'arul potrivirilor tranzitive
+'si cel al potrivirilor directe. O posibil'a explica'tie a acestui fenomen poate fi
+g'asit'a 'in natura scenelor 'si 'in direc'tia de observare a acestora.
 
-O alt'a categorie de subseturi de date este formata din \tit{imc2024 lizard pond},
-\tit{mc2024\_dioscuri\_baalshamin}, \tit{imc2023\_heritage},
-\tit{mc2023\_theather\_imc2024\_church},
-\tit{mc2023\_haiper}; acest'a categorie este format'a din camere ce privesc obiectul
-scenei din mai multe direc'tie, nu
-doar din cea frotal'a, astfel reciclarea nereu'si s'a recicleze a'sa de multe puncte,
-comparativ cu cazul anterior.
+Se poate observa un trend similar 'in cazul subseturilor \tit{pt\_stpeters\_stpauls},
+\tit{pt\_brandenburg\_british\_buckingham}, \tit{pt\_piazzasanmarco\_grandplace} 'si
+\tit{pt\_sacrecoeur\_trevi\_tajmahal}. O posibil'a explica'tie, 'in acest caz, este dat'a
+de natura scenei: aceste scene sunt de o scal'a mai ridicat'a, fiecare con'tin'and c'ate
+un monument, ceea ce 'inseamn'a c'a scenele sunt concentrate asupra unui singur obiect
+central. Chiar dac'a pozi'tiile camerelor difer'a de la o imagine la alta, acestea
+r'am'an concentrate asupra aceluia'si obiect.  Un alt aspect relevant este orientarea
+camerelor fa't'a de scen'a; 'in cazul seturilor enumerate mai sus, camerele sunt
+orientate, 'in general, 'in aceea'si direc'tie, monumentele fiind fotografiate aproape
+exclusiv din partea frontal'a, aspect ce cre'ste 'sansele ca dou'a imagini oarecare s'a
+prezinte un nivel ridicat de covizibilitate.
 
-Prezent\ia nd un procent similar cu cazul anterion, imginile din subseturile
-\tit{bk\_vineyard}, \tit{stairs}, \tit{amy\_gardens} prezint'a texturi minimaliste
-sau repetitive, fiind mai dificil de potrivit din cauza posibilelor ambiguit'a'ti.
+O alt'a categorie de subseturi de date este format'a din \tit{imc2024\_lizard\_pond},
+\tit{imc2024\_dioscuri\_baalshamin}, \tit{imc2023\_heritage},
+\tit{imc2023\_theather\_imc2024\_church} 'si \tit{imc2023\_haiper}; aceast'a categorie
+este format'a din scene 'in care camerele privesc obiectul din mai multe direc'tii, nu
+doar din cea frontal'a, astfel 'inc'at procesul de reciclare nu reu'se'ste s'a recicleze
+la fel de multe puncte, comparativ cu cazul discutat anterior.
 
-Setul de date \tit{ETs} este o anomalie 'in cazul actual deoarece acesta este format doar
-din 22 de imagini, dup'a cum se paote vedea 'si 'in \ref{tab:ch5:dataset-statistics}
+Prezent'and un procent similar cu cazul anterior, imaginile din subseturile
+\tit{bk\_vineyard}, \tit{stairs} 'si \tit{amy\_gardens} prezint'a texturi minimaliste sau
+repetitive, fiind astfel mai dificil de potrivit din cauza ambiguit'a'tilor poten'tiale
+pe care aceste tipuri de texturi le pot genera. Setul de date \tit{ETs} reprezint'a o
+anomalie 'in cazul de fa't'a, deoarece acesta este format din doar 22 de imagini, dup'a
+cum se poate observa 'si 'in tabelul \ref{tab:ch5:dataset-statistics}.
 
 \begin{figure}[H]
   \centering
@@ -549,6 +611,7 @@ nu este f'acut public. Desigur, statistica prezentat'a 'in tabelul
 \ref{tab:ch5:dataset-statistics} poate s'a nu fie valabil'a pentru cazul setului de evaluare.
 
 \subsection{Criteriul de evaluare}
+\label{section:criterion}
 
 Reconstruc'tia presupune calcularea unor puncte tridimensionale ce corespund scenei 'si
 calcularea paremetrilor extrinseci 'si intrinseci. 'In cadrul competi'tiei \imco , scopul
