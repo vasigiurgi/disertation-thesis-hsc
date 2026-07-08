@@ -1,30 +1,35 @@
-\chapter{Obiectivele cercetării: 5-10\% cca 2.5-5}
+\chapter{Obiectivele cercetării}
 \label{ch2}
 
-Dup'a cum a fost prezentat 'in capitolul precedent, reconstruc'tia scenelor 'intr-un context
-real prezint'a mai multe provoc'ari; gestionarea mai multor scene prezente 'intr-un set de
-date, reconstruc'tia scenelor unde imaginile prezint'a preponderent texturi minimaliste,
-seturi imense de date, 'si lista poate continua. 'In cadrul acestei lucr'ari se vrea explorarea
-primelor dou'a aspecte, anume: mai multe scene 'intr-un set de date 'si scene cu texturi minimaliste.
-Seturile de date din cadrul \imcofootnote  prezint'a cerin'tele necesare experiment'arii 'in
-contextul eviden'tiat anterior. Dup'a cum este de a'steptat 'in cazul unei competi'tii,
-scopul principal este ob'tinerea unei metrici c'at mai mari; 'in cazul de fa't'a este
-vorba de \tbit{mean Average Accuracy} \tbf{(mAA)} - \tbf{TODO: ADD a reference to a part
-for maa}o s'a fie explicat'a 'in urm'atoarele capitole.
-\tbf{TODO: obiectiv principal}
+Reconstruc'tia scenelor 'intr-un context real prezint'a mai multe provoc'ari; gestionarea
+mai multor scene prezente 'intr-un set de date, reconstruc'tia scenelor unde imaginile
+prezint'a preponderent texturi minimaliste, existen'ta mai unor zgomote (\tit{outliers}),
+scenele fiind
+din interior sau exterior, scalele scenelor fiind pariabile (unele prezent\ia nd scale de
+centimetri, altele de sute de metri). 'In cadrul acestei lucr'ari se vrea dezvoltarea
+unui sistem de reconstruc'tie aplicabil 'in astfel de condi'tii. Un set de date ce prezint'a
+provoc'arile enumerate mai sus se poate reg'asi 'in cadrul competi'tiei \imcofootnote.
+Pentru evaluarea rezultatelor, 'in cadrul competi'tiei se foloseste un criteriu ce combin'a
+\tit{mean Average Accuracy (MAA)} 'si o metric'a de \tit{clustering} - o descriere mai detaliat'a
+a setului de date 'si a criteriului de evaluare se reg'ase'ste 'in sec'tiunea
+\ref{section:criterion}.
 
-\tbf{TODO: obiective secundare}
+A'sadar, obiectul pricipal al acestei lucr'ari este dezvoltarea unui sistem de
+reconstruc'tie pe baza misc'arii camerei \tit{(Structure from Motion - SfM)} aplicabil
+'in condi'tiile enumerate mai sus.
+Acest obiectiv cuprinde 'si evaluarea acetui sistem folosind metrica descris'a 'in
+\ref{section:criterion}.
 
-Pentru a atinge un scor mai mare, principalele direc'tii de experimentare 'si cercetare
-vor fi urm'atoarele:
-
-\begin{itemize}
-  \item Folosirea 'si evaluarea abord'arilor de calcularea potrivirilor folosind metode dense.
-  \item Evaluarea 'si experimentarea cu diferite configur'ari cand vine vorba de pasul de
-    propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
-\end{itemize}
-
-'In continuare se va explica mai 'in detaliu fiecare obiectiv de cercetare.
+Pe l\ia ng'a obiectivul principal, aceast'a lucrare prezint'a 'si dou'a obiective
+secundare, axate pe
+o component'a de potrivire al unui \tit{pipeline} de reconstruc'tie:
+\begin{enumerate}
+  \item Prezentarea 'si experimentarea cu un procedeu de folosire al unui model de
+    detectare 'si potrivire dens'a a imaginilor
+  \item Prezentarea 'si experimentarea cu un procedeu de reducere a timpului de procesare
+    'in cazul folosirii
+    modelelor de detec'tie 'si potrivire dens'a a imaginilor.
+\end{enumerate}
 
 \begin{figure}[h]
   \centering
@@ -61,7 +66,8 @@ vor fi urm'atoarele:
     minimum width=3cm, minimum height=1cm}]
     \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
     \node (pairing)        at (7, 0)  [fill=yellow!20] {Propunerea perechilor};
-    \node (dense_matching)       at (10, -1.6)    [fill=yellow!20, text width=7.5cm] {Potrivirea dens'a a
+    \node (dense_matching)       at (10, -1.6)    [fill=yellow!20, text width=7.5cm]
+    {Potrivirea dens'a a
     perechilor (Extragere punctelor este implicit'a)};
     \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
     \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
@@ -80,61 +86,85 @@ vor fi urm'atoarele:
   \label{fig:ch2:dense-matching-pipeline}
 \end{figure}
 
-\subsubsection{Folosirea 'si evaluarea abord'arilor de calculare a potrivirilor folosind
-metode dense}
+\subsubsection{Obiectivul principal: Dezvoltarea unui sistem de reconstruc'tie 3D bazat
+pe mi'scarea camerei - Structure from Motion (\tit{SfM})}
 \label{subsec:metode-dense}
-Potrivit exemplific'arilor prezentate 'in capitolul precedent, metodele dense de
-detectare a punctelor saliente prezint'a avantaje fa'ta de metodele de detec'tie 'in doi
-pa'si. Avantajul cel mai proeminent este detec'tia punctelor 'in imaginile cu texturi mai
-pu'tin complexe. 'Ins'a acest avantaj este balansat de costul mare de computa'tie -
-computa'tia punctelor 'si a potrivirilor pentru un numar mare de perechi de imagini devine
-costisitor. Astfel, pentru a putea valorifica aceast'a metod'a, anumite lucruri trebuie s'a
-fie 'imbun'at'a'tite.
 
-Av\ia nd 'in vedere c'a un sistem \sfmb (dup'a cum se poate vedea 'in
-\figg{\ref{fig:two-steps-pipeline}})  'intr-o form'a de pipeline, pasul de detec'tie 'si
-potrivire este direct influen'tat de pasul precedent, 'si anume pasul de propunere a
-perechilor de imagini - acest tip de 'imbun'at'a'tire va fi explicitat 'in
-\secc{\ref{subsec:propunere-perechi}}. O alt'a variant'a de 'imbun'at'a'tire este a'ctionarea
-asupra pasului de detec'tie 'si potrivire. 'In cadrul acestei lucr'ari se vor explora urm'atoarele:
+Sistemele de reconstruc'tie \tit{SfM} prezint'a o arhitectur'a de tip \tit{pipeline}, fiecare
+component'a fiind responsabil'a de un anumit astpect, acestea prezent\ia nd un grad de
+separare ridicat. Arhitectura standard poate s'a fie abstractizat'a prin cele 5
+componente prezentate 'in \figg{\ref{fig:ch2:two-steps-pipeline}}. 'In cadrul acestei
+lucr'ari, dezvoltarea sistemului pleac'a de la arhitectura de baz'a, alter\ia nd
+submodulele astfel 'inc'at reconstruc'tia rezultat'a s'a maximizeze criteriul prezentat
+'in \imcofootnote. Pentru a validate alegerile f'acute 'in timpul dezvolt'arii, sistemul
+trebuie evaluat folosind un set de date de test, acestea nefiind folosite 'in timpul
+dezvolt'arii. De men'tionat faptul c'a dezvoltarea unui astfel de sistem nu presupune
+antrenare unui model de 'inv'a'tare profund'a, ci folosirea celor deja antreante, fiind
+nevoie doar de rearanjarea sau restructurarea acestora.
+
+\subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
+detec'tie 'si potrivire dens'a 'intre dou'a imagini}
+
+Spre deosebire de modelele de detec'tie 'si potrivire rar'a (\tit{sparse}), cele de tipul
+dens prezint'a un avantaj 'in ceea ce prive'ste densitatea punctelor. Aceast'a proprietate
+este, mai ales, important'a 'in cazul scenelor alc'atuite din imagini cu textur'a minimalist'a.
+Deoarece modul de functionare a detectoarelor rare se bazeaz'a pe detec'tia unor puncte proemintente
+dintr-o imagine, acestea dau gre's 'in momentul 'in care imaginile nu prezint'a astfel de
+puncte, ceea ce este valabil 'in cazul texturilor minimaliste.  A'sadar, prin folosirea unor
+astfel de modele se urm'are'ste cre'sterea nivelului de acurate'te 'in cazul reconstruc'tiei.
+
+Datorit'a faptului c'a aceste modele sunt proiectate s'a func'tioneze pe o pereche de imagini,
+este nevoie ca arhitectura standard de reconstruc'tie (fiind bazat'a pe detec'tia 'si
+potrivirea rar'a)  s'a fie modificat'a, astfel 'inc'at s'a faciliteze folosirea abord'arilor
+dense. O diferent'a structural'a 'intre un sistem bazat pe potrivirea rar'a 'si un sistem
+bazat pe potrivirea dens'a se poate observa 'in figurile \ref{fig:ch2:two-steps-pipeline}
+'si \ref{fig:ch2:dense-matching-pipeline}, unde modulul de extragerea punctelor 'si modulul
+de potrivire este 'inlocuit cu un singur modul.
+
+\subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
+detec'tie 'si potrivire dens'a 'intre dou'a imagini}
+
+Avantajul modelelor  dense vine din faptul c'a acestea se folosesc de o pereche de imagini
+pentru a detecta 'si potrivi punctele de leg'atur'a, astfel ptrivirile fiind
+personalizate pentru perechea 'in cauz'a, rezult\ia nd 'in putere de reprezentare
+ridicat'a. 'Ins'a,  prin aceast'a dependen't'a de perechile de imagini, aplicarea acestora
+'intr-un sistem \tit{SfM} duce la un cost computa'tional
+mai ridicat dec\ia t 'in cazul metodelor rare. Pentru a combate dezavantajul
+computa'tional,  'in cadrul acestei lucr'ari vor fi explorate dou'a direc'tii de reducere
+a costului:
+
 \begin{itemize}
-  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Avantajul
-    detect'arii dense vine din faptul c'a fiecare detectare 'si potrivire personalizat pe o
-    pereche de imagini, 'ins'a acest lucru aduce 'si dezavantajul performan'tei. Dup'a cum
-    ii spune 'si numele, detectarea dens'a rezult'a 'intr-un numar mare de puncte, astfel
-    c\ia nd vine vorba de perechi ce se afla 'intr-o relatie de tranzitivitate; dac'a avem
-    potrivirea calculat'a pentru perechile (\textit{A, B}) 'si (\textit{B, C}), atunci se poate
-    'incerca refolosirea punctelor pentru perechea (\textit{A, C}), nefiind necesar'a folosirea
-    modelului de potrivire dens'a. Proprietatea de tranzitivitate poate s'a fie aplicat'a
-    pe o 'inl\ia n'tuire de mai multe perechi. Desigur, aceste aspecte vor fi supuse
-    experiment'arii.
   \item \textbf{Modificarea arhitecturii astfel 'inc\ia t reprezent'arile interne s'a fie
-    refolosite} - Dup'a cum se poate vedea in \cite{dust3rgeometric3dvisionwang2024},
-    \cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024},
-    \cite{groundingimagematching3dleroy2024} - lista poate continua - 'in preponderen'ta,
-    arhitectura adaptat'a este un tip de \tit{encoder-decoder}; partea de \tit{encode} fiind aplic'at'a
-    pe imagini 'intr-o manier'a similar'a cu re'telele siameze, iar partea de
-    \tit{decoder} fiind aplicat'a 'intr-o
-    manier'a de \tit{cross-attention}. Profit\ia nd de faptul c'a imaginile nu
-    interac'tioneaz'a 'intre ele c\ia nd vine vorba de \tit{encoder}, este 'indeajuns ca
-    partea de \tit{encoder} s'a fie aplicat'a doar o singur'a dat'a pe imagini, dup'a
-    care, pe reprezent'arile rezultate 'in urma modului \tit{encoder} s'a fie aplicat
-    modulul de potriviri - modulul ce con'tine componenta de \tit{cross-encoder}. Bine'inteles,
-    memoizarea poate s'a fie aplicat'a 'intr-un mod 'si mai granular, dar 'in cazul acestei lucr'ari
-    se va aplica doar la nivelul modulului de \tit{encoder}.
+    refolosite} - Modelele de detec'tie 'si potrivire a punctelor sunt proiectate s'a func'tioneze
+    'intr-un context stereo, astfel aplicarea acestora 'intr-un context \tit{SfM} poate duce la o
+    utilizare neoptim'a. Pentru aplicare optim'a a acestor modele 'intr-un context
+    \tit{SfM}, aceste modele dense vor fi rearanjate astfel 'inc\ia t s'a se potriveasc'a cu modul
+    de execu'tie al sistemelor incrementale existent.
+
+    Modele de tipul dens prezint'a o arhitectur'a de tipul \tit{encoder-decoder}: partea
+    de codificare fiind aplicat'a pe imagini 'intr-o manier'a similar'a cu re'telele
+    siameze, iar partea de decodificare fiind aplicat˘a 'intr-o manier'a de
+    cross-attention, fiind nevoie de dou'a imagini.  Acest lucru poate fi observat 'in
+    lucr'arile \cite{groundingimagematching3dleroy2024},
+    \cite{edstedt2022dkmdensekernelizedfeature},
+    \cite{edstedt2023romarobustdensefeature}.  O structur'a
+    similar'a prezint'a si modelele de potrivire rar'a (\tit{sparse}), difern'ta f'ac\ia
+    nd-o un modul de extragere a punctelor proeminente. A'sadar, obiectivul actual presupune
+    restructurarea unei metode dense astfel 'inc'at aplicarea s'a fie similar'a cu cea
+    rar'a \tit{sparse}: aplicarea codific'arii doar la nivel de imagine, decodificarea
+    fiind aplicat'a
+    la nivel de pereche, astfel costul redus vine din num'arul redus de execut'arii al submodulului
+    de codificare.
+  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Cel de al doilea procedeu
+    de reducere a costului computa'tional se leag'a de densitatea puntectelor detectate
+    'si potrivite. Pentru a reduce costul computa'tional al unui sistem \tit{SfM} bazat pe detector
+    dense, se va folosi proprietatea de tranzitivitate a punctelor. Acest lucru fiind posibil mai
+    ales 'in cazul potrivirii dense deoarece num'arul de puncte este mai mare 'si
+    punctele sunt uniform r'asp\ia ndite 'in imagine. Pentru aceast'a abordare este
+    nevoie de cel pu'tin
+    trei imagini: (\tit{A, B, C}). Dac'a perechile (\tit{A, B}) 'si (\tit{B, C}) prezint'a
+    potriviri, atunci se poate ca 'si perechea (\tit{A, C}) s'a prezinte perechi, aceatea
+    put\ia nd s'a fie recuperate prin trazitivitate, execu'tia modelul nefiind necesar'a. Deoarece
+    verificarea tranzitivit'a'tii este mai rapid'a dec'at execu'tia unui model, se presupune c'a
+    prin omiterea execu'tiei se poate reduce costul computa'tional.
 \end{itemize}
-
-\subsubsection{Evaluarea 'si experimentarea cu diferite configur'ari cand vine vorba de pasul de
-  propunere a perechilor de imagini 'si efectul acestora asupra reconstruc'tiei finale.
-}
-\label{subsec:propunere-perechi}
-
-Chiar dac'a se foloses'te o metod'a dens'a de calculare a detec'tiilor 'si a
-potrivirilor, dependent'a fa't'a de pasul de propunere a perechilor se m'are'ste; deoarece
-detec'tia dens'a este mai costisitoare dec'at cea rar'a, numarul de execu'tii a modului de
-potrivire este direct condi'tionat de pasul de propunere de perechi -
-este singurul pas de care depinde acest modul de potrivire, dup'a cum se poate vedea 'in
-\figgss{} \ref{fig:ch2:two-steps-pipeline} 'si \ref{fig:ch2:dense-matching-pipeline}. Astfel, pentru a
-putea restr\ia nge numarul de perechi este nevoie de experimentare cu mai multe modele de
-reprezentare 'si folosirea diferitelor euristici.
-
