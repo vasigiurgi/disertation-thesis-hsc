@@ -1,40 +1,57 @@
-\begin{table}[H]
-\caption{timings}
-\label{tab:data}
-\resizebox{\textwidth}{0.3\textwidth}{ \begin{tabular}{llrlrlrlr}
-\hline
- & \multicolumn{2}{c}{1 pas} & \multicolumn{2}{c}{1 pas + tranz} & \multicolumn{2}{c}{2 pa'si} & \multicolumn{2}{c}{2 pa'si+tranz} \\
-\hline
- & minute & scor & minute & scor & minute & scor & minute & scor \\
-\hline
-\hline
-pt\_stpeters\_stpauls & 09:43 & 4.53 & 05:58 & 4.29 & 05:35 & 5.27 & 04:21 & 2.54 \\
-\hline
-fbk\_vineyard & 08:20 & 6.18 & 07:17 & 6.18 & 04:51 & 6.18 & 04:46 & 6.18 \\
-\hline
-stairs & 11:34 & 15.89 & 09:32 & 12.62 & 05:41 & 15.89 & 05:24 & 12.62 \\
-\hline
-imc2023\_haiper & 12:11 & 66.86 & 10:11 & 66.10 & 05:11 & 67.11 & 04:56 & 66.86 \\
-\hline
-imc2023\_theather\_imc2024\_church & 10:17 & 17.59 & 08:04 & 17.59 & 05:18 & 18.18 & 04:47 & 18.77 \\
-\hline
-pt\_brandenburg\_british\_buckingham & 09:47 & 6.49 & 05:31 & 6.06 & 05:42 & 5.62 & 04:10 & 4.75 \\
-\hline
-ETs & 03:19 & 17.54 & 02:24 & 17.54 & 01:53 & 17.54 & 01:30 & 14.29 \\
-\hline
-amy\_gardens & 09:26 & 5.19 & 08:21 & 4.47 & 05:23 & 5.19 & 05:17 & 4.71 \\
-\hline
-pt\_piazzasanmarco\_grandplace & 09:51 & 8.00 & 07:29 & 7.43 & 05:29 & 8.00 & 04:59 & 4.23 \\
-\hline
-imc2023\_heritage & 32:05 & 14.26 & 27:08 & 12.21 & 07:05 & 14.26 & 06:56 & 9.38 \\
-\hline
-pt\_sacrecoeur\_trevi\_tajmahal & 10:16 & 7.03 & 07:09 & 6.93 & 05:57 & 5.55 & 05:03 & 6.18 \\
-\hline
-imc2024\_dioscuri\_baalshamin & 11:01 & 29.92 & 08:57 & 28.91 & 05:32 & 29.92 & 05:10 & 28.23 \\
-\hline
+\begin{table}[h]
+  \caption{Prezentarea comparativ'a a timpului de procesare 'si acurate'te pentru 4
+    configur'ari. Primele dou'a coloane prezint'a rezultatele 'in cazul folosirii modelului
+    \tit{master}. Coloanele 3 'si 4 adaug'a trazitivitate ;a configura'tia precedent'a..
+    Coloanele 5 'si 6 prezint'a rezultatele exec'tiei modelului \tit{mast3r} folosind
+    codificatorul 'si decodifcatorul ca 'si dou'a module independente. Coloanele 7 'si 8
+  adaug'a trazitivitatea la configura'tia precedent'a}
+  \label{tab:data}
+  \centering
+  \resizebox{0.8\textwidth}{0.25\textwidth}{
+    \begin{tabular}{llrlrlrlr}
+      \hline
+      & \multicolumn{2}{c}{1 pas} & \multicolumn{2}{c}{1 pas + tranz} &
+      \multicolumn{2}{c}{2 pa'si} & \multicolumn{2}{c}{2 pa'si+tranz} \\
+      \hline
+      & minute & scor & minute & scor & minute & scor & minute & scor \\
+      \hline
+      \hline
+      pt\_stpeters\_stpauls & 09:43 & 4.53 & 05:58 & 4.29 & 05:35 & \tbf{5.27} &
+      \tbf{04:21} & 2.54 \\
+      \hline
+      fbk\_vineyard & 08:20 & \tbf{6.18} & 07:17 & \tbf{6.18} & 04:51 & \tbf{6.18} &
+      \tbf{04:46} & \tbf{6.18} \\
+      \hline
+      stairs & 11:34 & \tbf{15.89} & 09:32 & 12.62 & 05:41 & \tbf{15.89} & \tbf{05:24} & 12.62 \\
+      \hline
+      imc2023\_haiper & 12:11 & 66.86 & 10:11 & 66.10 & 05:11 & \tbf{67.11} & \tbf{04:56} & 66.86 \\
+      \hline
+      imc2023\_theather\_imc2024\_church & 10:17 & 17.59 & 08:04 & 17.59 & 05:18 & 18.18
+      & \tbf{04:47} & \tbf{18.77} \\
+      \hline
+      pt\_brandenburg\_british\_buckingham & 09:47 & \tbf{6.49} & 05:31 & 6.06 & 05:42 &
+      5.62 & \tbf{04:10} & 4.75 \\
+      \hline
+      ETs & 03:19 & \tbf{17.54} & 02:24 & \tbf{17.54} & 01:53 & \tbf{17.54} & \tbf{01:30} & 14.29 \\
+      \hline
+      amy\_gardens & 09:26 & \tbf{5.19} & 08:21 & 4.47 & 05:23 & \tbf{5.19} & \tbf{05:17} & 4.71 \\
+      \hline
+      pt\_piazzasanmarco\_grandplace & 09:51 & \tbf{8.00} & 07:29 & 7.43 & 05:29 &
+      \tbf{8.00} & \tbf{04:59} & 4.23 \\
+      \hline
+      imc2023\_heritage & 32:05 & \tbf{14.26} & 27:08 & 12.21 & 07:05 & \tbf{14.26} &
+      \tbf{06:56} & 9.38 \\
+      \hline
+      pt\_sacrecoeur\_trevi\_tajmahal & 10:16 & \tbf{7.03} & 07:09 & 6.93 & 05:57 & 5.55
+      & \tbf{05:03} & 6.18 \\
+      \hline
+      imc2024\_dioscuri\_baalshamin & 11:01 & \tbf{29.92} & 08:57 & 28.91 & 05:32 &
+      \tbf{29.92} & \tbf{05:10} & 28.23 \\
+      \hline
 
-imc2024\_lizard\_pond & 09:41 & 12.15 & 08:21 & 11.89 & 05:32 & 8.26 & 05:21 & 7.47 \\
-\hline
-\hline
-\end{tabular}}
+      imc2024\_lizard\_pond & 09:41 & \tbf{12.15} & 08:21 & 11.89 & 05:32 & 8.26 &
+      \tbf{05:21} & 7.47 \\
+      \hline
+      \hline
+  \end{tabular}}
 \end{table}

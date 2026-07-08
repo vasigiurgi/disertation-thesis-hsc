@@ -1,6 +1,7 @@
 \chapter{Prezentarea proiectului}
+\label{ch4}
 
-Acest proiect de diserta'tie presupune explorarea capabilit'a'tilor ale sistemului de reconstruc'tie
+Acest proiect de diserta'tie presupune explorarea capabilit'a'tilor sistemului de reconstruc'tie
 3D pe baza misc'arii (\tit{SfM}) 'in scenarii inspirate din lumea real'a. Reconstruc'tia presupune
 recuperarea parametrilor camerei 'si a structurii 3D folosind un set de imagini. 'Intr-un
 context real, provocarea nu este doar de a calcula o reconstruc'tie fidel'a, ci 'si de
@@ -14,15 +15,14 @@ reconstruc'tiei sunt cele ce prezint'a texturi complexe, acestea fiind cele favo
 c\ia nd vine vorba de detec'tia punctelor proeminente. 'Intr-un context real, setul de date
 poate s'a fie compus 'si din scene altc'atuite din imagini cu texturi minimaliste. 'In
 acest scenariu, num'arul de puncte detectate este mai redus, limit\ia nd astfel
-posibilitatea de potrivire. Desigur, scenele pot proveni din medii \tit{indoor}, dar 'si din cele
-\tit{outdoor}. Provocarea 'in acest caz este adaptarea la diferen'ta mare de scalare 'intre cele
-dou'a tipuri de scene.
+posibilitatea de potrivire. Desigur, scenele pot proveni din medii interioare
+(\tit{indoor}), dar 'si din cele exterioare (\tit{outdoor}). Provocarea 'in acest caz
+este adaptarea la diferen'ta mare de scalare 'intre cele dou'a tipuri de scene.
 
-Pe l\ia ng'a importan'ta acurate'tii reconstruc'tiei, 'si complexitatea prezint'a o zon'a
-de interes. Aceast'a provocare poate s'a fie abordat'a din dou'a puncte de vedere: (1) costul
-computa'tional la nivel de component'a, (2) numarul de perechi de imagini cre'ste
-cuadratic fat'a de numarul imaginilor dintr-un set de date. Aceast'a lucrare va explora
-2 mijloace de reducere a acestui cost.
+Pe l\ia ng'a importan'ta acurate'tii reconstruc'tiei, 'si complexitatea computa'tional'a
+prezint'a o zon'a de interes. Acest aspect prezint'a o importan'ta ridicat'a mai ales
+'in cazul dete'ctiei 'si potrivirii dense. Aceast'a lucrare va explora 2 modalit'ati de
+reducere a acestui cost.
 
 Lu\ia nd aceste lucruri 'in considerare, construc'tia trebuie s'a 'tin'a cont de faptul
 c'a sistemul trebuie s'a func'tioneze 'intr-un context cu set de date neomogen, s'a fie aplicabil
@@ -37,19 +37,20 @@ vor fi prezentate dou'a moduri de a reduce costul computa'tional.
 Problema ce se vrea rezolvat'a 'in cazul de fa't'a este calcularea parametrilor
 extrinseci ai camerei
 'intr-un context ce reflect'a lumea real'a. Pentru a atinge acest scop, abordarea
-folosit'a este bazat'a pe sistem de reconstruc'tie incremental'a \tit{colmap}. Deoarece
+folosit'a este bazat'a pe sistemul standar de reconstruc'tie incremental'a.  Deoarece
 'in cazul de fa't'a se vrea reconstruc'tia folosind un set de date neomogen, setul
 con'tin\ia nd mai multe scene, reconstruc'tia incremental'a rezolv'a implicit aceast'a
 problem'a datorit'a modului 'in care a fost proiectat'a. Desigur, aceast'a func'tionalitate
-se reg'ase'ste 'si 'in \tit{colmap}. Folosind \tit{colmap} ca 'si sistem de baz'a, se
-poate 'intelege c'a arhitectura de baz'a o sa fie cea standard (\figg{\ref{cap4:arch/arch}}).
-Aceast'a lucrare porne'ste de la designul standard al unui sistem de reconstruc'tie, ad'aug\ia nd
-'imbun'at'a'tirile necesare pentru ca sistemul s'a fie fezabil pentru condi'tiile descrise anterior.
+se reg'ase'ste 'si 'in \tit{colmap}. Folosind \tit{colmap} ca 'si sistem de
+reconstruc'tie incremental'a, dezvoltarea sistemului se va concentra pe celelalte componente.
 
-Astea fiind zise, 'in subcapitolele urm'atoare urmeaz'a s'a fie descrise modulele
-folosite 'si motivarea acestor alegeri. Odat'a fixate aceste module, 'in capitolele
-ulterioare vor fi
-descrise anumite 'imbun'at'a'tiri.
+Aceast'a lucrare porne'ste de la designul standard al unui sistem de reconstruc'tie, ad'aug\ia nd
+'imbun'at'a'tiri 'in modulul de detec'tie 'si potrivire, 'si 'in modulul de creare a
+grafului de scen'a.
+
+'In subcapitolele urm'atoare urmeaz'a s'a fie descrise modulele folosite 'si motivarea
+acestor alegeri. Odat'a fixate aceste module, 'in capitolele ulterioare vor fi descrise
+'imbun'at'a'tirile aduse.
 \begin{figure}[h]
   \centering
   \resizebox{\linewidth}{!}{%
@@ -88,17 +89,21 @@ descrise anumite 'imbun'at'a'tiri.
       % Floating blocks at 1/6, 1/2, 5/6 of height
       \coordinate (pipe1_cx) at ($(pipe1_tl)!0.5!(pipe1_tl -| pipe1_br)$);
       \coordinate (ty1) at ($(pipe1_tl)!0.167!(pipe1_tl |- pipe1_br)$);
-      \coordinate (ty2) at ($(pipe1_tl)!0.5!(pipe1_tl |- pipe1_br)$);
-      \coordinate (ty3) at ($(pipe1_tl)!0.833!(pipe1_tl |- pipe1_br)$);
+      \coordinate (ty2) at ($(pipe1_tl)!0.4!(pipe1_tl |- pipe1_br)$);
+      \coordinate (ty3) at ($(pipe1_tl)!0.63!(pipe1_tl |- pipe1_br)$);
+      \coordinate (ty4) at ($(pipe1_tl)!0.833!(pipe1_tl |- pipe1_br)$);
       \node[draw=blue, fill=white, rounded corners, align=center, text width=3.6cm,
       font=\small, inner sep=6pt]
       at (pipe1_cx |- ty1) {Propunerea perechilor};
-      \node[draw=blue, fill=white, rounded corners, align=center, text width=3.6cm,
+      \node[draw=blue, fill=green!30, rounded corners, align=center, text width=3.6cm,
       font=\small, inner sep=6pt]
       at (pipe1_cx |- ty2) {Detec'tia punctelor 'si potrivirea acestora};
-      \node[draw=blue, fill=white, rounded corners, align=center, text width=3.6cm,
+      \node[draw=blue, fill=green!30, rounded corners, align=center, text width=3.6cm,
       font=\small, inner sep=6pt]
       at (pipe1_cx |- ty3) {Crearea grafului de scen'a};
+      \node[draw=blue, fill=white, rounded corners, align=center, text width=3.6cm,
+      font=\small, inner sep=6pt]
+      at (pipe1_cx |- ty4) {Reconstruc'tia incremental'a};
 
       % Second rectangle
       \coordinate (pipe2_tl) at ($(rect_tl) + (11.7, 0)$);
@@ -119,18 +124,19 @@ descrise anumite 'imbun'at'a'tiri.
 
     \end{tikzpicture}%
   }
-  \caption{\tit{Structure from Motion pipeline}}
+  \caption{Sistem de reconstruc'tie bazat pe mi'scare. Blocurile colorate cu verde reprezint'a
+  modulele modificate.}
   \label{fig:ch4:arch/sfm-architecture}
 \end{figure}
 
-\subsection{Modulul de detec'tie 'si potrivire a punctelor}
+\subsection{Modulul de detec'tie 'si potrivire}
 \label{ch4:Arch/Detection-and-Matching}
 
-Dup'a cum se 'stie deja, pasul de detec'tie 'si potrivire este o parte crucial'a c\ia nd
+Pasul de detec'tie 'si potrivire este o parte crucial'a c\ia nd
 vine vorba de acurate'tea reconstruc'tiei, a'sa c'a alegerea abord'arii ar trebui
 s'a prezinte avantaje date fiind condi'tiile prezentate. Potrivit capitolului
 \ref{ch3}, 'in literatur'a exist'a dou'a tipuri de abord'ari atunci c\ia nd vine
-vorba de detec'tia 'si potrivirea punctelor saliente: detec'tia 'in doi pa'si (
+vorba de detec'tia 'si potrivirea punctelor proeminente: detec'tia 'in doi pa'si (
   cunoscut'a 'si sub numele de detec'tia punctelor 'intr-o manier'a rar'a 'si potrivirea
 acestora) 'si potrivirea dens'a (detec'tia 'intr-un singur pas). Merg\ia nd pe prima variant'a,
 avantajul este eficien'ta computa'tional'a superioar'a fa't'a de cea de a dou'a abordare.
@@ -138,13 +144,11 @@ Acest avantaj este posibil deoarece cei doi pa'si pot s'a fie aplica'ti 'intr-o 
 independent'a, detec'tia fiind aplicat'a de $n$ ori, dup'a care aceste detec'tii sunt
 folosite pentru pasul de potrivire.  Chiar dac'a potrivirea trebuie aplicat'a pe toate
 perechile propuse 'in pasul de propunere de perechi, acest pas (cel de potrivire)
-prezint'a o performan't'a computa'tional'a ridicat'a. Pe l\ia ng'a asta, num'arul de
-puncte detectate 'intr-o imagine sunt mai pu'tine comparativ cu cea de a doua variant'a.
+prezint'a o performan't'a computa'tional'a ridicat'a. 'In ceea ce prive'ste num'arul de
+puncte detectate 'intr-o imagine, cea de a doua variant'a prezint'a un avantaj.
 'In momentul 'in care vorbim de cea de a doua variant'a, complexitatea computa'tional'a
 este semnificativ mai mare, 'ins'a avantajul unei astfel de metode st'a 'in puterea sa de
 reprezentare.
-
-\todo{Add reference to the dataset}
 
 \begin{figure}[H]
   \centering
@@ -161,7 +165,8 @@ reprezentare.
     \caption{Detec'tie 'si potrivire rar'a}
     \label{fig:ch4:arch/sparse-detection/minimal-texture-sparse}
   \end{subfigure}
-  \caption{Pereche de imagini cu textur'a minimalist'a}
+  \caption{Diferen'ta de potriviri 'intre abord'arile dense 'si cele rare aplicate pe
+  imagini cu texturi minimaliste.}
   \label{fig:ch4:arch/dense-detection/minimal-texture}
 \end{figure}
 
@@ -170,16 +175,15 @@ cu texturi minimaliste, tehnica dens'a rezult'a 'intr-un num'ar semnificativ mai
 saliente, ceea ce este de un mare ajutor 'in momentul reconstruc'tiei, dar 'si 'in momentul
 verific'arii geometrice. Dezavantajul detec'tiei rare 'in acest caz rezid'a 'in modul
 s'au de operare: punctele detectate sunt de obicei acele puncte care prezint'a o
-proeminen't'a fa't'a de vecinatatea lor.
-
-'In cazul imaginilor cu texturi simple, astfel de puncte sunt mai rare. 'In schimb,
+proeminen't'a fa't'a de vecinatatea lor.  'In cazul imaginilor cu texturi simple,
+num'arul de puncte proeminente scade, comparativ cu imaignile cu texturi complexe. 'In schimb,
 metodele dense nu se ajut'a de punctele proeminente, punctele detectate
 fiind un produs secundar al acestora, scopul primar al unor astfel de tehnici fiind alinierea a
 dou'a imagini, asta 'in cazul 'in care ele prezint'a un nivel de covisibilitate. Deoarece
 problema ce se vrea rezolvat'a 'in cadrul acestui proiect prezint'a astfel de scene, metoda
 adecvat'a 'in acest caz este metoda de detec'tie dens'a.
 
-\begin{figure}[H]
+\begin{figure}[h]
   \centering
   \begin{subfigure}[b]{\linewidth}
     \centering
@@ -194,7 +198,8 @@ adecvat'a 'in acest caz este metoda de detec'tie dens'a.
     \caption{Detec'tie 'si potrivire rar'a}
     \label{fig:ch4:arch/dense-detection/complex-texture-sparse}
   \end{subfigure}
-  \caption{Pereche de imagini cu textur'a complex'a}
+  \caption{Diferen'ta de potriviri 'intre abord'arile dense 'si cele rare aplicate pe
+  imagini cu texturi complexe.}
   \label{fig:ch4:arch/dense-detection/complex-texture}
 \end{figure}
 
@@ -211,214 +216,285 @@ fi folosite pentru filtrarea potrivirilor eronate, dup'a cum este explicitat 'si
 \tit{MP-SfM}\cite{pataki2025mpsfmmonocularsurfacepriors} -- 'in metoda respectiv'a fiind folosit
 un model de prezicere a ad\ia ncimii. Un al doilea avantaj este prezentat 'in lucrarea
 \tit{Mast3r-SfM}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}; autorii
-folosesc partea de encoder pentru a propune perechile de imagini. Desigur c'a 'in cadrul acestei
-lucr'ari, 'si alte tipuri de modele vor fi supuse experiment'arii, astfel fiind posibil'a
-prezentarea
-unor concluzii.
-
+folosesc partea de encoder pentru a propune perechile de imagini, lucru ce poate fi exploatat 'si
+in cazul acestui \tit{pipeline} de reconstruc'tie.
 \subsection{Modulul de propunere a perechilor de imagini}
-\todo{Talk about aproximate knn}
 
-'In capitolele precedente a fost subliniat faptul c'a modulul curent este crucial atunci
-c\ia nd vine vorba de procedeul de reconstruc'tie, afect\ia nd at'at acurate'tea acesteia, c'at 'si
-performan'ta computa'tional'a. Pe l\ia ng'a problema clasic'a de reconstruc'tie, problema curent'a
-con'tine seturi de date formate din mai multe scene; acest lucru 'ingreun\ia nd reconstruc'tia.
+Reconstruc'tia pe baza mi'sc'arii \tit(SfM) nu este nevoit'a s'a foloseasc'a un modul de propunerea
+a perechilor de imagini, graful de scen'a put\ia nd s'a fie construit folosind toate
+perechile posibile. Acest tip de propunere se poate aplica 'in preponderent'a doar 'in cazul 'in
+care num'arul imaginilor este unul redus, deoarece num'arul de perechi cres\ia nd intr-un mod
+cuadratic; pentru N imagini, fiind posibile $\frac{\left(N-1\right) \times N}{2}$
+perechi. Datorit'a complexit'a'tii cuadratice, prin folosirea unui model de potrivire dens'a, ce
+prezint'a un cost computa'tional mai ridicat dec\ia t unul rar, timpul de procesare put\ia nd s'a
+creasc'a semnificativ.
+
+A'sadar, un modul de propune de perechi poate s'a joace un rol important 'in reducerea
+num'arului de perechi, 'ins'a acest lucru poate s'a afecteze 'si acurate'tea
+reconstruc'tiilor, deoarece printre perechile eliminate se pot afla 'si perechi bune.
+Deoarece scopul acestui proiect este de a dezvolta un sistem de reconstruc'tie aplicabil 'in
+seturi de imagini formate din mai multe scene, pasul de propunere a perechilor poate juca
+un rol important 'si 'in separarea acestor scene.
+
 Astfel, pe l\ia ng'a generarea de perechi utile reconstruc'tiei, acest modul trebuie s'a fie capabil
 s'a reduc'a num'arul de perechi \tit{false-positive}, astfel reduc\ia nd posibilitatea cre'arii unei
 leg'aturi 'intre imgini provenite din scene diferite. Conform abord'arilor clasice, acest lucru
-este realizabil folosind descriptorii destina'ti potrivirii; ace'stia fiind organiza'ti folosind
-procedee precum \tit{Bag-of-words} sau alte varia'tiunile ale acestora, scopul final fiind crearea
-unei reprezent'ari gobale per imagine.
+este realizabil folosind descriptorii de tip rar, destina'ti potrivirii; ace'stia fiind
+organiza'ti folosind procedee precum \tit{Bag-of-words} sau alte varia'tiunile ale
+acestora, scopul final fiind crearea unei reprezent'ari gobale per imagine.
+
+% \begin{figure}[H]
+%   \centering
+%   \resizebox{\linewidth}{0.5\linewidth}{%
+%     \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
+
+%       % ---------- Style definitions ----------
+%       \tikzset{
+%         imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
+%         minimum size=20pt, line width=0.9pt},
+%         mstedge/.style={draw=blue!30!black, line width=1.1pt},
+%         mergededge/.style={draw=green!75, line width=1.1pt},
+%         matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
+%         labeltext/.style={font=\footnotesize, text=black!80},
+%         edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
+%         inner sep=1pt}
+%       }
+
+%       % ---------- Node (image) coordinates ----------
+%       \coordinate (I01) at (0.20, 1.35);
+%       \coordinate (I02) at (2.30, 1.95);
+%       \coordinate (I03) at (2.40, 4.10);
+%       \coordinate (I04) at (0.60, 5.10);
+%       \coordinate (I05) at (5.10, 3.70);
+%       \coordinate (I06) at (7.30, 1.45);
+%       \coordinate (I07) at (7.75, 3.85);
+%       \coordinate (I08) at (8.30, 4.95);
+%       \coordinate (I09) at (9.30, 3.60);
+%       \coordinate (I10) at (9.30, 2.60);
+%       \coordinate (I11) at (5.30, 2.60);
+
+%       % ---------- Merged edges (green) ----------
+%       \draw[mergededge] (I02) -- (I03);
+%       \draw[mergededge] (I02) -- (I11);
+%       \draw[mergededge] (I06) -- (I07);
+%       \draw[mergededge] (I01) -- (I04);
+%       \draw[mergededge] (I01) -- (I06);
+%       \draw[mergededge] (I01) -- (I03);
+%       \draw[mergededge] (I01) -- (I05);
+%       \draw[mergededge] (I02) -- (I04);
+%       \draw[mergededge] (I04) -- (I07);
+%       \draw[mergededge] (I04) -- (I08);
+%       \draw[mergededge] (I03) -- (I08);
+%       \draw[mergededge] (I09) -- (I08);
+%       \draw[mergededge] (I02) -- (I06);
+%       \draw[mergededge] (I06) -- (I10);
+%       \draw[mergededge] (I02) -- (I10);
+%       \draw[mergededge] (I07) -- (I10);
+%       \draw[mergededge] (I07) -- (I11);
+%       \draw[mergededge] (I05) -- (I10);
+%       \draw[mergededge] (I08) -- (I10);
+
+%       % ---------- MST edges (blue) ----------
+%       \draw[mstedge] (I01) -- (I02);
+%       \draw[mstedge] (I02) -- (I06);
+%       \draw[mstedge] (I02) -- (I05);
+%       \draw[mstedge] (I03) -- (I04);
+%       \draw[mstedge] (I03) -- (I05);
+%       \draw[mstedge] (I03) -- (I06);
+%       \draw[mstedge] (I04) -- (I05);
+%       \draw[mstedge] (I04) -- (I06);
+%       \draw[mstedge] (I05) -- (I07);
+%       \draw[mstedge] (I07) -- (I08);
+%       \draw[mstedge] (I05) -- (I08);
+%       \draw[mstedge] (I05) -- (I09);
+%       \draw[mstedge] (I09) -- (I10);
+%       \draw[mstedge] (I10) -- (I11);
+
+%       % ---------- Matched edges (yellow) ----------
+%       % \draw[matchededge] (I21) -- (I16);
+%       % \draw[matchededge] (I16) -- (I15);
+
+%       % ---------- Image (main) nodes drawn on top of edges ----------
+%       \node[imgnode] (n01) at (I01) {};
+%       \node[imgnode] (n02) at (I02) {};
+%       \node[imgnode] (n03) at (I03) {};
+%       \node[imgnode] (n04) at (I04) {};
+%       \node[imgnode] (n05) at (I05) {};
+%       \node[imgnode] (n06) at (I06) {};
+%       \node[imgnode] (n07) at (I07) {};
+%       \node[imgnode] (n08) at (I08) {};
+%       \node[imgnode] (n09) at (I09) {};
+%       \node[imgnode] (n10) at (I10) {};
+%       \node[imgnode] (n11) at (I11) {};
+
+%       % ---------- Image labels ----------
+%       \node[labeltext, above=2pt] at (I01) {Image$_{1}$};
+%       \node[labeltext, above=2pt] at (I02) {Image$_{2}$};
+%       \node[labeltext, below=2pt] at (I03) {Image$_{3}$};
+%       \node[labeltext, below=2pt] at (I04) {Image$_{4}$};
+%       \node[labeltext, below=2pt] at (I05) {Image$_{5}$};
+%       \node[labeltext, above=2pt] at (I06) {Image$_{6}$};
+%       \node[labeltext, above=2pt] at (I07) {Image$_{7}$};
+%       \node[labeltext, below=2pt] at (I08) {Image$_{8}$};
+%       \node[labeltext, above=2pt] at (I09) {Image$_{9}$};
+%       \node[labeltext, above=2pt] at (I10) {Image$_{10}$};
+%       \node[labeltext, above=2pt] at (I11) {Image$_{11}$};
+
+%       % ---------- Edge (weight) labels, placed at edge midpoints ----------
+%       % Merged edges (green)
+%       % \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
+%       % \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
+%       % \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
+%       % \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
+%       % \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
+
+%       % MST edges (blue)
+%       % \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
+%       % \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
+%       % \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
+%       % \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
+%       % \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
+%       % \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
+%       % \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
+%       % \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
+
+%       % Matched edges (yellow)
+%       % \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
+%       % \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
+
+%       % ---------- Legend ----------
+%       \begin{scope}[shift={(-0.5,0)}]
+%         \draw[draw=black!40, line width=0.6pt]
+%         (-0.2,-0.35) rectangle (6.3,0.35);
+%         % \node[imgnode, scale=0.6] at (0.3,0) {};
+%         % \node[labeltext, right=2pt] at (0.5,0) {Image};
+%         \draw[mstedge] (0,0) -- (0.7,0);
+%         \node[labeltext, right=2pt] at (0.8,0) {\shortstack{Muchie\\verificat'a}};
+%         \draw[mergededge] (3.3,0) -- (4,0);
+%         \node[labeltext, right=2pt] at (4.1,0) {\shortstack{Muchie\\eliminat'a}};
+%         % \draw[matchededge] (5.0,0) -- (5.6,0);
+%         % \node[labeltext, right=2pt] at (5.6,0) {Matched};
+%       \end{scope}
+
+%     \end{tikzpicture}
+%   }
+
+%   \caption{Propunerea perechilor de imagini}
+%   \label{fig:ch4:arch/pair-proposal}
+% \end{figure}
 
 C\ia nd vine vorba de 'inv'a'tarea profund'a, modelele bazate pe aceasta prezint'a o
 capabilitate intrinsec'a de calculare unor astfel de reprezent'ari. Astfel, modelele de
-'inv'a'tare profund'a pot s'a fie folosi'ti pentru a crea o astfel de reprezentare.
-s'a creeze reprezent'ari f'ar'a avea nevoie de ajustare. Bine'inteles, 'in literatura
-exist'a modele antrenate specific pentru reg'asirea imaginilor. Aceste modele prezint'a
-arhitecturi similare cu cele folosite pentru codificarea imaginilor in scopul calcul'arii
-potrivirilor dintre acestea. Un astfel de model este cel prezentat 'in
-\cite{groundingimagematching3dleroy2024}. Acest model este bazat pe un
+'inv'a'tare profund'a pot s'a fie folosite pentru a crea o astfel de reprezentare, 'in unele
+cazuri f'ar'a avea nevoie de rafinare. Bine'inteles, 'in literatura
+exist'a modele antrenate specific pentru reg'asirea imaginilor (\tit{image retrieval}) -
+se poate observa 'in \figg{\ref{fig:image-retireval}}.
+Modelele de acest gen poate s'a include orice model folosit pentru o un procedeu de codificare
+a imaginilor 'intr-o reprezentare profund'a, reprezentarea global'a per imagine put\ia nd fi
+extras'a prin folosirea unei func'tii de agregare.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \resizebox{\linewidth}{0.65\linewidth}{%
-    \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
+  \resizebox{0.45\linewidth}{!}{
 
-      % ---------- Style definitions ----------
-      \tikzset{
-        imgnode/.style={circle, draw=blue!70!black, fill=blue!40!gray!70,
-        minimum size=20pt, line width=0.9pt},
-        mstedge/.style={draw=blue!30!black, line width=1.1pt},
-        mergededge/.style={draw=green!75, line width=1.1pt},
-        matchededge/.style={draw=yellow!70!orange, line width=1.1pt},
-        labeltext/.style={font=\footnotesize, text=black!80},
-        edgelabel/.style={font=\footnotesize, text=black!80, fill=white,
-        inner sep=1pt}
-      }
+    \begin{tikzpicture} [
+        good/.style={draw=green!60!black, thick},
+        bad/.style={draw=red!60!black, thick},
+        every node/.style={draw}
+      ]
 
-      % ---------- Node (image) coordinates ----------
-      \coordinate (I01) at (0.20, 1.35);
-      \coordinate (I02) at (2.30, 1.95);
-      \coordinate (I03) at (2.40, 4.10);
-      \coordinate (I04) at (0.60, 5.10);
-      \coordinate (I05) at (5.10, 3.70);
-      \coordinate (I06) at (7.30, 1.45);
-      \coordinate (I07) at (7.75, 3.85);
-      \coordinate (I08) at (8.30, 4.95);
-      \coordinate (I09) at (9.30, 3.60);
-      \coordinate (I10) at (9.30, 2.60);
-      \coordinate (I11) at (5.30, 2.60);
+      % --- Left column: single large image ---
+      \node[inner sep=0] (left) at (0,0)
+      {\includegraphics[width=6cm, height=1.5cm,
+      keepaspectratio]{assets/ch4/arch/fountain_image_012.png}};
+      \node[red] (right-top) at (5,2)
+      {\includegraphics[width=6cm, height=1.5cm,
+      keepaspectratio]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453616892.png}};
+      \node[good] (right-mid) at (5,0)
+      {\includegraphics[width=6cm, height=1.5cm,
+      keepaspectratio]{assets/ch4/arch/fountain_image_056.png}};
+      \node[good] (right-bot) at (5,-2)
+      {\includegraphics[width=6cm, height=1.6cm,
+      keepaspectratio]{assets/ch4/arch/fountain_image_071.png}};
+      \node[red] (right-bot) at (5,-4)
+      {\includegraphics[width=6cm, height=1.6cm,
+      keepaspectratio]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453620694.png}};
 
-      % ---------- Merged edges (green) ----------
-      \draw[mergededge] (I02) -- (I03);
-      \draw[mergededge] (I02) -- (I11);
-      \draw[mergededge] (I06) -- (I07);
-      \draw[mergededge] (I01) -- (I04);
-      \draw[mergededge] (I01) -- (I06);
-      \draw[mergededge] (I01) -- (I03);
-      \draw[mergededge] (I01) -- (I05);
-      \draw[mergededge] (I02) -- (I04);
-      \draw[mergededge] (I04) -- (I07);
-      \draw[mergededge] (I04) -- (I08);
-      \draw[mergededge] (I03) -- (I08);
-      \draw[mergededge] (I09) -- (I08);
-      \draw[mergededge] (I02) -- (I06);
-      \draw[mergededge] (I06) -- (I10);
-      \draw[mergededge] (I02) -- (I10);
-      \draw[mergededge] (I07) -- (I10);
-      \draw[mergededge] (I07) -- (I11);
-      \draw[mergededge] (I05) -- (I10);
-      \draw[mergededge] (I08) -- (I10);
+      % --- Right column: three stacked images ---
+      \node[red] (right-top) at (7,2)
+      {\includegraphics[width=6cm, height=1.5cm,
+      keepaspectratio]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453659313.png}};
 
-      % ---------- MST edges (blue) ----------
-      \draw[mstedge] (I01) -- (I02);
-      \draw[mstedge] (I02) -- (I06);
-      \draw[mstedge] (I02) -- (I05);
-      \draw[mstedge] (I03) -- (I04);
-      \draw[mstedge] (I03) -- (I05);
-      \draw[mstedge] (I03) -- (I06);
-      \draw[mstedge] (I04) -- (I05);
-      \draw[mstedge] (I04) -- (I06);
-      \draw[mstedge] (I05) -- (I07);
-      \draw[mstedge] (I07) -- (I08);
-      \draw[mstedge] (I05) -- (I08);
-      \draw[mstedge] (I05) -- (I09);
-      \draw[mstedge] (I09) -- (I10);
-      \draw[mstedge] (I10) -- (I11);
+      \node[red] (right-mid) at (7,0)
+      {\includegraphics[width=6cm, height=1.5cm,
+      keepaspectratio]{assets/vineyard_split_1_frame_0910.png}};
 
-      % ---------- Matched edges (yellow) ----------
-      % \draw[matchededge] (I21) -- (I16);
-      % \draw[matchededge] (I16) -- (I15);
+      \node[red] (right-bot) at (7,-2)
+      {\includegraphics[width=6cm, height=1.6cm,
+      keepaspectratio]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453668718.png}};
+      \node[good] (right-bot) at (7,-4)
+      {\includegraphics[width=6cm, height=1.6cm,
+      keepaspectratio]{assets/ch4/arch/fountain_image_082.png}};
 
-      % ---------- Image (main) nodes drawn on top of edges ----------
-      \node[imgnode] (n01) at (I01) {};
-      \node[imgnode] (n02) at (I02) {};
-      \node[imgnode] (n03) at (I03) {};
-      \node[imgnode] (n04) at (I04) {};
-      \node[imgnode] (n05) at (I05) {};
-      \node[imgnode] (n06) at (I06) {};
-      \node[imgnode] (n07) at (I07) {};
-      \node[imgnode] (n08) at (I08) {};
-      \node[imgnode] (n09) at (I09) {};
-      \node[imgnode] (n10) at (I10) {};
-      \node[imgnode] (n11) at (I11) {};
-
-      % ---------- Image labels ----------
-      \node[labeltext, above=2pt] at (I01) {Image$_{1}$};
-      \node[labeltext, above=2pt] at (I02) {Image$_{2}$};
-      \node[labeltext, below=2pt] at (I03) {Image$_{3}$};
-      \node[labeltext, below=2pt] at (I04) {Image$_{4}$};
-      \node[labeltext, below=2pt] at (I05) {Image$_{5}$};
-      \node[labeltext, above=2pt] at (I06) {Image$_{6}$};
-      \node[labeltext, above=2pt] at (I07) {Image$_{7}$};
-      \node[labeltext, below=2pt] at (I08) {Image$_{8}$};
-      \node[labeltext, above=2pt] at (I09) {Image$_{9}$};
-      \node[labeltext, above=2pt] at (I10) {Image$_{10}$};
-      \node[labeltext, above=2pt] at (I11) {Image$_{11}$};
-
-      % ---------- Edge (weight) labels, placed at edge midpoints ----------
-      % Merged edges (green)
-      % \node[edgelabel] at ($(I18)!0.5!(I20)$) {974};
-      % \node[edgelabel] at ($(I18)!0.5!(I19)$) {987};
-      % \node[edgelabel] at ($(I19)!0.5!(I20)$) {814};
-      % \node[edgelabel] at ($(I20)!0.5!(I16)$) {1061};
-      % \node[edgelabel] at ($(I2)!0.5!(I15)$)  {1417};
-
-      % MST edges (blue)
-      % \node[edgelabel] at ($(I20)!0.5!(I3)$)  {3936};
-      % \node[edgelabel] at ($(I18)!0.5!(I3)$)  {4495};
-      % \node[edgelabel] at ($(I19)!0.5!(I3)$)  {4301};
-      % \node[edgelabel] at ($(I3)!0.5!(I16)$)  {5043};
-      % \node[edgelabel] at ($(I16)!0.5!(I2)$)  {2382};
-      % \node[edgelabel] at ($(I21)!0.5!(I2)$)  {4027};
-      % \node[edgelabel] at ($(I2)!0.5!(I17)$)  {4454};
-      % \node[edgelabel] at ($(I15)!0.5!(I17)$) {4264};
-
-      % Matched edges (yellow)
-      % \node[edgelabel] at ($(I21)!0.5!(I16)$) {1967};
-      % \node[edgelabel] at ($(I16)!0.5!(I15)$) {2214};
-
-      % ---------- Legend ----------
-      \begin{scope}[shift={(-0.5,0)}]
-        \draw[draw=black!40, line width=0.6pt]
-        (-0.2,-0.35) rectangle (6.3,0.35);
-        % \node[imgnode, scale=0.6] at (0.3,0) {};
-        % \node[labeltext, right=2pt] at (0.5,0) {Image};
-        \draw[mstedge] (0,0) -- (0.7,0);
-        \node[labeltext, right=2pt] at (0.8,0) {Latur'a verificat'a};
-        \draw[mergededge] (3.3,0) -- (4,0);
-        \node[labeltext, right=2pt] at (4.1,0) {Latur'a eliminat'a};
-        % \draw[matchededge] (5.0,0) -- (5.6,0);
-        % \node[labeltext, right=2pt] at (5.6,0) {Matched};
-      \end{scope}
+      % --- Optional labels ---
+      \node[below=0.2cm of left] {\small imagine de \tit{query}};
 
     \end{tikzpicture}
   }
-
-  \caption{Propunerea perechilor de imagini}
-  \label{fig:ch4:arch/pair-proposal}
+  \caption{Propunerea perechilor folose'ste o imagine de \tit{query}, fiind returnate
+  imaginile similare cu aceasta: imaginile 'incercuite cu verde.}
+  \label{fig:image-retireval}
 \end{figure}
+Ace'sti descriptori globali reprezint'a o reprezentare vizual'a a imaginii, ceea ce nu asigur'a
+c'a similariteatea 'intre doi astfel de descriptori s'a 'insemne 'si o proximitate 'in
+scen'a. De exemplu, scene compuse din imagini cu texturi minimalise. O pereche format'a din
+astfel de imagini poate s'a prezinte o similaritate vizual'a mare, dar s'a fac'a parte
+din dou'a scene diferite. Acest lucru poate duce la perechi \tit{false-positive}, asta 'insemn\ia nd
+irosirea puterii computa'tionale pe perechi eronate.
 
-Un lucru important de luat 'in considerare este costul computa'tional ridicat 'in cazul
-folosirii metodelor dense de computare a punctelor 'si potrivirea acestora. Pentru a
-minimiza acest cost, perechile trimise c'atre potrivirea dens'a trebuie s'a fie deja
-filtrate astfel 'inc'at potrivirea s'a fie aplicat'a pe un set de perechi cu un num'ar
-sc'azut de positive false. Folosirea abord'arilor de 'inv'a'tare profund'a ajut'a
-'in acest caz, dar chiar 'si cu ajutorul acestora, num'arul perechilor \tit{false-positive}
-poate s'a fie mare. Dac'a s-ar opta pentru o filtrare mai conservatoare a perechilor, acest lucru
-ar duce la un \tit{recall} sc'azut, ceea ce nu este de dorit. 'In acest caz, pasul de propunere
-de perechi ar trebui s'a prezinte 'si precizie, 'si \tit{recall} ridicat. Av\ia nd aceste cerin'te,
-abordarea adoptat'a 'in cazul de fa't'a va fi compus'a din doi pa'si: propunerea de perechi folosind
-o abordare de \tit{retrieval}, urmat'a de o abordare de validare geometric'a. Aceast'a abordare
-'in doi pa'si este des 'int'alnit'a 'in cazul motoarelor de c'autare 'si 'in cazul aplica'tiilor
-bazate pe \tit{Retrieval Augmented Generation (RAG)}, unde un pas ini'tial rapid genereaz'a
-o list'a de candida'ti, iar un al doilea pas mai precis reordoneaz'a sau filtreaz'a ace'sti
-candida'ti. Alegerea de a calcula propunerea 'in doi pa'si
-vine de la faptul c'a primul pas este mai eficient 'si poate s'a parcurg'a spa'tiul de
-c'autare mai rapid, gener\ia nd o list'a ini'tial'a de perechi. Pe aceast'a list'a
-ini'tial'a, de obicei destul de mare 'inc'at \tit{recall}-ul s'a nu fie afectat, se aplic'a pasul
-de verificare geometric'a, care este mai costisitor din punctul de vedere al computa'tiei.
-Aceast'a abordare 'in doi pa'si este mai ales folositoare 'in cazul seturilor de date cu
-imagini cu texturi minimaliste, deoarece similaritatea 'intre aceste imagini este deseori
-mare, discriminarea acestora fiind o ac'tiune destul de grea, ceea ce ar rezulta 'in multe perechi
-\tit{false positive}.
+Pentru a minimiza acest cost, perechile trimise c'atre potrivirea dens'a trebuie s'a fie deja
+filtrate astfel 'inc'at aceastea, pe l\ia ng'a similaritate vizual'a, s'a fac'a parte 'si
+din aceea'si scen'a. Desigur, se poate opta pentru o limitare for'tat'a a num'arului de
+perechi ini'tiale, 'ins'a acest lucru poate duce la pierderea perechilor
+\tit{true-positive}, modulul de reconstruc'tie incremental'a  neav\ia nd destule perechi
+pentru construc'tia \tit{track}-urilor 'si impliciti 'inregistrarea imaginilor 'in scena
+reconstruit'a.
 
-Prin folosirea verific'arii geometrice 'in acest modul este necesar'a implicit 'si
-utilizarea unui modul de detec'tie a punctelor 'si a descriptorilor. A'sadar, pentru
-acest pas de verificare geometric'a,
-tipul de detectoare folosite o sa fie de tipul \tit{sparse}; 'in cadrul lucr'arii se vor
-folosi at'at
-cele tradi'tionale, c'at 'si cele bazate pe 'inv'a'tare profund'a (aceste lucr'ari au
-fost prezentate 'in \ref{ch3:Keypoint-Detection} 'si \ref{ch3:Keypoint-Matching}); un raport de
-compara'tie a acestora va fi prezentat 'in capitolul urm'ator.
+'In acest caz, pasul de propunere de perechi ar trebui s'a prezinte 'si
+precizie\footnote{Precizia m'asoar'a c\ia t de relevante sunt rezultatele returnate de un
+sistem de c'autare.}, 'si \tit{recall}\footnote{\tit{Recall}-ul m'asoar'a propor'tia de rezultate
+relevante g'asite din totalul celor existente.} ridicat. O euristic'a mai permisiv'a presupune
+un recall mai mare, dar asta poate 'insemna 'si o precizitie mai sc'azut'a, duc\ia nd la
+irosirea puterii de computa'tie. 'In caz contrar, prin folosirea unei euristici mai restrictive,
+precizia cre'ste, iar \tit{recall}-ul scade, astfel acurate'tea construc'tiei av\ia nd de suferit.
 
-O preocupare evident'a este costul computa'tional 'in cazul folosirii propunerii 'in doi
-pa'si. Bine'in'teles c'a ad'augarea unui pas de verificare introduce cost suplimentar de
-computa'tie, dar chiar 'si 'in aceste condi'tii restr\ia ngerea perechilor trimise c'atre
-potrivirea 'si detec'tia dens'a reduce acest cost deoarece tocmai partea dens'a este veriga slab'a
-c\ia nd vine vorba de eficien'ta computa'tional'a. Dup'a cum a fost specificat 'si 'in paragrafele
-anterioare, pasul de propunere a perechilor este de o importan't'a crucial'a, deoarece acest
-pas poate s'a dicteze acurate'tea 'si costul computa'tional al unui sistem de reconstruc'tie.
+A'sadar, 'in acest caz este nevoie de un compromis 'intre precizie 'si \tit{recall} deoarece
+'inclin\ia nd prea mult poate s'a afecteze fie performan'ta, fie acurate'tea reconstruc'tiei.
+'In cazul problemlor de \tit{information retrieval} sau \tit{Rietrieval Augmented Generation (RAG)},
+acest compromis este atins prin folosirea unei abord'ari 'in doi pa'si. Primul pas presupune
+extragerea unui set de documente (imagini) ini'tiale. Acest prim pas se cere s'a prezinte
+un cost computa'tional sc\ia zut. Cel de al doilea pas are rolul de a ordona 'si filtra setul
+de date ini'tial, astfel documentele rezultate fiind doar cele mai similare cu un document
+de \tit{query}. 'In general, al doilea pas este mai costisitor de primul, astfel primul pas
+are rolul de reducere a spa'tiului de c'autare.
+
+'In contextul modulului de propupere de perechi, primul pas se folose'ste de descriptorii globali
+pentru a reduce spa'tiul de c'autare prin returnarea celor mai similare imagini. Cel de al doilea
+pas este reprezentat de o verificare geometric'a. A'sadar, primul pas face o verificare
+vizual'a, iar cel de al doilea pas face o verificare geometric'a. 'In cazul folosirii unui modul de
+detec'tie dens'a, aplicarea celui de al doilea pas ar fi benefic'a deoarece aceasta ar
+reduce num'arul de aplic'ari al modului, ceea ce este o opera'tie costisitoare. Pentru
+cel de al doilea pas se poate folosi o variant'a de detector rar, acesta fiind mai
+eficient computa'tional dec'at unul dens. 'In urma unor experimente cu aceast'a
+configura'tie s-a observat c'a num'arul de perechi este redus drastic, mai ales 'in cazul
+scenelor cu textur'a minimalist'a, \tit{recall}-ul fiind
+afectat.
+
+Astfel, 'in cadrul acestei lucr'ari se va merge pe o configura'tie 'intr-un singur pas deoarece
+ad'augarea celui de al doilea pas neaduc\ia nd un beneficiu. O posibil'a solu'tie pentru aceast'a
+problem'a poate s'a fie folosirea unui model de detec'tie denss'a, 'ins'a configurat
+astfel 'inc\ia t extragerea descriptorilor rari s'a fie calculat'a 'si prin folosirea
+reprezent'arilor ambelor imagini ce constituie o pereche propus'a.
 
 \subsection{Modulul de separare 'si reconstruc'tie}
 
@@ -431,7 +507,7 @@ chiar dac'a domeniul de reconstruc'tie a adoptat din ce 'in ce mai mult tehnici 
 folosit pentru calcularea parametrilor extrinseci ai camerelor.
 \begin{figure}[H]
   \centering
-  \resizebox{\linewidth}{0.65\linewidth}{%
+  \resizebox{\linewidth}{0.35\linewidth}{%
     \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
 
       % ---------- Style definitions ----------
@@ -551,7 +627,9 @@ folosit pentru calcularea parametrilor extrinseci ai camerelor.
 
     \end{tikzpicture}
   }
-  \caption{Scenele separate pe baza verific'arii perechilor}
+  \caption{Scenele separate pe baza verific'arii perechilor. Cele dou'a scene sunt
+    reprezentate prin culoarea muchiior: albastre pentru prima scen'a, verzi pentru a dou'a
+  scen'a. Muchiile galbene vor fi sterse deoarece acestea nu sunt validate.}
   \label{fig:ch4:arch/scene-separation}
 \end{figure}
 
@@ -615,33 +693,9 @@ datorit'a faptului c'a num'arul de puncte detectate este mic, recuperarea prin
 tranzivitate poate s'a nu rezulte 'intr-un num'ar necesar pentru pentru verificarea
 geometriei epipolare. 'In continuare va fi prezentat procedeu de refolosirea a punctelor prin
 tranzivitate.
-
-Num'arul minim de imagini necesare pentru recuprarea punctelor tranzitive este de trei imagini.
-Av\ia nd urm'atoarele imagini $I^{i}, I^{j}$ 'si $I^{k}$:
-
-\begin{itemize}
-  \item Ca 'si intrare avem nevoie de potriviri 'intre dou'a perechi de imagini. Acest
-    lucru este dat de potrivirile 'intre punctele $ I^{i}_{x_i, y_i} $ 'si $ I^{j}_{x_j,
-    y_j} $, 'si 'intre
-    punctele $I^{j}_{x_j, y_j}$
-    'si $I^{k}_{x_k, y_k}$.
-  \item Dup'a cum se poate vedea, cele dou'a potriviri 'imp'art'a'sesc un punct comun, 'si anume
-    $I^{j}_{x_j, y_j}$
-  \item Odat'a g'asit'a o astfel de rela'tie, se poate spune c'a 'si punctele $
-    I^{i}_{x_i, y_i} $ 'si $I^{k}_{x_k, y_k}$ pot fi potrivite.
-  \item desigur, 'in realitate densitatea de puncte trebuie s'a fie semnificativ de mare
-    astfel 'inc'at
-    potrivirile validate s'a treac'a de un prag impus
-  \item O extensie al acestui procedeu poate consta 'in relaxarea regiunii: punctele de tranzi'tie
-    s'a nu fie nevoite s'a s'a potriveasc'a perfect, ci s'a cad'a 'in aceea'si regiune.
-  \item De men'tionat faptul c'a aceast'a tranzitivitate poate s'a fie extins'a 'si la
-    mai multe imagini
-
-\end{itemize}
-
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
-  \resizebox{0.65\textwidth}{!}{%
+  \resizebox{0.6\textwidth}{!}{%
     \begin{tikzpicture}
 
       % --- Rectangle 1 (top-left) ---
@@ -683,27 +737,106 @@ Av\ia nd urm'atoarele imagini $I^{i}, I^{j}$ 'si $I^{k}$:
 
     \end{tikzpicture}%
   }
-  \caption{Tranzitivitate 'intre 3 imagini}
-  \label{fig:rectangles}
+  \caption{Prezentare conceptual'a a tranzitivit'a'tii 'intre 3 imagini. Potrivirile
+    reprezentate prin iniile albastre 'si ro'sii sunt calculate folosind un modul de
+  potrivire dens'a, iar liniile verzi reprezint'a cele calculate prin trazitivitate.}
+  \label{fig:grid-transitivity}
 \end{figure}
+
+Num'arul minim de imagini necesare pentru recuprarea punctelor tranzitive este de trei imagini.
+Av\ia nd urm'atoarele imagini $I^{i}, I^{j}$ 'si $I^{k}$:
+
+\begin{itemize}
+  \item Ca 'si intrare avem nevoie de potriviri 'intre dou'a perechi de imagini. Acest
+    lucru este dat de potrivirile 'intre punctele $ I^{i}_{x_i, y_i} $ 'si $ I^{j}_{x_j,
+    y_j} $, 'si 'intre
+    punctele $I^{j}_{x_j, y_j}$
+    'si $I^{k}_{x_k, y_k}$.
+  \item Dup'a cum se poate vedea, cele dou'a potriviri 'imp'art'a'sesc un punct comun, 'si anume
+    $I^{j}_{x_j, y_j}$
+  \item Odat'a g'asit'a o astfel de rela'tie, se poate spune c'a 'si punctele $
+    I^{i}_{x_i, y_i} $ 'si $I^{k}_{x_k, y_k}$ pot fi potrivite.
+
+  \item desigur, 'in realitate densitatea de puncte trebuie s'a fie semnificativ de mare
+    astfel 'inc'at
+    potrivirile validate s'a treac'a de un prag impus
+  \item O extensie al acestui procedeu poate consta 'in relaxarea regiunii: punctele de tranzi'tie
+    s'a nu fie nevoite s'a potriveasc'a perfect, ci s'a cad'a 'in aceea'si regiune.
+  \item De men'tionat faptul c'a aceast'a tranzitivitate poate s'a fie extins'a 'si la
+    mai multe imagini
+\end{itemize}
+
+'In \figg{\ref{fig:grid-transitivity}} este prezentat'a o variant'a grafic'a a solu'tiei
+descrise 'in paragraful precedent.
+
+'In cazul sistemului de reconstr'cite dezvoltat 'in cadrul aceste lucr'ari, acest modul
+de tranzitivitate este aplicat doar pe modulele de detectare 'si potrivire dens'a. Desigur,
+aceast'a proprietate poate s'a fie aplicat'a 'si 'in cazul detectoarelor rare, 'ins'a aceast'a
+lucrarea nu experimeteaz'a cu acest tip de modele.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.45\linewidth]{assets/ch4/transivity/three-way-transivity.png}
-  \caption{Transitivitate pe pereche de imagini cu textur'a complex'a}
+  \includegraphics[width=0.55\linewidth]{assets/ch4/transivity/three-way-transivity.png}
+  \caption{Tranzitivitatea aplicat'a pe imagini cu textur'a complex'a. Potrivirile reprezentate prin
+    iniile albastre 'si ro'sii sunt calculate folosind un modul de potrivire dens'a, iar
+  liniile verzi reprezint'a cele calculate prin trazitivitate.}
   \label{fig:ch4:dense-maching-changes/transitivity-complex-texture}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.55\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
-  \caption{Transitivitate pe pereche de imagini cu textur'a minimalist'a}
-  \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
-\end{figure}
+O cerint'a important'a c\ia nd vine vorba de tranzitivitate este aplicabilitatea acesteia 'in
+diferite tipuri de scene. 'In
+\figg{\ref{fig:ch4:dense-maching-changes/transitivity-complex-texture}} se poate observa un
+astfel de exemplu pe o secn'a din datasetul \imcofootnote. Folosind o a'sezare identic'a
+cu prezentarea conceptual'a (\figg{\ref{fig:grid-transitivity}}) se poate observa c'a potrivirile
+recuperate prin tranzitivitate sunt r'asp\ia ndite uniform 'in imaginile potrivite
+(liniile verzi din
+\figg{\ref{fig:ch4:dense-maching-changes/transitivity-complex-texture}}) folosind acest prcedeu,
+lucru important 'in cazul verific'ar geometrice 'si 'inregistr'arii incrementale.
+
+'In compara'tie cu imaginile cu texturi complexe, 'in
+\figg{\ref{fig:ch4:dense-maching-changes/minimal-complex-texture}} se poate observa o posibil'a
+potrivire prin trazitivitate pe o pereche de imagini cu texturi minimaliste. Se poate observa c'a
+prin tranzitivitate se pot recuperea 'si potriviri 'in cazul imaginilor cu texturi
+minimaliste. Desigur,
+este de a'steptat c'a num'arul potrivirilor 'in cazul texturilor minimaliste s'a fie mai
+sc'azut dec\ia t 'in
+cazul texturilo mai complexe, acest lucru se poate observa 'si 'in figurile
+\ref{fig:ch4:arch/dense-detection/complex-texture} 'si
+\ref{fig:ch4:arch/dense-detection/minimal-texture}
 
 \begin{figure}[H]
   \centering
-  \resizebox{\linewidth}{0.65\linewidth}{%
+  \includegraphics[width=0.6\linewidth]{assets/ch4/transivity/minmal-three-way-transivity.png}
+  \caption{Tranzitivitatea aplicat'a pe imagini cu textur'a minimalist'a. Potrivirile
+    reprezentate prin
+    iniile albastre 'si ro'sii sunt calculate folosind un modul de potrivire dens'a, iar
+  liniile verzi reprezint'a cele calculate prin trazitivitate.}
+  \label{fig:ch4:dense-maching-changes/minimal-complex-texture}
+\end{figure}
+
+\subsection{Aplicarea tranzitivit'a'tii pe graful de scen'a}
+
+Procedura de calculare al potrivirilor bazate pe tranzitivitate este aplicat'a pe graful de scen'a.
+aplicarea trazitivit'a'tii se petrece intremitent cu aplicarea moduluilui de potrivire
+dens'a: 'int'ai se 'incearc'a recuperarea potrivirilor prin tranzitivitate, iar dac'a
+punctele verificate nu trec de un anumit prag, se aplic'a modulul de potrivire dens'a.
+
+'Inainte de a aplica tranzitivitate, graful de scen'a este ini'tializat pe baza algoritmului
+\tit{minimum-spanning-tree (MST)}\footnote{minimum-spanning-tree (MST) este un algoritm
+  'in urma c'aruia rezult'a un arbore de dimensiune N - 1, N fiind num'arul de noduri,
+care conecteaz'a toate nodurile astfel 'inc\i at acoperirea s'a fie complet'a. Arborele rezultat},
+ponderea muchiilor fiind dat'a de modulul de propunere a perechilor ini'tiale. 'In
+\figg{\ref{fig:ch4:dense-maching-changes/mst-graph}}, muchiile arborelui minim sunt reprezentate
+print culoarea albastr'a. Folosind perechile propuse prin aplicarea \tit{MST}, se aplic'a
+potrivirea dens'a 'si verificarea punctelor rezultate, astfel muchiile fiind validate sau 'sterse.
+Pe arborele ini'tial se continu'a iterativ 'in ordinea celor mai similare perechi 'si
+se aplic'a fie o potrivire dens'a (muchiile galbene din
+\figg{\ref{fig:ch4:dense-maching-changes/mst-graph}}) sau o potrivire prin trazitivitate
+(muchiile verzi din \figg{\ref{fig:ch4:dense-maching-changes/mst-graph}}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{0.5\linewidth}{%
     \begin{tikzpicture}[x=1.4cm, y=-1.4cm]
 
       % ---------- Style definitions ----------
@@ -798,20 +931,22 @@ Av\ia nd urm'atoarele imagini $I^{i}, I^{j}$ 'si $I^{k}$:
       % ---------- Legend ----------
       \begin{scope}[shift={(-0.5,0)}]
         \draw[draw=black!40, line width=0.6pt]
-        (-0.2,-0.35) rectangle (7,0.35);
+        (-0.2,-0.35) rectangle (8,0.35);
         \node[imgnode, scale=0.6] at (0.3,0) {};
-        \node[labeltext, right=2pt] at (0.5,0) {Image};
-        \draw[mstedge] (1.7,0) -- (2.3,0);
-        \node[labeltext, right=2pt] at (2.3,0) {MST};
-        \draw[mergededge] (3.3,0) -- (3.9,0);
-        \node[labeltext, right=2pt] at (3.9,0) {Merged};
-        \draw[matchededge] (5.0,0) -- (5.6,0);
-        \node[labeltext, right=2pt] at (5.6,0) {Matched};
+        \node[labeltext, right=2pt] at (0.5,0) {Imagine};
+        \draw[mstedge] (1.9,0) -- (2.5,0);
+        \node[labeltext, right=2pt] at (2.3,0) {\shortstack{Preche\\ini'tial'a (MST)}};
+        \draw[mergededge] (4.4,0) -- (5,0);
+        \node[labeltext, right=2pt] at (4.9,0) {\shortstack{Preche\\tranzitiv'a}};
+        \draw[matchededge] (6.5,0) -- (7.1,0);
+        \node[labeltext, right=2pt] at (7,0) {\shortstack{Preche\\dens'a}};
       \end{scope}
 
     \end{tikzpicture}
   }
-  \caption{Graf de scena calculat folosind tranzitivitatea}
+  \caption{Prezentarea construirii grafului de scen'a prin folosirea potrivirii dense
+    (muchiile galbene) 'si prin folosirea trazitivit'a'tii (muchiile verzi). Graf
+  ini'tializat folosind minimum-spanning-tree (MST) - reprezentat prin muchiile albastre}
   \label{fig:ch4:dense-maching-changes/mst-graph}
 \end{figure}
 
@@ -851,7 +986,7 @@ potrivire, astfel rezult\ia nd o potrivire 'intre dou'a imagini.
 
 \begin{figure}[H]
   \centering
-  \resizebox{0.9\linewidth}{!}{%
+  \resizebox{\linewidth}{0.53\linewidth}{%
     \begin{tikzpicture}[
         font=\sffamily\small,
         >=Stealth,
@@ -959,7 +1094,8 @@ potrivire, astfel rezult\ia nd o potrivire 'intre dou'a imagini.
 
     \end{tikzpicture}
   }
-  \caption{Arhitectura generic'a abordat'a 'in cazul detect'arii dense}
+  \caption{Reprezentarea arhitecturii generale a unui model general de potrivire dens'a, separat
+  pe trei nivele conceptuale: (1) codificare, (2) decodificare 'si specializare, 'si (3) agregare}
   \label{fig:ch4:dense-caching/generic-architecture}
 \end{figure}
 
@@ -971,7 +1107,7 @@ scopul de calcula potrivirile a unei perechi de imagini, utilizarea acestora 'in
 sistem de tipul \tit{SfM} fiind doar un produs secundar. Astfel, folosirea acestor modele
 'intr-un mod atomic duce la aplicarea redundant'a a modulului de codificare.  'In lucrarea
 \tit{mast3r-sfm}\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024} se prezint'a
-folosirea submodulelor \tbit{mast3r}\cite{groundingimagematching3dleroy2024} de
+folosirea submodulelor \tit{mast3r}\cite{groundingimagematching3dleroy2024} de
 codificare 'si decodificare ca doi pa'si separa'ti, partea de codificare fiind memoizat'a. Aceast'a
 abordare de memoizare nu este valabil'a doar pentru modelul \tit{mast3r}, ci poate s'a
 fie generalizat'a pentru orice tip de model ce prezint'a o arhitectur'a de tipul
@@ -991,6 +1127,31 @@ compus din re'tele convolu'tioanle, bazate pe aten'tie sau o combina'tie dintre 
 'In cazult detec'tiilor rare (\figg{\ref{fig:ch4:arch/encoder-sparse-detection}}), reprezent'arile
 rezultate 'in urma pasului de codificare sunt supuse unui modul de extragere a punctelor
 proeminente.
+
+\begin{figure}[h]
+  \centering
+
+  \resizebox{\linewidth}{0.27\linewidth}{%
+    \begin{subfigure}[b]{\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{assets/ch4/matching-step/sparse-kp-detection.drawio.png}
+      \caption{Detec'tie 'si potrivire rar'a}
+      \label{fig:ch4:arch/encoder-sparse-detection}
+    \end{subfigure}
+  }
+  \hfill
+  \resizebox{0.8\linewidth}{!}{%
+    \begin{subfigure}[b]{0.75\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{assets/ch4/matching-step/dense-kp-detection.drawio.png}
+      \caption{Detec'tie 'si potrivire dens'a}
+      \label{fig:ch4:arch/encoder-dense-detection}
+    \end{subfigure}
+  }
+  \caption{Codificarea imaginilor pentru a extrage punctele importante}
+  \label{fig:ch4:arch/encoder}
+\end{figure}
+
 De exemplu, 'in cazul \cite{zhaoalikedlighter2023}, punctele promeninente sunt detecta prin
 aplicarea algorimului de suprimarea punctelor nemaximale \tit{(non-maximum-supression (NMS))}
 \footnote{Non-Maximum Suppression (NMS) este o tehnică de post-procesare care elimin'a
@@ -1000,7 +1161,9 @@ similare au fost folosite 'si in cazul \cite{revaudr2d2reliablerepeatable2019} '
 fiind extrase folosind a varia'tie a algoritmului \tit{NMS}. Selectarea doar celor mai
 proeminente reprezent'ari duce la pierderea puterii reprezenta'tionale, ceea ce este un
 lucru important atunci c\ia nd vine vorba de potrivirea unei perechi de imagini. Aces'ti
-descriptori proeminen'ti sunt supu'si unui pas de potrivire. 'In cazul 'in care avem o potrivire
+descriptori proeminen'ti sunt supu'si unui pas de potrivire.
+
+'In cazul 'in care avem o potrivire
 bazat'a pe 'inv'a'tarea profund'a, modelele de potrivire se folosesc de perechea de
 reprezent'ari calculate de codificator pentru a crea o reprezentare mai puternic'a,
 astfel reprezentarile unei imagini fiind imbog'a'tite cu informa'tie din reprezent'arile
@@ -1009,25 +1172,6 @@ a punctelor rare prezint'a o arhitectur'a similar'a cu cea prezentat'a 'in
 \figg{\ref{fig:ch4:dense-caching/generic-architecture}}, procedurile prezentate 'in
 \figg{\ref{fig:ch4:arch/encoder-sparse-detection}} find 'inglobate 'in modulul de
 codificare din \figg{\ref{fig:ch4:dense-caching/generic-architecture}}.
-
-\begin{figure}[H]
-  \centering
-  \begin{subfigure}[b]{\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{assets/ch4/matching-step/sparse-kp-detection.drawio.png}
-    \caption{Detec'tie 'si potrivire rar'a}
-    \label{fig:ch4:arch/encoder-sparse-detection}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[b]{0.7\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{assets/ch4/matching-step/dense-kp-detection.drawio.png}
-    \caption{Detec'tie 'si potrivire dens'a}
-    \label{fig:ch4:arch/encoder-dense-detection}
-  \end{subfigure}
-  \caption{Codificarea imaginilor pentru a extrage punctele importante}
-  \label{fig:ch4:arch/encoder}
-\end{figure}
 
 Detec'tia 'si potrivirea desn'a este g\ia ndit'a ca un singur module, intrarea fiind o
 pereche de imagini. Prin descompunerea unei astfel de arhitecturi (prezentat'a 'in
@@ -1050,6 +1194,7 @@ detec'tia desn'a difer'a fa't'a de cea rar'a doar prin modul de reprezentare a
 descriptorilor, procedura fiind similar'a.
 
 \subsubsection{Arhitectura sistemului \tit{SfM} folosind un detector dens}
+\label{ch4:section:dense-sfm}
 
 Un sistem \tit{SfM} prime'ste ca intrare un set imagini, peste acestea se aplic'a mai
 mul'ti pa'si, iar la final rezult'a punctele 3D estimate 'si parametrii camerelor.
@@ -1057,34 +1202,7 @@ Arhitectura standard al unui sistem \tit{SfM} se folose'ste de decuplarea modulu
 potrivire fa't'a de modulul de detec'tie pentru a estima graful de scen'a. Pentru fiecare
 imagine din setul de date se extrag descriptorii pentru punctele proeminente, dup'a care
 urmeaz'a un pas de potrivire al acestor puncte, rezultatul fiind validarea sau nevalidarea
-lag'aturii intre imaginile prezente 'in perechea propus'a. Graful de scen'a se construie'ste
-folosind aceste valid'ari de perechi. Dezavantajul potrivirii pe baza descriptorilor rari
-este dat de puterea reprezenta'tional'a sc'azut'a comparativ cu potrivirea dens'a, un fiecare set de
-puncte potrivit este personalizat pentru fiecare pereche de imagini 'in parte, rezult\ia nd 'intr-un
-num'ar mai mare de puncte, fie ele imagini cu texturi complexe sau texturi minimaliste,
-dump'a cum se poate observa 'in figura
-\figg{\ref{fig:ch4:arch/dense-detection/complex-texture}} 'si
-\figg{\ref{fig:ch4:arch/dense-detection/minimal-texture}}. Pe baza ra'tionamentului
-prezentat 'in sec'tiunile \ref{ch4:encodig-caching} 'si \ref{ch4:encodig-caching-as-two-steps},
-un model de potrivire desn'a poate s'a fie spart 'in dou'a submodule: modul de detec'tie 'si modul
-de potrivire. Modulul de detec'tie este reprezentat de blocurile portocalii din
-\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}. Rezultatul ($H^{i}$ 'in
-figur'a) fiec'arui modul de condificare fiind un bloc de repreprezent'ari profunde
-(blocurile verzi din \figg{\ref{fig:ch4:arch/encoder-dense-detection}}). Aceste
-reprezent'ari profunde
-se salveaz'a pentru a fi folosite 'in momentul cre'arii grafului de scen'a.
-
-Graful de scen'a este creat pe baza unor perechi propuse (modulul de culoare cyan din
-\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}). Pentru fiecare pereche $p_i$
-returnat'a se cite'stec doi descriptori den'si $\left(H^{p^i_1}, H^{p^i_2}\right)$. Asupra
-acestori descriptori se aplic'a un modul de decodificare 'si potrivire (blocul mov din
-\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}), rezult\ia nd o pereche de
-puncte $\left(\text{kp}^{p^i_1}, \text{kp}^{p^i_2}\right)$. Punctele $\text{kp}^{p^i_1}$
-provin din prima imagine, iar punctele $\text{kp}^{p^i_2}$ provin din cea de a doua imagine.
-Bine'inteles, asupra acestor puncte se aplic'a si un pas de validare geometric'a. 'In func'tie
-de rezultatul valid'arii, 'in graful de scen'a (blocul gri din figur'a) se va crea o
-latur'a 'intre cele dou'a
-imagini, reprezent\ia nd covisibilitatea.
+lag'aturii intre imaginile prezente 'in perechea propus'a.
 
 \begin{figure}[H]
   \centering
@@ -1217,8 +1335,8 @@ imagini, reprezent\ia nd covisibilitatea.
       \node[fill=white, font=\small, anchor=north, rounded corners=3pt] at
       ($(scene-graph.north)+(1.3,0.6)$) {Graf de scen'a};
 
-
-      \node[incbox]  (incremental-recon) at ($(scene-graph.south)+(0, -2)$) {reconstruc'tie incremental'a};
+      \node[incbox]  (incremental-recon) at ($(scene-graph.south)+(0, -2)$)
+      {Reconstruc'tie incremental'a};
       \draw[gray!70, ->, line width=0.5pt]
       (scene-graph.south) -- (incremental-recon.north);
 
@@ -1306,9 +1424,42 @@ imagini, reprezent\ia nd covisibilitatea.
 
     \end{tikzpicture}
   }
-  \caption{\tit{Structure from Motion} bazat pe potrivire dens'a}
+  \caption{Prezentarea arhitecturii sistemului de \tit{Structure from Motion (SfM)} 'si
+    modul de aplicare a submodulelor prezente 'intr-un model de detec'tie 'si potrivire
+  dens'a (\fiig{\ref{fig:ch4:dense-caching/generic-architecture}})}
   \label{fig:ch4:dense-matching/dense-sfm-architecture}
 \end{figure}
+
+Graful de scen'a se construie'ste
+folosind aceste valid'ari de perechi. Dezavantajul potrivirii pe baza descriptorilor rari
+este dat de puterea reprezenta'tional'a sc'azut'a comparativ cu potrivirea dens'a, un fiecare set de
+puncte potrivit este personalizat pentru fiecare pereche de imagini 'in parte, rezult\ia nd 'intr-un
+num'ar mai mare de puncte, fie ele imagini cu texturi complexe sau texturi minimaliste,
+dump'a cum se poate observa 'in figura
+\figg{\ref{fig:ch4:arch/dense-detection/complex-texture}} 'si
+\figg{\ref{fig:ch4:arch/dense-detection/minimal-texture}}. ului de scen'a.
+
+Pe baza ra'tionamentului
+prezentat 'in sec'tiunile \ref{ch4:encodig-caching} 'si \ref{ch4:encodig-caching-as-two-steps},
+un model de potrivire desn'a poate s'a fie spart 'in dou'a submodule: modul de detec'tie 'si modul
+de potrivire. Modulul de detec'tie este reprezentat de blocurile portocalii din
+\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}. Rezultatul ($H^{i}$ 'in
+figur'a) fiec'arui modul de condificare fiind un bloc de repreprezent'ari profunde
+(blocurile verzi din \figg{\ref{fig:ch4:arch/encoder-dense-detection}}). Aceste
+reprezent'ari profunde
+se salveaz'a pentru a fi folosite 'in momentul cre'arii graf
+
+Graful de scen'a este creat pe baza unor perechi propuse (modulul de culoare cyan din
+\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}). Pentru fiecare pereche $p_i$
+returnat'a se cite'stec doi descriptori den'si $\left(H^{p^i_1}, H^{p^i_2}\right)$. Asupra
+acestori descriptori se aplic'a un modul de decodificare 'si potrivire (blocul mov din
+\figg{\ref{fig:ch4:dense-matching/dense-sfm-architecture}}), rezult\ia nd o pereche de
+puncte $\left(\text{kp}^{p^i_1}, \text{kp}^{p^i_2}\right)$. Punctele $\text{kp}^{p^i_1}$
+provin din prima imagine, iar punctele $\text{kp}^{p^i_2}$ provin din cea de a doua imagine.
+Bine'inteles, asupra acestor puncte se aplic'a si un pas de validare geometric'a. 'In func'tie
+de rezultatul valid'arii, 'in graful de scen'a (blocul gri din figur'a) se va crea o
+latur'a 'intre cele dou'a
+imagini, reprezent\ia nd covisibilitatea.
 
 Odat'a alc'atuit acest graf, scena este reconstruit'a folosind un sistem \tit{SfM} de reconstruc'tie
 incremental'a. Acest pas de reconstruc'tie incremental'a poate s'a fie un modul 'in sine, 'ins'a
@@ -1317,6 +1468,16 @@ presupune 'initializarea scenei cu o pereche de imagini, dup'a care se 'inregist
 imaginile 'in func'tie de o euristica. Deoarece perechile prezint'a doar o geometrie local'a,
 reconstruc'tia acumuleaz'a erori. Un pas de \tit{bundle adjustment} este aplicat pentru
 reducerea unor astfel de erori.
+
+Sistemul de reconstruc'tie \tit{colmap} este capabil s'a reconstruiasc'a mai multe scene
+'in aceea'si itera'tie, acesta fiind 'si motivului folosirii acestuia 'intr-un context
+'in care un set de date este alc'atuit din mai multe scene. Chiar dac'a reconstruc'tiile
+sunt separate, este posibil ca o imagine s'a apar'a 'in mai multe reconstruc'tii. Acest lucru
+aduce erori 'in cazul 'in care se vrea ca scenele s'a fie separate total. Pentru a eliminat anumite
+ineconsisten'te, reconstruc'tiile sunt ordonate pe baza num'arului de imagini 'inregistrate, dup'a
+care imginile sunt etichetate cu scena de care apar'tin. Astfel, dac'a o imagine
+este 'inregistrat'a 'in dou'a reconstruc'tii diferite, la final, aceast'a imagine va fi
+'inregistrat'a 'in reconstruc'tia cu cele mai multe imagini 'inregistrate.
 
 \subsubsection{Reducerea complexit'a'tii computa'tionale}
 Reducerea complexit'a't'ii computa'tionale a unui detector de puncte dense devine
@@ -1345,5 +1506,5 @@ extrase, complexitatea se reduce la $\mathcal{O}\left(N \times E + D \times P\ri
 unde encoder-ul este rulat o singur'a dat'a per imagine, doar decoder-ul fiind nevoit
 s'a fie rulat pentru fiecare pereche.
 
-Diferen't'a $\left(2 \times E \times P\right) - \left(N \times E\right)$ reprezint'a
-prin acest'a reorganizare arhitectural'a.
+Diferen't'a $\left(2 \times E \times P\right) - \left(N \times E\right)$ reprezint'a num'arul
+de opera'tii economisite prin acest'a reorganizare arhitectural'a.

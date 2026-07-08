@@ -19,65 +19,70 @@ reconstruc'tie pe baza mi'sc'arii camerei \tit{(Structure from Motion - SfM)} ap
 Acest obiectiv cuprinde 'si evaluarea acestui sistem folosind metrica descris'a 'in
 \ref{section:criterion}.
 Pe l\ia ng'a obiectivul principal, aceast'a lucrare prezint'a 'si dou'a obiective
-secundare, axate pe componenta de potrivire a unui \tit{pipeline} de reconstruc'tie:
+secundare, axate pe componenta de potrivire dens'a a punctelor 'in contextul unui
+\tit{pipeline} de reconstruc'tie:
 \begin{enumerate}
-  \item Prezentarea 'si experimentarea unui procedeu de folosire a unui model de
-    detectare 'si potrivire dens'a a imaginilor.
-  \item Prezentarea 'si experimentarea unui procedeu de reducere a timpului de procesare
-    'in cazul folosirii modelelor de detec'tie 'si potrivire dens'a a imaginilor.
+  \item Modificarea arhitecturii detectorului dens astfel 'inc\ia t s'a fie compatibil'a
+    cu sistemele de reconstruc'tie 3D - \tit{SfM}
+  \item Reducerea timpului de procesare al sistemului de reconstruc'tie 3D bazat pe
+    detec'tia 'si potrivirea dens'a
 \end{enumerate}
 
 \begin{figure}[h]
   \centering
-  \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
-    minimum width=3cm, minimum height=1cm}]
-    \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
-    \node (pairing)        at (5.5, 1.5)  [fill=yellow!20] {Propunerea perechilor};
-    \node (extraction)     at (5.5, -1.5) [fill=yellow!20] {Extragerea punctelor};
-    \node (matching)       at (12, 0)    [fill=yellow!20] {Potrivirea perechilor};
-    \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
-    \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
-    align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
-    reconstruc'tia global'a};
+  \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
+      minimum width=3cm, minimum height=1cm}]
+      \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
+      \node (pairing)        at (5.5, 1.5)  [fill=yellow!20] {Propunerea perechilor};
+      \node (extraction)     at (5.5, -1.5) [fill=yellow!20] {Extragerea punctelor};
+      \node (matching)       at (12, 0)    [fill=yellow!20] {Potrivirea perechilor};
+      \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
+      \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
+      align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
+      reconstruc'tia global'a};
 
-    \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
-    width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
-    \draw[-{Stealth}] (input)      -- (pairing);
-    \draw[-{Stealth}] (input)      -- (extraction);
-    \draw[-{Stealth}] (pairing)    -- (matching);
-    \draw[-{Stealth}] (extraction) -- (matching);
-    \draw[-{Stealth}] (extraction) -- (scene_graph);
-    \draw[-{Stealth}] (matching) -- (scene_graph);
-    \draw[-{Stealth}] (pairing) -- (scene_graph);
-    \draw[-{Stealth}] (scene_graph) -- (registering_ba);
-    \draw[-{Stealth}] (registering_ba) -- (result);
-  \end{tikzpicture}
+      \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
+      width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
+      \draw[-{Stealth}] (input)      -- (pairing);
+      \draw[-{Stealth}] (input)      -- (extraction);
+      \draw[-{Stealth}] (pairing)    -- (matching);
+      \draw[-{Stealth}] (extraction) -- (matching);
+      \draw[-{Stealth}] (extraction) -- (scene_graph);
+      \draw[-{Stealth}] (matching) -- (scene_graph);
+      \draw[-{Stealth}] (pairing) -- (scene_graph);
+      \draw[-{Stealth}] (scene_graph) -- (registering_ba);
+      \draw[-{Stealth}] (registering_ba) -- (result);
+    \end{tikzpicture}
+  }
   \caption{Pipeline de reconstruc'tie 'in doi pa'si}
   \label{fig:ch2:two-steps-pipeline}
 \end{figure}
 
 \begin{figure}[h]
   \centering
-  \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
-    minimum width=3cm, minimum height=1cm}]
-    \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
-    \node (pairing)        at (7, 0)  [fill=yellow!20] {Propunerea perechilor};
-    \node (dense_matching)       at (10, -1.6)    [fill=yellow!20, text width=7.5cm]
-    {Potrivirea dens'a a
-    perechilor (Extragere punctelor este implicit'a)};
-    \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
-    \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
-    align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
-    reconstruc'tia global'a};
-    \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
-    width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
+  \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[every node/.style={rectangle, draw, rounded corners,
+      minimum width=3cm, minimum height=1cm}]
+      \node (input)          at (0, 0)    [fill=green!20]   {Setul de imagini};
+      \node (pairing)        at (7, 0)  [fill=yellow!20] {Propunerea perechilor};
+      \node (dense_matching)       at (10, -1.6)    [fill=yellow!20, text width=7.5cm]
+      {Potrivirea dens'a a
+      perechilor (Extragere punctelor este implicit'a)};
+      \node (scene_graph) at (12, -3.2)   [fill=orange!20]  {Construc'tia grafului scenei};
+      \node (registering_ba) at (6, -3.2)   [fill=blue!20, minimum height=1.5cm,
+      align=center, text width=5cm]  {'Inregistrarea imaginilor  'si
+      reconstruc'tia global'a};
+      \node (result) at (0, -3.2)   [fill=red!20, minimum height=1.5cm, align=center, text
+      width=5cm]  {Reconstruc'tia 3D 'si pozi'tiile camerelor};
 
-    \draw[-{Stealth}] (input)  -- (dense_matching);
-    \draw[-{Stealth}] (pairing)  -- (dense_matching);
-    \draw[-{Stealth}] (dense_matching) -- (scene_graph);
-    \draw[-{Stealth}] (scene_graph) -- (registering_ba);
-    \draw[-{Stealth}] (registering_ba) -- (result);
-  \end{tikzpicture}
+      \draw[-{Stealth}] (input)  -- (dense_matching);
+      \draw[-{Stealth}] (pairing)  -- (dense_matching);
+      \draw[-{Stealth}] (dense_matching) -- (scene_graph);
+      \draw[-{Stealth}] (scene_graph) -- (registering_ba);
+      \draw[-{Stealth}] (registering_ba) -- (result);
+    \end{tikzpicture}
+  }
   \caption{Pipeline de reconstruc'tie cu potrivire dens'a}
   \label{fig:ch2:dense-matching-pipeline}
 \end{figure}
@@ -98,8 +103,8 @@ dezvolt'arii. De men'tionat faptul c'a dezvoltarea unui astfel de sistem nu pres
 antrenarea unui model de 'inv'a'tare profund'a, ci folosirea celor deja antrenate, fiind
 nevoie doar de rearanjarea sau restructurarea acestora.
 
-\subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
-detec'tie 'si potrivire dens'a 'intre dou'a imagini}
+\subsubsection{Modificarea arhitecturii detectorului dens astfel 'inc\ia t s'a fie compatibil'a
+cu sistemele de reconstruc'tie 3D - \tit{SfM}}
 
 Spre deosebire de modelele de detec'tie 'si potrivire rar'a (\tit{sparse}), cele de tip
 dens prezint'a un avantaj 'in ceea ce prive'ste densitatea punctelor. Aceast'a proprietate
@@ -111,13 +116,36 @@ astfel de modele se urm'are'ste cre'sterea nivelului de acurate'te 'in cazul rec
 Datorit'a faptului c'a aceste modele sunt proiectate s'a func'tioneze pe o pereche de imagini,
 este nevoie ca arhitectura standard de reconstruc'tie (fiind bazat'a pe detec'tia 'si
 potrivirea rar'a) s'a fie modificat'a, astfel 'inc'at s'a faciliteze folosirea abord'arilor
-dense. O diferen'ta structural'a 'intre un sistem bazat pe potrivirea rar'a 'si un sistem
-bazat pe potrivirea dens'a se poate observa 'in figurile \ref{fig:ch2:two-steps-pipeline}
-'si \ref{fig:ch2:dense-matching-pipeline}, unde modulul de extragere a punctelor 'si modulul
-de potrivire sunt 'inlocuite cu un singur modul.
+dense. Diferen'ta structural'a 'intre un sistem de reconstruc'tie 3D bazat pe
+potrivirea rar'a 'si un sistem bazat pe potrivirea dens'a se poate observa 'in figurile
+\ref{fig:ch2:two-steps-pipeline} 'si \ref{fig:ch2:dense-matching-pipeline}, unde modulul
+de extragere a punctelor 'si modulul de potrivire sunt 'inlocuite cu un singur modul.
 
-\subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
-detec'tie 'si potrivire dens'a 'intre dou'a imagini}
+Modelele de detec'tie 'si potrivire a punctelor sunt proiectate s'a func'tioneze
+'intr-un context stereo, astfel aplicarea acestora 'intr-un context \tit{SfM} poate duce la o
+utilizare neoptim'a. Pentru o aplicare optim'a a acestor modele 'intr-un context
+\tit{SfM}, modulele unui astfel de model dens vor fi rearanjate astfel 'inc\ia t s'a se
+potriveasc'a cu modul
+de execu'tie al sistemelor re reconstruc'tie existente.
+Modelele de tip dens prezint'a o arhitectur'a de tipul \tit{encoder-decoder}: partea
+de codificare fiind aplicat'a pe imagini 'intr-o manier'a similar'a cu re'telele
+siameze\footnote{Re'telele siameze sunt o arhitectur'a de re'tea neuronal'a format'a
+  din dou'a (sau mai
+  multe) subre'tele identice, care partajeaz'a aceia'si parametri 'si
+sunt antrenate simultan.}, iar partea de decodificare fiind aplicat'a 'intr-o manier'a de
+\tit{cross-attention}, fiind nevoie de dou'a imagini. Acest lucru poate fi observat 'in
+lucr'arile \cite{groundingimagematching3dleroy2024},
+\cite{edstedt2022dkmdensekernelizedfeature},
+\cite{edstedt2023romarobustdensefeature}. O structur'a
+similar'a prezint'a 'si modelele de potrivire rar'a (\tit{sparse}), diferen'ta f'ac\ia
+nd-o un modul de extragere a punctelor proeminente. A'sadar, obiectivul actual presupune
+restructurarea unei metode dense astfel 'inc'at aplicarea s'a fie similar'a cu cea
+rar'a (\tit{sparse}): aplicarea codific'arii doar la nivel de imagine, decodificarea
+fiind aplicat'a la nivel de pereche, astfel minimizarea costului este dat'a de num'arul redus de
+execut'ari ale submodulului de codificare.
+
+\subsubsection{Obiectivul secundar: Reducerea timpului de procesare al sistemului de
+reconstruc'tie 3D bazat pe detec'tia 'si potrivirea dens'a.}
 
 Avantajul modelelor dense vine din faptul c'a acestea se folosesc de o pereche de imagini
 pentru a detecta 'si potrivi punctele de leg'atur'a, astfel potrivirile fiind
@@ -125,42 +153,12 @@ personalizate pentru perechea 'in cauz'a, rezult\ia nd 'intr-o putere de repreze
 ridicat'a. 'Ins'a, prin aceast'a dependen't'a de perechile de imagini, aplicarea acestora
 'intr-un sistem \tit{SfM} duce la un cost computa'tional
 mai ridicat dec\ia t 'in cazul metodelor rare. Pentru a combate dezavantajul
-computa'tional, 'in cadrul acestei lucr'ari vor fi explorate dou'a direc'tii de reducere
-a costului:
-\begin{itemize}
-  \item \textbf{Modificarea arhitecturii astfel 'inc\ia t reprezent'arile interne s'a fie
-    refolosite} - Modelele de detec'tie 'si potrivire a punctelor sunt proiectate s'a func'tioneze
-    'intr-un context stereo, astfel aplicarea acestora 'intr-un context \tit{SfM} poate duce la o
-    utilizare neoptim'a. Pentru o aplicare optim'a a acestor modele 'intr-un context
-    \tit{SfM}, aceste modele dense vor fi rearanjate astfel 'inc\ia t s'a se potriveasc'a cu modul
-    de execu'tie al sistemelor incrementale existente.
-    Modelele de tip dens prezint'a o arhitectur'a de tipul \tit{encoder-decoder}: partea
-    de codificare fiind aplicat'a pe imagini 'intr-o manier'a similar'a cu re'telele
-    siameze\footnote{Re'telele siameze sunt o arhitectur'a de re'tea neuronal'a format'a din dou'a (sau mai
-      multe) subre'tele identice, care partajeaz'a aceia'si parametri 'si
-    sunt antrenate simultan.}, iar partea de decodificare fiind aplicat'a 'intr-o manier'a de
-    \tit{cross-attention}, fiind nevoie de dou'a imagini. Acest lucru poate fi observat 'in
-    lucr'arile \cite{groundingimagematching3dleroy2024},
-    \cite{edstedt2022dkmdensekernelizedfeature},
-    \cite{edstedt2023romarobustdensefeature}. O structur'a
-    similar'a prezint'a 'si modelele de potrivire rar'a (\tit{sparse}), diferen'ta f'ac\ia
-    nd-o un modul de extragere a punctelor proeminente. A'sadar, obiectivul actual presupune
-    restructurarea unei metode dense astfel 'inc'at aplicarea s'a fie similar'a cu cea
-    rar'a \tit{sparse}: aplicarea codific'arii doar la nivel de imagine, decodificarea
-    fiind aplicat'a
-    la nivel de pereche, astfel costul redus vine din num'arul redus de execut'ari ale submodulului
-    de codificare.
-  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Cel de-al doilea procedeu
-    de reducere a costului computa'tional se leag'a de densitatea punctelor detectate
-    'si potrivite. Pentru a reduce costul computa'tional al unui sistem \tit{SfM} bazat
-    pe detectoare
-    dense, se va folosi proprietatea de tranzitivitate a punctelor. Acest lucru este posibil mai
-    ales 'in cazul potrivirii dense, deoarece num'arul de puncte este mai mare 'si
-    punctele sunt uniform r'asp\ia ndite 'in imagine. Pentru aceast'a abordare este
-    nevoie de cel pu'tin
-    trei imagini: (\tit{A, B, C}). Dac'a perechile (\tit{A, B}) 'si (\tit{B, C}) prezint'a
-    potriviri, atunci se poate ca 'si perechea (\tit{A, C}) s'a prezinte potriviri, acestea
-    put\ia nd fi recuperate prin tranzitivitate, execu'tia modelului nefiind necesar'a. Deoarece
-    verificarea tranzitivit'a'tii este mai rapid'a dec\ia t execu'tia unui model, se presupune c'a
-    prin omiterea execu'tiei se poate reduce costul computa'tional.
-\end{itemize}
+computa'tional, 'in cadrul acestei lucr'ari va fi explorat'a proprietatea de tranzitivitate
+a punctelor.  Acest lucru este posibil mai ales 'in cazul potrivirii dense, deoarece
+num'arul de puncte este mai mare 'si punctele sunt uniform r'asp\ia ndite 'in imagine.
+Pentru aceast'a abordare este nevoie de cel pu'tin trei imagini: (\tit{A, B, C}). Dac'a
+perechile (\tit{A, B}) 'si (\tit{B, C}) prezint'a potriviri, atunci se poate ca 'si
+perechea (\tit{A, C}) s'a prezinte potriviri, acestea put\ia nd fi recuperate prin
+tranzitivitate, execu'tia modelului nefiind necesar'a. Deoarece verificarea
+tranzitivit'a'tii este mai rapid'a dec\ia t execu'tia unui model de potrivire dens'a, se
+presupune c'a prin omiterea execu'tiei se poate reduce costul computa'tional.

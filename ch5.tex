@@ -1,30 +1,22 @@
 
 \chapter{Rezultate teoretice și experimentale}
 
-Lucrarea de fa't'a 'i'si propune s'a prezinte un sistem de reconstruc'tie
-tridimensional'a bazat pe mi'scare (\tit{SfM}). Sistemul adopt'a arhitectura clasic'a de
-tip \tit{SfM}, 'ins'a pune accentul, 'in mod deosebit, pe varianta dens'a de detectare a
-punctelor proeminente 'si pe potrivirea dens'a a acestora. Avantajul acestei abord'ari
-const'a 'in num'arul ridicat de puncte de interes ob'tinute, chiar 'si 'in cazul
-texturilor minimaliste, 'in timp ce dezavantajul principal este dat
-de costul computa'tional ridicat, comparativ cu varianta rar'a de detec'tie 'si
-potrivire. 'In cadrul acestei lucr'ari se exploreaz'a, a'sadar, at'at avantajele aduse de
-folosirea detectoarelor dense, c'at 'si costul computa'tional asociat acestora.
 Din punct de vedere structural, lucrarea este organizat'a pe dou'a axe
 principale. Prima ax'a vizeaz'a construirea unui sistem de reconstruc'tie bazat pe modele
 de detec'tie dens'a. Cea de-a doua ax'a se concentreaz'a pe reducerea costului
 computa'tional asociat utiliz'arii unei metode de potrivire dens'a, atunci c'and aceasta
 este integrat'a 'intr-un context specific de tip \tit{SfM}.
-
-Av'and 'in vedere aceste dou'a direc'tii de cercetare, capitolul de fa't'a este organizat
+Av\ia nd 'in vedere aceste dou'a direc'tii de cercetare, capitolul de fa't'a este organizat
 'in dou'a p'ar'ti distincte, fiecare dintre acestea fiind dedicat'a unuia dintre cele
 dou'a obiective men'tionate anterior. Astfel, prima parte a capitolului se va concentra
 pe evaluarea acurate'tii reconstruc'tiilor ob'tinute prin intermediul sistemului propus.
+Rezultatele vor fi prezentate pentru ambele seturi de date: cel de antrenare 'si cel de testare.
 Cea de-a doua parte va fi dedicat'a prezent'arii 'si compar'arii costurilor
-computa'tionale implicate, precum 'si gradului de reducere al acestora ca urmare a
+computa'tionale implicate, precum 'si gradului de reducere a acestora ca urmare a
 optimiz'arilor introduse.
-Pe l'ang'a cele dou'a direc'tii specificate anterior, 'in acest capitol va fi prezentat
-setul de date folosit pentru evaluare 'si  moddalitatea de evaluare.
+Pe l'ang'a cele dou'a par'ti specificate anterior, 'in acest capitol va fi prezentat
+setul de date folosit pentru evaluare 'si modalitatea de evaluare, iar la final vor fi
+prezentate rezultate calitative ob'tinute 'in urma reconstruc'tiei.
 
 \section{Acurate'tea reconstruc'tiilor}
 
@@ -53,7 +45,7 @@ cel subliniat 'in tabelul \ref{fig:ch5:tabl:test-eval}. Dup'a cum se poate obser
 'in tabel, toate solu'tiile propuse folosesc un model de tipul \tit{mast3r} pentru a
 detecta 'si a potrivi punctele de interes 'intre dou'a imagini. Modelul \tit{mast3r}
 utilizat pentru aceste configura'tii este, de fapt, o variant'a reorganizat'a astfel
-'inc'at s'a ruleze 'in doi pa'si: detec'tia descriptorilor dens'si 'si potrivirea
+'inc'at s'a ruleze 'in doi pa'si: detec'tia descriptorilor den'si 'si potrivirea
 acestora (prezentat 'in sec'tiunea \ref{ch4:section:dense-sfm})
 
 Construc'tia solu'tiei pleac'a, a'sadar, de la un sistem \tit{SfM} bazat pe un
@@ -91,22 +83,28 @@ reducere a grafului aduce, 'in continuare, un c'a'stig de aproape un procent.
   \centering
   \begin{tabular}{|l|c|}
     \hline
-    Nume configura'tie & scor \\
+    Nume configura'tie & scor (mAA + \tit{clustering}) \\
     \hline
-    NetVlad(250)+Mast3r+two-step & 17.78318 \\ % config1
-    NetVlad(1000)+Mast3r+two-step & 28.39831 \\ % config4
-    NetVlad(1000)+Mast3r+two-step+prune & 28.99887 \\ % config5
-    NetVlad(1000)+Mast3r+two-step+transitivity & 28.30019 \\ % config2
-    NetVlad(1000)+Mast3r+two-step+transitivity+prune & 28.90798 \\ % config3
-    MegaLoc(1000)+Mast3r+two-step &  22.51688 \\ % config6
-    MegaLoc(1000)+Mast3r+two-step+pruning &  21.94799 \\ % config7
-    MegaLoc(1000)+Mast3r+two-step+transitivity &  23.20356 \\ % config8
-    \textbf{Mast3rParer+Mast3r+two-step+transitivity} &  \textbf{35.36106} \\ % config9
-    Mast3rParer+Mast3r+two-step &  35.04757 \\ % config9
-    Mast3rParer+Mast3r+two-step+transitivity+prunning &  30.44589 \\ % config10
+    NetVlad(250)+Mast3r+doi-pa'si & 17.78318 \\ % config1
+    NetVlad(1000)+Mast3r+doi-pa'si & 28.39831 \\ % config4
+    NetVlad(1000)+Mast3r+doi-pa'si+reducere & 28.99887 \\ % config5
+    NetVlad(1000)+Mast3r+doi-pa'si+trasitivitate & 28.30019 \\ % config2
+    NetVlad(1000)+Mast3r+doi-pa'si+trasitivitate+reducere & 28.90798 \\ % config3
+    \textbf{NetVlad(3000)+Mast3r+doi-pa'si} &  \textbf{38.97213} \\ % config9
+    \textbf{NetVlad(3000)+Mast3r+doi-pa'si+trasitivitate} &  \textbf{38.29898} \\ % config9
+    MegaLoc(1000)+Mast3r+doi-pa'si &  22.51688 \\ % config6
+    MegaLoc(1000)+Mast3r+doi-pa'si+reducere &  21.94799 \\ % config7
+    MegaLoc(1000)+Mast3r+doi-pa'si+trasitivitate &  23.20356 \\ % config8
+    Mast3rParer+Mast3r+doi-pa'si+trasitivitate &  35.36106 \\ % config9
+    Mast3rParer+Mast3r+doi-pa'si &  35.04757 \\ % config9
+    Mast3rParer+Mast3r+doi-pa'si+trasitivitate+reducere &  30.44589 \\ % config10
     \hline
   \end{tabular}
-  \caption{Evaluarea pe setul de test}
+  \caption{Scorurile rezultate 'in urma evalu'arii pe un set de date ascuns. Fiecare
+    configura'tie reprezint'a
+    modelul folosit pentru reprezentarea imaginii (\tit{embedder}), modelul folosit pentru
+    potrivire, tranzitivitatea sau reducerea fiind euristivi aplicate pe graful de scen'a.
+  Scorul este detaliat 'in \ref{section:criterion}}
   \label{fig:ch5:tabl:test-eval}
 \end{table}
 
@@ -118,32 +116,34 @@ pentru a p'astra o compara'tie corect'a, toate modelele de reprezentare global'a
 sunt folosite sub aceea'si configura'tie a restului sistemului. La fel ca 'si 'in cazul
 modelului \tit{NetVlad}, descriptorul global \tit{MegaLoc} este supus acelora'si opera'tii
 de tranzitivitate 'si de reducere a grafului. Rezultatele sunt comparabile cu cele ale
-configura'tiei de baz'a, 'ins'a prezint'a o abatere fa'ta de rezultatele ob'tinute 'in cazul
+configura'tiei de baz'a (\tit{MegaLoc(1000)+Mast3r+two-step}), 'ins'a prezint'a o abatere
+fa'ta de rezultatele ob'tinute 'in cazul
 descriptorului global \tit{NetVlad}, unde aplicarea tranzitivit'a'tii avea un efect negativ
 asupra scorului, iar reducerea muchiilor grafului av'and un efect pozitiv. 'In cazul actual
 se 'int'ampl'a exact invers, tranzitivitatea av'and un efect pozitiv, iar reducerea un
 efect negativ. Cel mai bun scor ob'tinut p'an'a 'in momentul de fa'ta este dat de configura'tia
-ce folose'ste un modul de propunere a perechilor bazat pe modelul \tit{mast3r}
-\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}. De men'tionat faptul c'a
-acest model de propunere a perechilor nu impune o limitare a num'arului de perechi
-ini'tiale. Dup'a cum se poate observa, reducerea grafului are un impact negativ asupra
-performan'tei ob'tinute de noua configura'tie.
+\tit{NetVlad(3000)+Mast3r+two-step}. Acest'a configura'tie este una mai permisiv'a, cresc\ia nd
+limita impus'a modulului de propunere de perechi p\ia n'a la 3000. Aceast'a configura'tie
+mai permisiv'a duce la un \tit{recall} mai ridicat, astfel graful de scen'a fiind mai
+dens. Bine'inteles, aceast'a configura'tie a necesitat cel mai mare timp de execu'tie.
+Prin ad'augarea modulului de tranzitivitate la configura'tia anterioar'a, se poate observa c'a
+scorul scade cu 0.7 procente, trend similar dat de configura'tia mai restrictiv'a.
 
-'In compara'tie cu alte solu'tii trimise c'atre aceast'a competi'tie, solu'tia curent'a
-este cu aproximativ 20 de procente mai mic'a dec'at cea mai bun'a solu'tie prezentat'a
-'in cadrul competi'tiei. Acele solu'tii care ajung la un astfel de scor folosesc, de
-regul'a, o combina'tie 'intre detec'tie rar'a (\tit{sparse}) 'si detec'tie dens'a
-(\tit{dense}). 'In cazul detec'tiilor dense 'ins'a, un dezavantaj semnificativ este dat
-tocmai de densitatea ridicat'a a punctelor rezultate. Dac'a aceste puncte nu au o
-acurate'te suficient de ridicat'a, datorit'a modului 'in care este verificat'a (folosind
-RANSAC) geometria epipolar'a, exist'a riscul ca modelul rezultat (adic'a pozi'tia 'si
-orientarea relativ'a dintre dou'a imagini) s'a fie acaparat 'si influen'tat negativ de
-aceste poriviri eronate.
+'In compara'tie cu alte solu'tii trimise c'atre aceast'a competi'tie, solu'tia prezentat'a
+'in aceast'a lucrare de diserta'tie este cu aproximativ 20 de procente mai mic'a dec'at
+cea mai bun'a solu'tie prezentat'a 'in cadrul competi'tiei. Acele solu'tii care ajung la
+un astfel de scor folosesc, de regul'a, o combina'tie 'intre detec'tie rar'a
+(\tit{sparse}) 'si detec'tie dens'a (\tit{dense}). 'In cazul detec'tiilor dense 'ins'a,
+un dezavantaj semnificativ este dat tocmai de densitatea ridicat'a a punctelor rezultate.
+Dac'a aceste puncte nu au o acurate'te suficient de ridicat'a, datorit'a modului 'in care
+este verificat'a (folosind RANSAC) geometria epipolar'a, exist'a riscul ca modelul
+rezultat (adic'a pozi'tia 'si orientarea relativ'a dintre dou'a imagini) s'a fie acaparat
+'si influen'tat negativ de aceste poriviri eronate.
 
-A'sadar, pentru a contracara acest efect, dup'a cum a fost prezentat 'si 'in
-\cite{he2024dfsfm}, se poate aplica o rafinare suplimentar'a a lan'tului de puncte
-(\tit{track}) rezultat 'in urma construirii grafului de scen'a, 'imbun'at'a'tind astfel
-calitatea final'a a reconstruc'tiei.
+Desigur, o solu'tie viabil'a ar fi rafinarea acestor puncte detectate. O astfel de solu'tie
+este prezentat'a 'in \cite{he2024dfsfm}, unde se aplic'a o rafinare suplimentar'a
+a \tit{track}-ului de puncte, 'imbun'at'a'tind astfel calitatea final'a a reconstruc'tiei.
+
 \subsection{Acurate'tea pe fiecare subset de date de train}
 
 'In faza de evaluarea sistemului pe setul de testare nu avem acces la subseturile
@@ -157,15 +157,16 @@ exterioare (\tit{outdoor}), iar camerele fiind orientate c'atre object 'intr-o m
 semisfer'a: acest lucru fiind important deoarece toate camerele fiind aplasate la o distan't'a,
 asta 'insem\ia nd o covizibilitate ridicat'a 'intre imaginile constituente, rezult\ia nd.
 
-\begin{table}[H]
+\begin{table}[h]
 
   \centering
-  \caption{Scorurile rezultate pe setul de antrenare}
+  \caption{Scorurile rezultate pe setul de antrenare, enumer\ia nd fiecare subset. Scorul
+  este detaliat 'in sec'tiunea \ref{section:criterion}}
   \label{tab:ch5:train-set-score}
-  \resizebox{0.65\textwidth}{!}{%
+  \resizebox{0.6\textwidth}{!}{%
     \begin{tabular}{l S[table-format=2.2]}
       \toprule
-      {Nume subset de date} & {scor} \\
+      {Nume subset de date} & {scor (mAA + \tit{clustering})} \\
       \midrule
       \csvreader[
         head to column names,
@@ -339,118 +340,121 @@ diferen'ta fiind dat'a de modul de aplicare a codificatorului. 'In
 \figg{\ref{fig:ch5:layer-timings-two-step}} se poate observa c'a timpul de codificare
 r'am\ia ne constant, nedepinz\ia nd de num'arul perechilor, ci doar de num'arul imaginilor.
 
-\begin{figure}[H]
+Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor ajunge
+s'a reprezinte aproximativ 30\% din timpul total de procesare, acest procent
+reduc'andu-se la mai pu'tin de 10\% conform \fiig{\ref{fig:ch5:layer-timings-two-step}}.
+De asemenea, se poate observa 'si faptul c'a costul codific'arii este constant pe tot
+parcursul execu'tiei, acest lucru 'insemn'and c'a 'in cazul 'in care avem pu'tine
+perechi, codificatorul este executat 'si pentru imaginile ce nu vor fi folosite ulterior
+pentru decodificare, astfel irosind resurse computa'tionale 'in mod inutil.
+
+\begin{figure}[h]
   \centering
 
-  \resizebox{0.9\textwidth}{0.55\textwidth}{%
-    \begin{tikzpicture}
-      \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
+  \begin{tikzpicture}
+    \pgfplotstableread[col sep=comma]{assets/ch5/one-step-timings.csv}\datatable
 
-      \begin{axis}[
-          width=13cm,
-          height=8cm,
-          xlabel={Num'arul de perechi},
-          ylabel={Timp (minute)},
-          xtick=data,
-          xticklabels from table={\datatable}{x},
-          ymin=0,
-          legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
-          legend cell align={left},
-          x tick label style={rotate=45, anchor=east},
-          stack plots=y,
-          area style,
-          ytick distance=10,        % fixed spacing between major ticks
-          minor y tick num=1,       % adds 4 minor ticks between each major tick
-          % yminorgrids=true,         % show gridlines for minor ticks too
-          ymajorgrids=true,
-          % grid style={dashed, gray!30},
-        ]
+    \begin{axis}[
+        width=13cm,
+        height=8cm,
+        xlabel={Num'arul de perechi},
+        ylabel={Timp (minute)},
+        xtick=data,
+        xticklabels from table={\datatable}{x},
+        ymin=0,
+        xlabel style={yshift=0cm},   % push label down, below rotated ticks
+        legend style={at={(0.5,-0.32)}, anchor=north, legend columns=3},
+        legend cell align={left},
+        x tick label style={rotate=45, anchor=east},
+        stack plots=y,
+        area style,
+        ytick distance=10,        % fixed spacing between major ticks
+        minor y tick num=1,       % adds 4 minor ticks between each major tick
+        % yminorgrids=true,         % show gridlines for minor ticks too
+        ymajorgrids=true,
+        % grid style={dashed, gray!30},
+      ]
 
-        \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
-        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
-        \addlegendentry{Codificare}
+      \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+      table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+      \addlegendentry{Codificare}
 
-        \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
-        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
-        \addlegendentry{Decodificare}
+      \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+      table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+      \addlegendentry{Decodificare}
 
-        \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
-        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
-        \addlegendentry{Extragerea punctelor potrivite}
+      \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+      table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+      \addlegendentry{Extragerea punctelor potrivite}
 
-      \end{axis}
-    \end{tikzpicture}
-  }
-  \caption{Timpul de computa'tie pentru un detector dens aplicat 'intr-un singur pas}
+    \end{axis}
+  \end{tikzpicture}
+
+  \caption{Timpul necesar aplic'arii modelului \tit{mast3r} 'intr-un singur pas - conform \fiig{
+    \ref{fig:ch4:dense-caching/generic-architecture}}. Fiecare culoare reprezint'a
+    timpul per nivel: codificator, deocdificator 'si agregarea, prezentate grafic 'in
+  \figg{\ref{fig:ch4:dense-caching/generic-architecture}}}
   \label{fig:ch5:layer-timings-onw-step}
 \end{figure}
 
-Conform \fiig{\ref{fig:ch5:layer-timings-onw-step}}, timpul de codificare a imaginilor ajunge
-s'a reprezinte aproximativ 30\%
-30% din timpul total de procesare, acest procent reduc'andu-se
-la mai pu'tin de 10\%
-conform \fiig{\ref{fig:ch5:layer-timings-two-step}}. De asemenea, se
-poate observa 'si faptul c'a costul codific'arii este constant pe tot
-parcursul execu'tiei, acest lucru 'insemn'and c'a 'in cazul 'in care avem pu'tine perechi,
-codificatorul este executat 'si pentru imaginile ce nu vor fi folosite ulterior pentru
-decodificare, astfel irosind resurse computa'tionale 'in mod inutil.
-Bine'in'teles, 'in acest
-caz se poate opta pentru o strategie lene'sa de calculare a codific'arii, codificarea
-fiind executat'a
-doar 'in cazul 'in care o anumit'a imagine este efectiv necesar'a pentru decodificare,
-fiind mai apoi salvat'a 'in memorie pentru a fi refolosit'a 'in cazul 'in care aceasta apare
-'intr-o alt'a pereche.
+Bine'in'teles, 'in acest caz se poate opta pentru o strategie lene'sa de calculare a
+codific'arii, codificarea fiind executat'a doar 'in cazul 'in care o anumit'a imagine
+este efectiv necesar'a pentru decodificare, fiind mai apoi salvat'a 'in memorie pentru a
+fi refolosit'a 'in cazul 'in care aceasta apare 'intr-o alt'a pereche.
+
+\begin{figure}[h]
+  \centering
+
+  \begin{tikzpicture}
+    \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
+
+    \begin{axis}[
+        width=13cm,
+        height=8cm,
+        xlabel={Num'arul de perechi},
+        ylabel={Timp (minute)},
+        xtick=data,
+        xticklabels from table={\datatable}{x},
+        ymin=0,
+        xlabel style={yshift=0cm},   % push label down, below rotated ticks
+        legend style={at={(0.5,-0.32)}, anchor=north, legend columns=3},
+        legend cell align={left},
+        x tick label style={rotate=45, anchor=east},
+        stack plots=y,
+        area style,
+        ytick distance=10,        % fixed spacing between major ticks
+        minor y tick num=1,       % adds 4 minor ticks between each major tick
+        % yminorgrids=true,         % show gridlines for minor ticks too
+        ymajorgrids=true,
+      ]
+
+      \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
+      table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
+      \addlegendentry{Codificarea}
+
+      \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
+      table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
+      \addlegendentry{Decodificarea}
+
+      \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
+      table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
+      \addlegendentry{Extragerea punctelor potrivite}
+
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Timpul necesar aplic'arii modelului \tit{mast3r} 'in doi pa'si - conform
+    \fiig{\ref{fig:ch4:arch/sfm-architecture}}. Fiecare culoare reprezint'a
+    timpul per nivel: codificator, deocdificator 'si agregarea, prezentate grafic 'in
+  \figg{\ref{fig:ch4:dense-caching/generic-architecture}}}
+  \label{fig:ch5:layer-timings-two-step}
+\end{figure}
+
 Pe l'ang'a costul codificatorilor, 'in aceste figuri poate fi observat 'si costul
 computa'tional al celorlalte dou'a niveluri. 'In cazul modelului \tit{mast3r}, nivelul de
 decodificare 'si cel de extragere a punctelor potrivite prezint'a un procent comparabil
 din timpul total, fiind u'sor 'inclinat c'atre acesta din urm'a, nivelul de extragere.
 Acest ultim pas depinde de rezolu'tia de e'santionare
 (sampling), aceasta fiind cea care influen'teaz'a costul computa'tional.
-
-\begin{figure}[H]
-  \centering
-
-  \resizebox{0.9\textwidth}{0.55\textwidth}{%
-    \begin{tikzpicture}
-      \pgfplotstableread[col sep=comma]{assets/ch5/two-step-timings.csv}\datatable
-
-      \begin{axis}[
-          width=13cm,
-          height=8cm,
-          xlabel={Num'arul de perechi},
-          ylabel={Timp (minute)},
-          xtick=data,
-          xticklabels from table={\datatable}{x},
-          ymin=0,
-          legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3},
-          legend cell align={left},
-          x tick label style={rotate=45, anchor=east},
-          stack plots=y,
-          area style,
-          ytick distance=10,        % fixed spacing between major ticks
-          minor y tick num=1,       % adds 4 minor ticks between each major tick
-          % yminorgrids=true,         % show gridlines for minor ticks too
-          ymajorgrids=true,
-        ]
-
-        \addplot[fill=blue!60, draw=blue!70, line width=0.5pt]
-        table[x expr=\coordindex, y=encoding] {\datatable} \closedcycle;
-        \addlegendentry{Codificarea}
-
-        \addplot[fill=teal!70, draw=teal!80, line width=0.5pt]
-        table[x expr=\coordindex, y=decoding] {\datatable} \closedcycle;
-        \addlegendentry{Decodificarea}
-
-        \addplot[fill=orange!80, draw=orange!90, line width=0.5pt]
-        table[x expr=\coordindex, y=extract_kpts] {\datatable} \closedcycle;
-        \addlegendentry{Extragerea punctelor potrivite}
-
-      \end{axis}
-    \end{tikzpicture}
-  }
-  \caption{Timpul de computa'tie pentru un detector dens aplicat 'in doi pa'si}
-  \label{fig:ch5:layer-timings-two-step}
-\end{figure}
 
 \section{Num'arul de perechi recuperate folosind transitivitatea}
 
@@ -468,7 +472,7 @@ Setul de date folosit pentru realizarea acestui experiment este cel din cadrul
 competi'tiei \imco(o prezentare a acestuia se afl'a 'insec'tiunea \ref{tab:ch5:dataset-statistics})
 Procedeul de calculare a potrivirilor prin tranzivitate este aplicat la nivelul
 perechilor de imagini, a'sadar acest experiment este executat pentru fiecare subset de
-date, configurat astfel 'inc'at s'a propun'a cel mult  1000 de perechi. Scopul
+date, configurat astfel 'inc'at s'a propun'a cel mult  2500 de perechi. Scopul
 acestui experiment este de a oferi o prezentare cu privire la num'arul de potriviri
 reciclate comparativ cu cele potrivite dens. 'In
 \figg{\ref{fig:ch5:merged-vs-matched-stacked}} este prezentat'a, 'intr-o manier'a
@@ -493,24 +497,10 @@ orientate, 'in general, 'in aceea'si direc'tie, monumentele fiind fotografiate a
 exclusiv din partea frontal'a, aspect ce cre'ste 'sansele ca dou'a imagini oarecare s'a
 prezinte un nivel ridicat de covizibilitate.
 
-O alt'a categorie de subseturi de date este format'a din \tit{imc2024\_lizard\_pond},
-\tit{imc2024\_dioscuri\_baalshamin}, \tit{imc2023\_heritage},
-\tit{imc2023\_theather\_imc2024\_church} 'si \tit{imc2023\_haiper}; aceast'a categorie
-este format'a din scene 'in care camerele privesc obiectul din mai multe direc'tii, nu
-doar din cea frontal'a, astfel 'inc'at procesul de reciclare nu reu'se'ste s'a recicleze
-la fel de multe puncte, comparativ cu cazul discutat anterior.
-
-Prezent'and un procent similar cu cazul anterior, imaginile din subseturile
-\tit{bk\_vineyard}, \tit{stairs} 'si \tit{amy\_gardens} prezint'a texturi minimaliste sau
-repetitive, fiind astfel mai dificil de potrivit din cauza ambiguit'a'tilor poten'tiale
-pe care aceste tipuri de texturi le pot genera. Setul de date \tit{ETs} reprezint'a o
-anomalie 'in cazul de fa't'a, deoarece acesta este format din doar 22 de imagini, dup'a
-cum se poate observa 'si 'in tabelul \ref{tab:ch5:dataset-statistics}.
-
 \begin{figure}[H]
   \centering
 
-  \resizebox{0.9\textwidth}{!}{%
+  \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}
       \begin{axis}[
           ybar,                                   % plain grouped bars, NOT ybar stacked
@@ -520,7 +510,8 @@ cum se poate observa 'si 'in tabelul \ref{tab:ch5:dataset-statistics}.
           xtick=data,
           xticklabels from table={assets/ch5/merged-vs-matche-pairs.csv}{file},
           x tick label style={rotate=45, anchor=east, font=\scriptsize},
-          ylabel={Count},
+          ylabel={Num'arul perechilor},
+          xlabel={Nume subset de date},
           legend style={at={(0.5,1.18)}, anchor=north, legend columns=-1},
           enlarge x limits=0.05,
           ymin=0,
@@ -539,13 +530,33 @@ cum se poate observa 'si 'in tabelul \ref{tab:ch5:dataset-statistics}.
         \addplot [fill=blue!60, bar shift=4.5pt]
         table [x expr=\coordindex, y=Matched] {assets/ch5/merged-vs-matche-pairs.csv};
 
-        \legend{Num'arul total de perechi, Perechi transitive, Perechi potrivite}
+        \legend{Num'arul total de perechi propuse, Perechi transitive, Perechi potrivite}
       \end{axis}
     \end{tikzpicture}
   }
-  \caption{Perechi tranzitive versus perechi potrivite}
+  \caption{Num'arul de perechi potrivite folosind un detector dens comparativ cu num'arul
+    perechilor recuperate folosind tranzitivitatea. din totalul perechilor propuse, cate
+    c\ia te perechi sunt calculate folosind potrivirea dens'a 'si c\ia te sunt recuperate
+  folosind tranzitivitatea.}
   \label{fig:ch5:merged-vs-matched-stacked}
 \end{figure}
+
+O alt'a categorie de subseturi de date este format'a din \tit{imc2024\_lizard\_pond},
+\tit{imc2024\_dioscuri\_baalshamin}, \tit{imc2023\_heritage},
+\tit{imc2023\_theather\_imc2024\_church} 'si \tit{imc2023\_haiper}; aceast'a categorie
+este format'a din scene 'in care camerele privesc obiectul din mai multe direc'tii, nu
+doar din cea frontal'a, astfel 'inc'at procesul de reciclare nu reu'se'ste s'a recicleze
+la fel de multe puncte, comparativ cu cazul discutat anterior.
+
+Prezent'and un procent similar cu cazul anterior, imaginile din subseturile
+\tit{bk\_vineyard}, \tit{stairs} 'si \tit{amy\_gardens} prezint'a texturi minimaliste sau
+repetitive, fiind astfel mai dificil de potrivit din cauza ambiguit'a'tilor poten'tiale
+pe care aceste tipuri de texturi le pot genera. Setul de date \tit{ETs} reprezint'a o
+anomalie 'in cazul de fa't'a, deoarece acesta este format din doar 22 de imagini, dup'a
+cum se poate observa 'si 'in tabelul \ref{tab:ch5:dataset-statistics}. A'sadar, se poate
+observa c'a prin folosirea tranzitivitatea 'in scenele ce prezint'a o
+perspectiv'a frontal'a rezult'a 'in multe perechi, astfel aceste scene beneficiind cel mai
+mult de pe urma acesteia - dupa cum se poate observa 'si 'in tabelul \ref{tab:data}.
 
 \section{Setul de date 'si modul de evaluare}
 
@@ -565,6 +576,14 @@ scene - o statisc'a a acestui set de date se poate observa 'in \ref{tab:ch5:data
 
 Fiecare din aceste subseturi sunt folositoare pentru a evalua diferite scenarii ce pot
 ap'area 'in cazul reconstruc'tiei
+\begin{table}[h]
+
+  \centering
+  \csvautotabular{assets/ch5/dataset-statistics.csv}
+  \caption{Distribu\c{t}ia scenelor, imaginilor 'si anomaliilor prezentate 'in setul de
+  date din cadrul competi'tiei \imco}
+  \label{tab:ch5:dataset-statistics}
+\end{table}
 
 \begin{itemize}
   \item \tit{stairs} - prezint'a 2 scene dintr-un mediu interior, mai exact 'in casa
@@ -574,15 +593,6 @@ ap'area 'in cazul reconstruc'tiei
     dintr-un mediu exterios, ce prezint'a
     texturi repetitive, astfel 'ingreun\ia nd potrivirea.
 
-    \begin{table}[H]
-
-      \centering
-      \csvautotabular{assets/ch5/dataset-statistics.csv}
-      \caption{Distribu\c{t}ia scenelor 'si a imaginilor, din cadrul \tit{Image Matching
-          Challenge 2025
-      Ongoing}}
-      \label{tab:ch5:dataset-statistics}
-    \end{table}
   \item \tit{ETs} - prezint'a o scen'a la scal'a de centimetrii, pragurile 'in cazul
     evalu'arii fiind agresiv comparativ cu celelalte subseturi
   \item \tit{brandenburg\_british\_buckingham}, \tit{pt\_piazzasanmarco\_grandplace},
@@ -641,7 +651,7 @@ camerei etalon, iar $\mathcal{T}(\mathbf{C})$ find centrul camerei recuperat pri
 adus 'in sistemul de coordanate etalon. Av\ia nd centrele camerelor aliniate, metrica final'a
 este dat'a media procentelor alinierilor calculate la diferite praguri $t$.
 
-\subsubsection{metrica de clustering}
+\subsubsection{Metrica de clustering}
 
 Din cauza c'a seturile de date sunt constituite din mai multe scene, calcularea $mAA$ se
 face la nivel de cluster. Pentru fiecare cluster prezit se calculeaz'a un scor de
@@ -657,3 +667,95 @@ subset $k$.
 Pentru a calcula scorul pentru o scen'a $S_k$, metrica de clustering 'si $mAA$ sunt
 agregate folosind media armonic'a. La final toate aceste metrici sunt agregate prin
 folosirea mediei aritmetice.
+
+\section{Rezultate calitative}
+
+'In acest capitol vor fi prezentate rezultate calitative ob'tinute
+'in urma reconstruc'tiei 3D aplicate pe setul de date destinat antren'arii. Scenele sunt
+alese cu scopul de a prezenta impactul dat de complexitatea setului de date. Prima reconstruc'tie
+ilustrat'a (\figg{\ref{fig:haiper-recon}}) prezint'a cel mai bun scor comparativ cu
+celelalte scene prezente. Scena aleas'a prezint'a o complexitatea mic'a, aceast'a neav\ia nd
+provoc'arile enumerate specificate, imaginile din scen'a prezent\ia nd textur'a
+complex'a, camerele fiind a'sxate 'intr-o form'a concentric'a 'in jurul obiectului (statuia)
+de interes, neexist\ia nd scene similare cu aceasta.
+
+Spre deosebire de reconstruc'tia din \tit{Figura \ref{fig:haiper-recon}}, scena
+prezentat'a 'in \figg{\ref{fig:stairs-recon}} este de o calitate mai proast'a. 'Imaginile din cea
+de a dou'a scen'a nu prezint'a texturi complexe, cum este cazul 'in prima scen'a.
+
+\begin{figure}[h]
+  \centering
+  \resizebox{0.7\linewidth}{!}{
+    \begin{tikzpicture}
+      % --- Upper row: four images ---
+      \node[inner sep=0] (img1) at (0, 3)
+      {\includegraphics[width=3.5cm]{assets/ch4/arch/fountain_image_012.png}};
+      \node[inner sep=0] (img2) at (3.7, 3)
+      {\includegraphics[width=3.5cm]{assets/ch4/arch/fountain_image_056.png}};
+
+      % \node (dots) at (7.4, 3) {\Large $\cdots$};
+      \node[inner sep=0] (img3) at (7.4, 3)
+      {\includegraphics[width=3.5cm]{assets/ch4/arch/fountain_image_071.png}};
+      \node[inner sep=0] (img4) at (11.1, 3)
+      {\includegraphics[width=3.5cm]{assets/ch4/arch/fountain_image_082.png}};
+
+      % --- Lower row: one wide image ---
+      \node[inner sep=0] (img5) at (5.55, -7)
+      {\includegraphics[width=13.8cm]{assets/ch5/reconstructions/imc2023_haiper/imc2023_haiper.png}};
+
+      % --- Optional labels under each image ---
+      \node[below=0.1cm of img1] {Imagine$_1$};
+      \node[below=0.1cm of img2] {Imagine$_2$};
+      \node[below=0.1cm of img3] {Imagine$_3$};
+      \node[below=0.1cm of img4] {Imagine$_4$};
+      \node[below=0.1cm of img5] {Reconstruc'tia};
+    \end{tikzpicture}
+  }
+  \caption{Reconstruc'tia scenei \tit{fountain} din cadrul subsetului de date
+    \tit{imc2023_haiper}. Pozi'tiile 'si orient'arile camerelor sunt reprezentate prin
+    fustrumurile de
+  culoar verde.}
+  \label{fig:haiper-recon}
+\end{figure}
+
+Reconstruc'tia din cea de a doua scen'a prezint'a artefacte, cea ce nu este valabil pentru prim
+reconstruct'ie. Acest lucru se 'int\ia mpl'a deoarece 'in component'a reconstrc'tiei au intrat
+de fapt dou'a scene.  Dup'a cum se paote observa, 'in \figg{\ref{fig:stairs-recon}}
+camerele cu verde apar'tin scenei \tit{strais_split_1}, iar cele ro'sii apar'tin scenei
+\tit{stairs_split_2}. 'Inregistrarea gre'sit'a a camerei duce la estimare gre'sit'a a punctelor
+3D, care la r\ia ndul lor afecteaz'a 'inregistrarea unm'atoarelor imagini.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.7\linewidth}{!}{
+    \begin{tikzpicture}
+      % --- Upper row: four images ---
+      \node[inner sep=0] (img1) at (0, 3)
+      {\includegraphics[width=3.5cm]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453616892.png}};
+      \node[inner sep=0] (img2) at (3.7, 3)
+      {\includegraphics[width=3.5cm]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453620694.png}};
+      \node[inner sep=0] (img3) at (7.4, 3)
+      {\includegraphics[width=3.5cm]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453659313.png}};
+
+      % \node (dots) at (7.4, 3) {\Large $\cdots$};
+      \node[inner sep=0] (img4) at (11.1, 3)
+      {\includegraphics[width=3.5cm]{assets/ch5/reconstructions/stairs/stairs_split_1_1710453668718.png}};
+
+      % --- Lower row: one wide image ---
+      \node[inner sep=0] (img5) at (5.55, -6)
+      {\includegraphics[width=13.8cm]{assets/ch5/reconstructions/stairs/stairs.png}};
+
+      % --- Optional labels under each image ---
+      \node[below=0.1cm of img1] {Imagine$_1$};
+      \node[below=0.1cm of img2] {Imagine$_2$};
+      \node[below=0.1cm of img3] {Imagine$_3$};
+      \node[below=0.1cm of img4] {Imagine$_4$};
+      \node[below=0.1cm of img5] {Reconstruc'tia};
+    \end{tikzpicture}
+  }
+  \caption{Reconstruc'tia scenei \tit{stairs_split_1} din cadrul subsetului de date
+    \tit{stairs}. Pozi'tia 'si orientarea camerelor este reprezentat'a prin fustrumurile de
+    culoare verde. Fustrumurile de culoare ro'sie reprezint'a camerele dintr-o alt'a scen'a
+  similar'a, acestea fiind 'inregistrate 'in reconstruc'tia gre'sit'a.}
+  \label{fig:stairs-recon}
+\end{figure}
