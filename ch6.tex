@@ -1,49 +1,90 @@
 \chapter{Concluzii}
 
 Dup'a cum a fost specificat 'si 'in capitolul \ref{ch2}, principalul obiectiv al
-acestei lucr'ari a fost construirea unui sistem de reconstruc'tie baza pe mi'scare camerei,
-aplicabil 'in scenarii ce se pot reg'asi 'in contexte reale. O particularitate al acestui
-obiectiv este accentul pus pe folosirea unui modul ce prezice potrivire 'intre dou'a imagini
+acestei lucr'ari a fost construirea unui sistem de reconstruc'tie bazat pe mi'scarea camerei,
+aplicabil 'in scenarii ce se pot reg'asi 'in contexte reale. O particularitate a acestui
+obiectiv este accentul pus pe folosirea unui modul ce prezice potrivirile 'intre dou'a imagini
 'intr-o manier'a dens'a. Contextul de evaluare folosit pentru sistemul construit a fost dat
 de competi'tia \imco. Din rezultatele prezentate 'in capitolul anterior se poate observa c'a
-contruirea unui astfel de sistem a fost dus'a la cap'at, el fiind evaluat pe seturile de antrenare
-'si testare ale competi'tiei. Din evaluarea rezulta'ta se poate observa c'a sistemul actual
+construirea unui astfel de sistem a fost dus'a la cap'at, el fiind evaluat pe seturile de antrenare
+'si testare ale competi'tiei. Din evaluarea realizat'a se poate observa c'a sistemul actual
 nu generalizeaz'a uniform pentru toate tipurile de scene. Comparativ cu solu'tiile prezentate
-'in cadrul compe'tiei, sistemul dezvoltat 'in aceast'a lucrarea prenzint'a o diferent'a de 20\%
+'in cadrul competi'tiei, sistemul dezvoltat 'in aceast'a lucrare prezint'a o diferen'ta de 20\%
 fa't'a de cea mai bun'a solu'tie. 'In starea actual'a, sistemul are nevoie de 'imbun'at'a'tiri
 pentru a atinge performan'tele \tit{state-of-the-art} pe setul de date abordat.
-
-O a dou'a direc'tie de cercetare a fost cea de reducere a timpului de procesare 'in cazul folosirii
-algoritmulor de potrivire dens'a. 'In cadrul lucr'arii au fost prezentate dou'a modalit'a'ti
+Al doilea obiectiv de cercetare a fost cel de reducere a timpului de procesare 'in cazul folosirii
+algoritmilor de potrivire dens'a. 'In cadrul lucr'arii au fost prezentate dou'a modalit'a'ti
 de reducere a timpului de procesare.
 
 Prima abordare de reducere a timpului de procesare a fost
 folosirea modelului $mast3r$ 'intr-o manier'a similar'a cu detectoarele de puncte
-proeminente, diferen'ta const\ia nd doar 'in tipul de descriptori rezulta'ti 'in urma extragerii.
+rare \tit{sparse}, diferen'ta const\ia nd doar 'in tipul de descriptori rezulta'ti 'in
+urma extragerii.
 Dup'a cum a fost prezentat 'si 'in capitolul precedent, prin folosirea acestei 'imp'ar'tiri, costul
-computa'tional poate s'a fie redus cu aproape 30\%. Se presupune c'a aceast'a organizare
-structural'a este una nedestructiv'a, potrivirile rezultate nefiind afectate. Totoodat'a,
-'in capitolul \ref{ch3}  este prezentat'a o generalizare a modelelor de detec'tie 'si
-potrivire dens'a, arhitectur'a ce este adoptat'a 'in cazul mai multor astfel de modele de potrivire.
-Aceste modele de potrivire dens'a sunt construite pentru 'in care avem dou'a imagini,
-'ins'a aplicarea lor 'intr-un context \tit{SfM} necesit'a o reorganizare a rolurilor ce
-trebuie presstate de componentele constituente. Datorit'a faptului c'a arhitectura arhitecturile
-detectoarelor dense 'imb'art'a'sesc forma celei prezentate 'in
-\ref{ch4:encodig-caching-as-two-steps}, acestea pot fi adaptate folosind tehnica
-prezentat'a 'in aceast'a lucrare. Aceast'a tehnic'a aduce 'imbun'at'a'tiri doar 'in cazul
-codificatorului, celelate dou'a nivele nefiind afectate.
+computa'tional a fost redus cu aproape 30\%, 'in unele cazuri ajung\ia ndu-se 'si
+la 50\% - 'in cazul setului de date \tit{imc2023\_heritage}. Aceast'a diferent'a cuprinde
+'si timpul de 'inc'arcare a imaginilor 'in memorie, lucru ce nu 'tine de reorganizarea
+arhitectural'a,
+aceasta se poate 'imbun'at'a'ti prin folosirea unui modul de memoizare (\tit{caching}).
+Organizarea folosit'a este una nedestructiv'a, reprezent'arile 'si
+potrivirile nefiind afectate. 'In cazul 'in care exist'a mici diferen'te de acurate'te, o cauz'a
+posibil'a poate s'a fie dat'a de ini'tializarea valorilor aleatoare 'ini'tiale (\tit{random seed}).
 
-A dou'a modalitate de reducere a timpul se refer'a la folosirea trazitivit'a'tii pentru a omite
-executarea modulului de potrivire, astfel reduc\ia nd costul computa'tional. Spre
+Memoizarea descriptorilor fost specificat 'si 'in
+\cite{mast3rsfmfullyintegratedsolutionunconstrainedduisterhof2024}, 'ins'a 'in
+aceast'a lucrare de diserta'tie se pune accentul pe generalizarea unui astfel de procedeu,
+acesta fiind aplicabil 'si pentru alte modele de potrivire dens'a. Prin folosirea acestui procedeu
+s-a efectuat o compara'tie 'intre metodele dense 'si cele rare, constat\ia ndu-se c'a
+diferen'ta 'intre ele apare doar 'in cazul extragerii de descriptori proeminen'ti.
+Aceast'a observa'tie poate s'a fie exploatat'a pentru a crea un sistem hibrid de
+detec'tie, lucru prezentat 'in sec'tiunea urm'atoare.
+
+A doua modalitate de reducere a timpului se refer'a la folosirea tranzitivit'a'tii pentru a omite
+executarea modulului de potrivire - mai costisitor dec\ia t combinarea prin tranzitivitate
+- astfel reduc\ia nd costul computa'tional. Spre
 deosebire de prima variant'a, aceasta este una destructiv'a, acurate'tea reconstruc'tiei fiind
-afectat'a de aceasta. S-a mai ar'atat c'a aceast'a metod'a are un randament mai ridicat doar 'in
-cazul anumitor scene, 'si anume cele ce prezint'a covisibilitate ridicat'a pentru un procent
-mare de perechi.
+afectat'a de aceasta, 'ins'a nu s-a putut observa trendul acesteia, acurate'tea fiind
+comparabil'a, fluctu\ia nd 'in jurul celei de baz'a. S-a constatat c'a aceast'a metod'a
+are un randament mai ridicat doar 'in cazul anumitor scene, 'si anume cele ce prezint'a
+covisibilitate ridicat'a pentru un procent mare de perechi, lucru valabil 'in cazul
+scenelor frontale - imaginile se afl'a 'in fa'ta unui punct central.
 
-'In concluzie, detectoarele dense pot s'a fie privite din perspectiva celor rare, diferent'a fiind
+'In concluzie, detectoarele dense pot s'a fie privite din perspectiva celor rare, diferen'ta fiind
 dat'a doar de forma descriptorilor. Datorit'a faptului c'a arhitecturile dense seam'an'a 'intre ele,
 adaptarea acestora 'intr-un mod eficient la un sistem \tit{SfM} se poate face prin separarea
-modelelor 'in dou'a submodule. Timpul de procesare poate s'a fie redus prin folosirea ambelor modalit'a'ti,
-'insta cea de tranzitivitate poate s'a prezinte pierderi de acurate'te.
+modelelor 'in dou'a submodule: codificatorul juc\ia nd rolul de descriptor, iar modulul de
+decodificare 'si agregare juc\ia nd rolul de potrivire. Timpul de procesare poate s'a fie
+redus prin folosirea ambelor modalit'a'ti, acurate'tea ambelor procedee fiind comparabil'a cu
+cea de baz'a.
 
 \section{Posibile 'imbun'at'a'tiri viitoare}
+Detectoarele dense sunt capabile s'a produc'a un num'ar mai mare de puncte, comparativ
+cu cele rare, 'ins'a acest lucru vine cu un cost computa'tional. O mare parte a acestui cost
+se reg'ase'ste la nivelul de agregare, locul unde se calculeaz'a punctele potrivite.
+'Inspir\ia ndu-ne din direc'tia detectoarelor rare bazate pe 'inv'a'tarea profund'a, cele
+dense pot fi modificate astfel 'inc'at s'a genereze descriptori rari, 'ins'a doar dup'a
+ce ace'stia sunt trecu'ti prin modulul de decodificare, astfel descriptorii extra'si
+fiind 'imbog'a'ti'ti prin folosirea reprezent'arilor din imaginea pereche. Aceast'a
+posibil'a arhitectur'a de detectare permite folosirea unui model pentru ambele tipuri
+de detec'tii: (1) Odat'a extrase descriptorii rari din modulul de decoder, ace'stia
+se pot potrivi, astfel rezult\ia nd potriviri rare, (2) 'In loc s'a se extrag'a descriptorii
+rari, blocul de reprezentare poate s'a fie folosit la nivelul de agregare pentru a
+extrage potriviri
+dense. Aceast'a solu'tie ar face posibil'a folosirea aceluia'si model de potrivire 'in
+pasul de propunere de perechi, mai specific 'in cazul 'in care s-ar folosi propunerea de
+perechi 'in doi p'asi (prezentat'a 'in \ref{ch4}). Prin folosirea descriptorilor rari, se poate
+face validarea 'si filtrarea perechilor 'in cel de al doilea pas al modulului de
+propunere de perechi.
+
+Datorit'a faptului c'a potrivirea se aplic'a 'intre dou'a imagini, se poate ca
+\tit{track}-urile rezultate s'a nu fie aliniate, erorile fiind propagate 'in timpul
+construc'tiei, astfel fiind nevoie de o rafinare a acestor puncte extrase anterior. Dup'a cum
+a fost prezentat 'si 'in \cite{he2024dfsfm}, rafinarea \tit{track-urilor} are poten'tialul de
+a cre'ste acurate'tea reconstruc'tiei, astfel rafinarea fiind o alt'a 'imbun'at'a'tire posibil'a.
+
+'In ceea ce prive'ste proprietatea de tranzitivitate, aceasta poate s'a fie augmentat'a
+prin folosirea diferitelor euristici, astfel 'inc'at punctele recuperate prin aceasta s'a prezinte o
+calitate mai ridicat'a. O posibil'a euristic'a poate s'a fie cea prezentat'a 'in sec'tiunea 4.2 din
+\cite{schoenberger2016sfm}, unde se ia 'in considerare 'si distribu'tia punctelor 'in
+imagine. O alt'a posibil'a 'imbun'at'a'tire poate s'a fie folosirea mai multor imagini
+pentru tranzitivitate.

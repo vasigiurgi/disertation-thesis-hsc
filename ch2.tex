@@ -1,34 +1,30 @@
 \chapter{Obiectivele cercetării}
 \label{ch2}
 
-Reconstruc'tia scenelor 'intr-un context real prezint'a mai multe provoc'ari; gestionarea
-mai multor scene prezente 'intr-un set de date, reconstruc'tia scenelor unde imaginile
-prezint'a preponderent texturi minimaliste, existen'ta mai unor zgomote (\tit{outliers}),
-scenele fiind
-din interior sau exterior, scalele scenelor fiind pariabile (unele prezent\ia nd scale de
-centimetri, altele de sute de metri). 'In cadrul acestei lucr'ari se vrea dezvoltarea
+Reconstruc'tia scenelor 'intr-un context real prezint'a mai multe provoc'ari: gestionarea
+mai multor scene prezente 'intr-un set de date, reconstruc'tia scenelor 'in care
+imaginile prezint'a preponderent texturi minimaliste, existen'ta unor zgomote
+(\tit{outliers}), precum 'si faptul c'a scenele provin at\ia t din interior, c\ia t 'si din
+exterior, iar scalele acestora sunt variabile (unele prezent\ia nd scale de centimetri,
+altele de sute de metri). 'In cadrul acestei lucr'ari se propune dezvoltarea
 unui sistem de reconstruc'tie aplicabil 'in astfel de condi'tii. Un set de date ce prezint'a
 provoc'arile enumerate mai sus se poate reg'asi 'in cadrul competi'tiei \imcofootnote.
-Pentru evaluarea rezultatelor, 'in cadrul competi'tiei se foloseste un criteriu ce combin'a
+Pentru evaluarea rezultatelor, 'in cadrul competi'tiei se folose'ste un criteriu ce combin'a
 \tit{mean Average Accuracy (MAA)} 'si o metric'a de \tit{clustering} - o descriere mai detaliat'a
 a setului de date 'si a criteriului de evaluare se reg'ase'ste 'in sec'tiunea
 \ref{section:criterion}.
-
-A'sadar, obiectul pricipal al acestei lucr'ari este dezvoltarea unui sistem de
-reconstruc'tie pe baza misc'arii camerei \tit{(Structure from Motion - SfM)} aplicabil
+A'sadar, obiectivul principal al acestei lucr'ari este dezvoltarea unui sistem de
+reconstruc'tie pe baza mi'sc'arii camerei \tit{(Structure from Motion - SfM)} aplicabil
 'in condi'tiile enumerate mai sus.
-Acest obiectiv cuprinde 'si evaluarea acetui sistem folosind metrica descris'a 'in
+Acest obiectiv cuprinde 'si evaluarea acestui sistem folosind metrica descris'a 'in
 \ref{section:criterion}.
-
 Pe l\ia ng'a obiectivul principal, aceast'a lucrare prezint'a 'si dou'a obiective
-secundare, axate pe
-o component'a de potrivire al unui \tit{pipeline} de reconstruc'tie:
+secundare, axate pe componenta de potrivire a unui \tit{pipeline} de reconstruc'tie:
 \begin{enumerate}
-  \item Prezentarea 'si experimentarea cu un procedeu de folosire al unui model de
-    detectare 'si potrivire dens'a a imaginilor
-  \item Prezentarea 'si experimentarea cu un procedeu de reducere a timpului de procesare
-    'in cazul folosirii
-    modelelor de detec'tie 'si potrivire dens'a a imaginilor.
+  \item Prezentarea 'si experimentarea unui procedeu de folosire a unui model de
+    detectare 'si potrivire dens'a a imaginilor.
+  \item Prezentarea 'si experimentarea unui procedeu de reducere a timpului de procesare
+    'in cazul folosirii modelelor de detec'tie 'si potrivire dens'a a imaginilor.
 \end{enumerate}
 
 \begin{figure}[h]
@@ -91,80 +87,80 @@ pe mi'scarea camerei - Structure from Motion (\tit{SfM})}
 \label{subsec:metode-dense}
 
 Sistemele de reconstruc'tie \tit{SfM} prezint'a o arhitectur'a de tip \tit{pipeline}, fiecare
-component'a fiind responsabil'a de un anumit astpect, acestea prezent\ia nd un grad de
-separare ridicat. Arhitectura standard poate s'a fie abstractizat'a prin cele 5
+component'a fiind responsabil'a de un anumit aspect, acestea prezent\ia nd un grad de
+separare ridicat. Arhitectura standard poate fi abstractizat'a prin cele 5
 componente prezentate 'in \figg{\ref{fig:ch2:two-steps-pipeline}}. 'In cadrul acestei
 lucr'ari, dezvoltarea sistemului pleac'a de la arhitectura de baz'a, alter\ia nd
 submodulele astfel 'inc'at reconstruc'tia rezultat'a s'a maximizeze criteriul prezentat
-'in \imcofootnote. Pentru a validate alegerile f'acute 'in timpul dezvolt'arii, sistemul
-trebuie evaluat folosind un set de date de test, acestea nefiind folosite 'in timpul
+'in \imcofootnote. Pentru a valida alegerile f'acute 'in timpul dezvolt'arii, sistemul
+trebuie evaluat folosind un set de date de test, care nu a fost folosit 'in timpul
 dezvolt'arii. De men'tionat faptul c'a dezvoltarea unui astfel de sistem nu presupune
-antrenare unui model de 'inv'a'tare profund'a, ci folosirea celor deja antreante, fiind
+antrenarea unui model de 'inv'a'tare profund'a, ci folosirea celor deja antrenate, fiind
 nevoie doar de rearanjarea sau restructurarea acestora.
 
 \subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
 detec'tie 'si potrivire dens'a 'intre dou'a imagini}
 
-Spre deosebire de modelele de detec'tie 'si potrivire rar'a (\tit{sparse}), cele de tipul
+Spre deosebire de modelele de detec'tie 'si potrivire rar'a (\tit{sparse}), cele de tip
 dens prezint'a un avantaj 'in ceea ce prive'ste densitatea punctelor. Aceast'a proprietate
-este, mai ales, important'a 'in cazul scenelor alc'atuite din imagini cu textur'a minimalist'a.
-Deoarece modul de functionare a detectoarelor rare se bazeaz'a pe detec'tia unor puncte proemintente
+este mai ales important'a 'in cazul scenelor alc'atuite din imagini cu textur'a minimalist'a.
+Deoarece modul de func'tionare a detectoarelor rare se bazeaz'a pe detec'tia unor puncte proeminente
 dintr-o imagine, acestea dau gre's 'in momentul 'in care imaginile nu prezint'a astfel de
-puncte, ceea ce este valabil 'in cazul texturilor minimaliste.  A'sadar, prin folosirea unor
+puncte, ceea ce este valabil 'in cazul texturilor minimaliste. A'sadar, prin folosirea unor
 astfel de modele se urm'are'ste cre'sterea nivelului de acurate'te 'in cazul reconstruc'tiei.
-
 Datorit'a faptului c'a aceste modele sunt proiectate s'a func'tioneze pe o pereche de imagini,
 este nevoie ca arhitectura standard de reconstruc'tie (fiind bazat'a pe detec'tia 'si
-potrivirea rar'a)  s'a fie modificat'a, astfel 'inc'at s'a faciliteze folosirea abord'arilor
-dense. O diferent'a structural'a 'intre un sistem bazat pe potrivirea rar'a 'si un sistem
+potrivirea rar'a) s'a fie modificat'a, astfel 'inc'at s'a faciliteze folosirea abord'arilor
+dense. O diferen'ta structural'a 'intre un sistem bazat pe potrivirea rar'a 'si un sistem
 bazat pe potrivirea dens'a se poate observa 'in figurile \ref{fig:ch2:two-steps-pipeline}
-'si \ref{fig:ch2:dense-matching-pipeline}, unde modulul de extragerea punctelor 'si modulul
-de potrivire este 'inlocuit cu un singur modul.
+'si \ref{fig:ch2:dense-matching-pipeline}, unde modulul de extragere a punctelor 'si modulul
+de potrivire sunt 'inlocuite cu un singur modul.
 
 \subsubsection{Obiectivul secundar: Prezentarea unui procedeu de folosire a modelelor de
 detec'tie 'si potrivire dens'a 'intre dou'a imagini}
 
-Avantajul modelelor  dense vine din faptul c'a acestea se folosesc de o pereche de imagini
-pentru a detecta 'si potrivi punctele de leg'atur'a, astfel ptrivirile fiind
-personalizate pentru perechea 'in cauz'a, rezult\ia nd 'in putere de reprezentare
-ridicat'a. 'Ins'a,  prin aceast'a dependen't'a de perechile de imagini, aplicarea acestora
+Avantajul modelelor dense vine din faptul c'a acestea se folosesc de o pereche de imagini
+pentru a detecta 'si potrivi punctele de leg'atur'a, astfel potrivirile fiind
+personalizate pentru perechea 'in cauz'a, rezult\ia nd 'intr-o putere de reprezentare
+ridicat'a. 'Ins'a, prin aceast'a dependen't'a de perechile de imagini, aplicarea acestora
 'intr-un sistem \tit{SfM} duce la un cost computa'tional
 mai ridicat dec\ia t 'in cazul metodelor rare. Pentru a combate dezavantajul
-computa'tional,  'in cadrul acestei lucr'ari vor fi explorate dou'a direc'tii de reducere
+computa'tional, 'in cadrul acestei lucr'ari vor fi explorate dou'a direc'tii de reducere
 a costului:
-
 \begin{itemize}
   \item \textbf{Modificarea arhitecturii astfel 'inc\ia t reprezent'arile interne s'a fie
     refolosite} - Modelele de detec'tie 'si potrivire a punctelor sunt proiectate s'a func'tioneze
     'intr-un context stereo, astfel aplicarea acestora 'intr-un context \tit{SfM} poate duce la o
-    utilizare neoptim'a. Pentru aplicare optim'a a acestor modele 'intr-un context
+    utilizare neoptim'a. Pentru o aplicare optim'a a acestor modele 'intr-un context
     \tit{SfM}, aceste modele dense vor fi rearanjate astfel 'inc\ia t s'a se potriveasc'a cu modul
-    de execu'tie al sistemelor incrementale existent.
-
-    Modele de tipul dens prezint'a o arhitectur'a de tipul \tit{encoder-decoder}: partea
+    de execu'tie al sistemelor incrementale existente.
+    Modelele de tip dens prezint'a o arhitectur'a de tipul \tit{encoder-decoder}: partea
     de codificare fiind aplicat'a pe imagini 'intr-o manier'a similar'a cu re'telele
-    siameze, iar partea de decodificare fiind aplicat˘a 'intr-o manier'a de
-    cross-attention, fiind nevoie de dou'a imagini.  Acest lucru poate fi observat 'in
+    siameze\footnote{Re'telele siameze sunt o arhitectur'a de re'tea neuronal'a format'a din dou'a (sau mai
+      multe) subre'tele identice, care partajeaz'a aceia'si parametri 'si
+    sunt antrenate simultan.}, iar partea de decodificare fiind aplicat'a 'intr-o manier'a de
+    \tit{cross-attention}, fiind nevoie de dou'a imagini. Acest lucru poate fi observat 'in
     lucr'arile \cite{groundingimagematching3dleroy2024},
     \cite{edstedt2022dkmdensekernelizedfeature},
-    \cite{edstedt2023romarobustdensefeature}.  O structur'a
-    similar'a prezint'a si modelele de potrivire rar'a (\tit{sparse}), difern'ta f'ac\ia
+    \cite{edstedt2023romarobustdensefeature}. O structur'a
+    similar'a prezint'a 'si modelele de potrivire rar'a (\tit{sparse}), diferen'ta f'ac\ia
     nd-o un modul de extragere a punctelor proeminente. A'sadar, obiectivul actual presupune
     restructurarea unei metode dense astfel 'inc'at aplicarea s'a fie similar'a cu cea
     rar'a \tit{sparse}: aplicarea codific'arii doar la nivel de imagine, decodificarea
     fiind aplicat'a
-    la nivel de pereche, astfel costul redus vine din num'arul redus de execut'arii al submodulului
+    la nivel de pereche, astfel costul redus vine din num'arul redus de execut'ari ale submodulului
     de codificare.
-  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Cel de al doilea procedeu
-    de reducere a costului computa'tional se leag'a de densitatea puntectelor detectate
-    'si potrivite. Pentru a reduce costul computa'tional al unui sistem \tit{SfM} bazat pe detector
-    dense, se va folosi proprietatea de tranzitivitate a punctelor. Acest lucru fiind posibil mai
-    ales 'in cazul potrivirii dense deoarece num'arul de puncte este mai mare 'si
+  \item \textbf{Refolosirea punctelor deja detectate 'si potrivite} - Cel de-al doilea procedeu
+    de reducere a costului computa'tional se leag'a de densitatea punctelor detectate
+    'si potrivite. Pentru a reduce costul computa'tional al unui sistem \tit{SfM} bazat
+    pe detectoare
+    dense, se va folosi proprietatea de tranzitivitate a punctelor. Acest lucru este posibil mai
+    ales 'in cazul potrivirii dense, deoarece num'arul de puncte este mai mare 'si
     punctele sunt uniform r'asp\ia ndite 'in imagine. Pentru aceast'a abordare este
     nevoie de cel pu'tin
     trei imagini: (\tit{A, B, C}). Dac'a perechile (\tit{A, B}) 'si (\tit{B, C}) prezint'a
-    potriviri, atunci se poate ca 'si perechea (\tit{A, C}) s'a prezinte perechi, aceatea
-    put\ia nd s'a fie recuperate prin trazitivitate, execu'tia modelul nefiind necesar'a. Deoarece
-    verificarea tranzitivit'a'tii este mai rapid'a dec'at execu'tia unui model, se presupune c'a
+    potriviri, atunci se poate ca 'si perechea (\tit{A, C}) s'a prezinte potriviri, acestea
+    put\ia nd fi recuperate prin tranzitivitate, execu'tia modelului nefiind necesar'a. Deoarece
+    verificarea tranzitivit'a'tii este mai rapid'a dec\ia t execu'tia unui model, se presupune c'a
     prin omiterea execu'tiei se poate reduce costul computa'tional.
 \end{itemize}
